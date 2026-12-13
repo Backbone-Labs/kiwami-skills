@@ -317,7 +317,9 @@
         "CharacterMode",
         "CharacterView",
         "rigBonesFromModel",
-        "createViewmodelArms",
+        "CharacterAnimState",
+        "ViewmodelEquipment",
+        "createViewmodelPresentation",
         "ViewmodelArms"
       ],
       "missing": [],

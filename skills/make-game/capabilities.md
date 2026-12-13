@@ -29,7 +29,7 @@ One row per SDK subsystem mapped to `engine/web/package.json` exports. Open the 
 | Game UI | WIRED | `kiwami/ui` | `createUi`, `GameUi`, `HudRoot`, `UI_THEMES`, `projectWorldToScreen` | — | `dist/ui/index.d.ts` |
 | Game UI block themes | WIRED | `kiwami/ui-theme` | `applyBlockTheme`, `loadVisualTasteTokens`, `themeFromVisualTaste` | — | `dist/ui/block-theme.d.mts` |
 | Character controller & third-person camera | WIRED | `kiwami/character` | `createCharacter`, `createCharacterAnimation`, `createThirdPersonCamera`, `extendCharacterGltfLoader`, `probeFoot` | — | `dist/character/index.d.ts` |
-| Character perspectives | WIRED | `kiwami/character` | `CharacterMode`, `CharacterView`, `rigBonesFromModel`, `createViewmodelArms`, `ViewmodelArms` | — | `dist/character/index.d.ts` |
+| Character perspectives | WIRED | `kiwami/character` | `CharacterMode`, `CharacterView`, `rigBonesFromModel`, `CharacterAnimState`, `ViewmodelEquipment`, `createViewmodelPresentation`, `ViewmodelArms` | — | `dist/character/index.d.ts` |
 | Enhanced input | WIRED | `kiwami/input` | `createEnhancedInput`, `mappingContext`, `delta2dAction`, `pointerMotionBinding`, `mountTouchOverlay` | — | `dist/input/index.d.ts` |
 | Audio | WIRED | `kiwami/audio` | `createAudioEngine`, `spatial3d`, `AUDIO_BUSES`, `BUILTIN_MIX_SNAPSHOTS`, `sampleRate` | — | `dist/audio/index.d.ts` |
 | Presets | WIRED | `kiwami/preset` | `encodePreset`, `decodePreset`, `PRESET_MOODS`, `Preset` | — | `dist/preset/index.d.ts` |

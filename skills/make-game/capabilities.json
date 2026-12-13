@@ -148,6 +148,9 @@
       "primitives": [
         "createPhysicsWorld",
         "PhysicsBox",
+        "RigidBodyConfig",
+        "RigidBody",
+        "PhysicsImpact",
         "createCharacterBody",
         "CharacterBody"
       ],

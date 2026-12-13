@@ -18,7 +18,7 @@ One row per SDK subsystem mapped to `engine/web/package.json` exports. Open the 
 | Camera | PARTIAL | `kiwami` | `camera`, `CameraPlacement`, `CameraLens`, `LevelCamera`, `createTopDownRig` | camera.attach (ext 45, #214) | `dist/camera/placement.d.ts` |
 | Physics: bodies, raycast, sweep & overlap (Jolt) | PARTIAL | `kiwami` | `BodySpec`, `Collider`, `CollisionEvent`, `collisionLayers`, `WorldQuery` | kinematic character (world.character over CharacterVirtual, #89) | `dist/index.d.ts` |
 | Physics facade & query recipes | WIRED | `kiwami/physics` | `LevelPhysics`, `BodyWriter`, `ColliderWriter`, `mantle`, `ground` | — | `dist/physics/index.d.ts` |
-| Standalone physics | WIRED | `kiwami/physics` | `createPhysicsWorld`, `PhysicsBox`, `createCharacterBody`, `CharacterBody` | — | `dist/physics/index.d.ts` |
+| Standalone physics | WIRED | `kiwami/physics` | `createPhysicsWorld`, `PhysicsBox`, `RigidBodyConfig`, `RigidBody`, `PhysicsImpact`, `createCharacterBody`, `CharacterBody` | — | `dist/physics/index.d.ts` |
 | 2D physics helpers | WIRED | `kiwami` | `circle2dBody`, `capsule2dBody`, `aabb2dCollider`, `attachAabb2d`, `spawn2d` | — | `dist/physics2d.d.ts` |
 | Animation & AnimGraph | WIRED | `kiwami` | `createAnimController`, `AnimController`, `LevelAnim`, `AnimGraphHandle`, `AnimMontageOptions` | — | `dist/anim.d.ts` |
 | GPU VFX | WIRED | `kiwami` | `VfxHandle`, `VfxEntry` | — | `dist/units.d.ts` |

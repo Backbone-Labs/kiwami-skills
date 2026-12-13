@@ -1,0 +1,104 @@
+---
+name: make-game
+description: Run a five-gate browser game production pipeline in Three.js WebGPU with a human director. Use for new game concepts, vertical slices, production gates, department handoffs, and release sign-off.
+---
+
+# Make a game in five gates
+
+## Turn contract & progressive disclosure
+
+- Start a new game at Gate 0. For existing games, enter the earliest affected gate; preserve approved locks and rerun any downstream proof you invalidate.
+- **Every STOP ends your turn.** Present concrete evidence and wait. Approval advances one gate; silence never advances it. Only explicit **autonomous end-to-end** direction waives stops, never proofs.
+- Load only the active gate's department skill and its matching `references/*.md` file (one hop deep, zero tokens until needed). Hold art and lighting references until their owning gate.
+- Before writing a procedural generator or runtime system, check [Atlas](https://kiwami-studio.pages.dev/atlas) (`https://kiwami-studio.pages.dev/atlas.json`) and [llms.txt](https://kiwami-studio.pages.dev/llms.txt) for existing tools, and [the block registry](https://kiwami-studio.pages.dev/r/registry.json) for source-owned blocks. Preserve local edits.
+
+## Three-tier studio ontology
+
+- **Tier 0 — Producer OS & process methods:** `make-game` (this router) plus cross-cutting methods [reference-forensics](../reference-forensics/SKILL.md) (measure a disputed cue) and [parallel-poc-research](../parallel-poc-research/SKILL.md) (spike competing mechanisms).
+- **Tier 1 — Six orthogonal studio departments:** One skill per craft domain. Each gate freezes a handoff contract before the next department enters.
+- **Tier 2 — On-demand references (`references/*.md`):** One level deep inside each owning skill. Open [references/INDEX.md](references/INDEX.md) for producer notes.
+
+| Department slot | Current skill | Owning gate | Frozen handoff contract |
+|---|---|---|---|
+| `level-design` | [level-design](../level-design/SKILL.md) | Gate 1 | Macro portals, metric collision shell, sightlines, affordance tags |
+| `gameplay-feel` | [gameplay-feel](../gameplay-feel/SKILL.md) | Gate 1 | Control loop, camera response, game feel, deterministic bot run |
+| `audio` | [audio](../audio/SKILL.md) | Gate 1 / 4 | Gameplay feedback cues, stem mix, spatial acoustics |
+| `modeling` | [modeling](../modeling/SKILL.md) | Gate 2 | Watertight clay silhouettes, orthographic proportions, topology, UVs |
+| `rigging-and-animation` | [rigging-and-animation](../rigging-and-animation/SKILL.md) | Gate 2 | Skeleton, bind pose, deformation, state cycles |
+| `materials-and-lighting` | [materials-and-lighting](../materials-and-lighting/SKILL.md) | Gate 3 / 4 | Neutral-light calibrated surfaces, then staged lighting & atmosphere |
+
+## Gate 0 — Direction (Pre-production & pillar lock)
+
+**Admit** primary developer accounts of mechanics, timestamped play footage for decisions and timing, and user constraints. Exclude mood boards and visual target collection. Read [how-to-research-craft.md](references/how-to-research-craft.md) if adjectives lack testable decisions.
+
+1. Cite a primary developer rationale and a timestamped shipped sequence showing its gameplay consequence.
+2. Write a **one-page mechanical thesis**: who acts, under what pressure, what separates two plausible choices, and what failure teaches.
+3. Specify **three interacting core systems** (input, rule, readable response, cost), one moment where all three collide, and one tempting cut you refuse to build.
+4. State **one line of anti-cliché aesthetic direction** tied to that moment.
+5. Translate intent into technique (**vibe → mechanism**) using [Game Dev Cheatsheet](https://gamedev-cheatsheet.com/), [TexelAtlas](https://texelatlas.wrong.systems/), and [`/atlas.json`](https://kiwami-studio.pages.dev/atlas.json): name the cue, the Three.js WebGPU mechanism, the owning gate, and the test that could falsify it.
+6. Define the smallest vertical slice, target device/controls, and explicit kill/pivot criteria.
+
+**STOP —** Present the one-page thesis. Get human alignment before scaffolding or sourcing art.
+
+## Gate 1 — Design & feel in a metric whitebox (Graybox vertical slice)
+
+**Admit** blockout commentary, input timing, movement traces, maps, and measured terrain. Exclude model detail, textures, mood light, and art references. Route layout to [level-design](../level-design/SKILL.md), motion/camera to [gameplay-feel](../gameplay-feel/SKILL.md), and gameplay cues to [audio](../audio/SKILL.md).
+
+- Run the smallest playable loop on a world-space **1 m** grid. Lock eye height, body bounds, step, reach, acceleration, and stopping distance before sizing spaces.
+- Tag semantic affordances in world geometry and spatial queries (cover heights, traversable lips, hazards, objectives, landmarks).
+- Wire real input, physics, audio cues, failure, and restart across target devices (pointer lock, controller, touch, audio unlock).
+- Stage sightlines so players see the problem before committing and read recovery routes in motion.
+- Build a deterministic playtest bot driving real inputs and collisions (no teleporting or skipped hazards). Save seed, input trace, event times, and replay a win, a deliberate failure, and a restart.
+
+### Gate 1A — Macro world shell (multi-area slices)
+
+Block the full journey first. Traverse the critical path at game speed. Freeze shared portals (position, heading, width, height, grade, approach speed), crossing times, reveals, and per-area decisions.
+
+**STOP & walk —** Deliver the playable shell, controls, route, and bot trace. Wait for portal approval before building interiors.
+
+### Gate 1B — Bubble-by-bubble zoom-in
+
+Build one space between frozen portals at a time. Rehearse approach, choice, failure, recovery, and exit, then replay the full route. Reopen 1A if a portal must move. Single-area slices enter 1B directly.
+
+**STOP —** Deliver a playable link or launch steps, controls, bot receipt, and an uncut run. Wait for layout and feel sign-off.
+
+## Gate 2 — Form & silhouette in pure clay
+
+**Admit** real-world object photos, dimensions, construction breakdowns, and motion studies. Route rigid, modular, and organic/foliage forms to [modeling](../modeling/SKILL.md) and articulated rigs to [rigging-and-animation](../rigging-and-animation/SKILL.md).
+
+- Start with one hero asset at gameplay distance. Align front, side, and top orthographic datums and reconcile conflicting proportions before detailing.
+- Build watertight solids from load-bearing masses and negative space down to joints and bevels.
+- Render strictly in uniform neutral clay—no textures, authored albedo, emissives, or mood lighting. Inspect all sides, edge-on profiles, and actual playable framing.
+- Verify topology, UV readiness, rig deformations, and replay the Gate 1 bot against the approved collision shell.
+
+**STOP —** Present clay turnarounds, matched silhouettes, and rig/collision checks. Wait for form approval.
+
+## Gate 3 — Surface & material in a neutral studio
+
+**Admit** surface references matching the approved art direction. Route surface authoring to [materials-and-lighting](../materials-and-lighting/SKILL.md). Lock geometry, camera, and exposure under neutral white calibration light with no fog, bloom, or colored lights. Return any form defect to Gate 2.
+
+- **Stylized / toon / cel** — lock approved color shapes and value bands; sweep a key light across moving forms to verify band transitions, line stability, and silhouette clarity at native resolution (do not apply a PBR micro-normal noise floor).
+- **PBR** — use measured scans, zero-Blender CPU baking, or calibrated six-view projections with de-lit albedo, UV utilization **≥ 75%**, linear ORM packing, and exported multi-scale tangent normals (**p95_tilt_deg ≥ 8°** on intended relief; flat `#8080FF` fails).
+- **Other styles** — validate on a held-out camera angle under neutral light.
+
+**STOP —** Present neutral-light macros and style-specific proofs (UV, normal, and channel plates for PBR). Wait for surface approval.
+
+## Gate 4 — Lighting, atmosphere, streaming & performance
+
+**Only now** admit cinematic mood and lighting stills. Stage locked forms and materials to establish value grouping, focal contrast, depth, and motion readability. Verify hybrid GI through occlusion changes (lit, indirect-only, contact shadows).
+
+1. Compile and partition assets offline. Cold-cache transfer through the first playable frame must be **≤ 2.5 MB**; stream distant cells ahead of traversal. Read [threejs-webgpu-and-streaming-traps.md](references/threejs-webgpu-and-streaming-traps.md) before optimizing draws or streaming.
+2. Build for production. Confirm WebGPU, native DPR, 4× MSAA, and zero console, CSP, or GPU errors.
+3. Time an uncontended production run on real hardware: GPU p95 **≤ 8.33 ms** at 2560×1440 and mobile DPR 3 (1170×2532 or landscape), **≤ 16.6 ms** at 3840×2160, with zero playable shader-compile hitches.
+4. Replay the Gate 1 bot and run independent blind critique against external shipped work between polish passes (read [blind-forensic-critique.md](references/blind-forensic-critique.md)). Resolve all Critical and Major gaps.
+
+**STOP —** Present the playable production build, comparative plates, bot replay, and hardware timing evidence. Ship only after human sign-off or explicit end-to-end authorization with passing proof.
+
+## Kill / pivot discipline (`KEEP vs. BURN`)
+
+Classify every failure **before editing**. Keep verified harnesses, interfaces, and approved upstream gates; burn only the failed layer.
+
+- **Instructional Miss** — right direction, localized defect. Apply one surgical fix, replay the failing case, and check neighbors for regressions.
+- **Directional Miss** — wrong topology, feel, silhouette, or vibe. Patching is forbidden: delete the offending layer and rebuild from first principles behind the same interface.
+- **2-Failed-Fixes Flip Rule** — two failed surgical fixes or a sweep with 0% feasible candidates forces a Directional Miss.
+- **External SOTA only** — benchmark exclusively against external shipped work. Use Git for history; maintain one canonical live path with no legacy comparison toggles or self-scored wins.

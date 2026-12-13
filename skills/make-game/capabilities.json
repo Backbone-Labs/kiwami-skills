@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "subsystem": "Runtime & host",
+      "state": "WIRED",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "createWebHost",
+        "HostServices",
+        "showBootError"
+      ],
+      "missing": [],
+      "pointer": "dist/index.d.ts"
+    },
+    {
+      "subsystem": "Game runtime",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/game"
+      ],
+      "primitives": [
+        "createGame",
+        "Game",
+        "GameOptions",
+        "GameView",
+        "GameLevel"
+      ],
+      "missing": [],
+      "pointer": "dist/game/index.d.ts"
+    },
+    {
+      "subsystem": "Loading",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/game"
+      ],
+      "primitives": [
+        "TechnicalLoader",
+        "loadCompressedGltf"
+      ],
+      "missing": [],
+      "pointer": "dist/game/index.d.ts"
+    },
+    {
+      "subsystem": "Frame budget degradation",
+      "state": "WIRED",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "FrameEvents"
+      ],
+      "missing": [],
+      "pointer": "dist/units.d.ts"
+    },
+    {
+      "subsystem": "Transform & entities",
+      "state": "WIRED",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "Transform",
+        "EntityHandle",
+        "worldPos",
+        "rotation",
+        "EntityEntry"
+      ],
+      "missing": [],
+      "pointer": "dist/index.d.ts"
+    },
+    {
+      "subsystem": "Parent & socket hierarchy",
+      "state": "PARTIAL",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "SocketHandle",
+        "SocketEntry"
+      ],
+      "missing": [
+        "generic AttachTo (ext 45, #214)"
+      ],
+      "pointer": "dist/index.d.ts"
+    },
+    {
+      "subsystem": "Camera",
+      "state": "PARTIAL",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "camera",
+        "CameraPlacement",
+        "CameraLens",
+        "LevelCamera",
+        "createTopDownRig"
+      ],
+      "missing": [
+        "camera.attach (ext 45, #214)"
+      ],
+      "pointer": "dist/camera/placement.d.ts"
+    },
+    {
+      "subsystem": "Physics: bodies, raycast, sweep & overlap (Jolt)",
+      "state": "PARTIAL",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "BodySpec",
+        "Collider",
+        "CollisionEvent",
+        "collisionLayers",
+        "WorldQuery"
+      ],
+      "missing": [
+        "kinematic character (world.character over CharacterVirtual, #89)"
+      ],
+      "pointer": "dist/index.d.ts"
+    },
+    {
+      "subsystem": "Physics facade & query recipes",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/physics"
+      ],
+      "primitives": [
+        "LevelPhysics",
+        "BodyWriter",
+        "ColliderWriter",
+        "mantle",
+        "ground"
+      ],
+      "missing": [],
+      "pointer": "dist/physics/index.d.ts"
+    },
+    {
+      "subsystem": "Standalone physics",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/physics"
+      ],
+      "primitives": [
+        "createPhysicsWorld",
+        "PhysicsBox",
+        "createCharacterBody",
+        "CharacterBody"
+      ],
+      "missing": [],
+      "pointer": "dist/physics/index.d.ts"
+    },
+    {
+      "subsystem": "2D physics helpers",
+      "state": "WIRED",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "circle2dBody",
+        "capsule2dBody",
+        "aabb2dCollider",
+        "attachAabb2d",
+        "spawn2d"
+      ],
+      "missing": [],
+      "pointer": "dist/physics2d.d.ts"
+    },
+    {
+      "subsystem": "Animation & AnimGraph",
+      "state": "WIRED",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "createAnimController",
+        "AnimController",
+        "LevelAnim",
+        "AnimGraphHandle",
+        "AnimMontageOptions"
+      ],
+      "missing": [],
+      "pointer": "dist/anim.d.ts"
+    },
+    {
+      "subsystem": "GPU VFX",
+      "state": "WIRED",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "VfxHandle",
+        "VfxEntry"
+      ],
+      "missing": [],
+      "pointer": "dist/units.d.ts"
+    },
+    {
+      "subsystem": "Meshes, materials & lights",
+      "state": "WIRED",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "MeshHandle",
+        "MaterialHandle",
+        "LightEntry",
+        "LIGHT_LIMITS",
+        "linearRgb"
+      ],
+      "missing": [],
+      "pointer": "dist/index.d.ts"
+    },
+    {
+      "subsystem": "Atmosphere & sky",
+      "state": "WIRED",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "Atmosphere",
+        "LevelAtmosphere",
+        "SkyMode",
+        "SunState",
+        "kelvin"
+      ],
+      "missing": [],
+      "pointer": "dist/atmosphere/index.d.ts"
+    },
+    {
+      "subsystem": "Sprites, pixel surface & DoF",
+      "state": "WIRED",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "PixelSurfaceOp",
+        "pixelSurfaceId",
+        "TexelRect",
+        "PixelFit"
+      ],
+      "missing": [],
+      "pointer": "dist/index.d.ts"
+    },
+    {
+      "subsystem": "Save & storage",
+      "state": "WIRED",
+      "imports": [
+        "kiwami"
+      ],
+      "primitives": [
+        "saveSlot",
+        "SaveSnapshot",
+        "WebStorageAdapter",
+        "HostStorage"
+      ],
+      "missing": [],
+      "pointer": "dist/index.d.ts"
+    },
+    {
+      "subsystem": "Game UI",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/ui"
+      ],
+      "primitives": [
+        "createUi",
+        "GameUi",
+        "HudRoot",
+        "UI_THEMES",
+        "projectWorldToScreen"
+      ],
+      "missing": [],
+      "pointer": "dist/ui/index.d.ts"
+    },
+    {
+      "subsystem": "Game UI block themes",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/ui-theme"
+      ],
+      "primitives": [
+        "applyBlockTheme",
+        "loadVisualTasteTokens",
+        "themeFromVisualTaste"
+      ],
+      "missing": [],
+      "pointer": "dist/ui/block-theme.d.mts"
+    },
+    {
+      "subsystem": "Character controller & third-person camera",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/character"
+      ],
+      "primitives": [
+        "createCharacter",
+        "createCharacterAnimation",
+        "createThirdPersonCamera",
+        "extendCharacterGltfLoader",
+        "probeFoot"
+      ],
+      "missing": [],
+      "pointer": "dist/character/index.d.ts"
+    },
+    {
+      "subsystem": "Character perspectives",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/character"
+      ],
+      "primitives": [
+        "CharacterMode",
+        "CharacterView",
+        "rigBonesFromModel",
+        "createViewmodelArms",
+        "ViewmodelArms"
+      ],
+      "missing": [],
+      "pointer": "dist/character/index.d.ts"
+    },
+    {
+      "subsystem": "Enhanced input",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/input"
+      ],
+      "primitives": [
+        "createEnhancedInput",
+        "mappingContext",
+        "delta2dAction",
+        "pointerMotionBinding",
+        "mountTouchOverlay"
+      ],
+      "missing": [],
+      "pointer": "dist/input/index.d.ts"
+    },
+    {
+      "subsystem": "Audio",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/audio"
+      ],
+      "primitives": [
+        "createAudioEngine",
+        "spatial3d",
+        "AUDIO_BUSES",
+        "BUILTIN_MIX_SNAPSHOTS",
+        "sampleRate"
+      ],
+      "missing": [],
+      "pointer": "dist/audio/index.d.ts"
+    },
+    {
+      "subsystem": "Presets",
+      "state": "WIRED",
+      "imports": [
+        "kiwami/preset"
+      ],
+      "primitives": [
+        "encodePreset",
+        "decodePreset",
+        "PRESET_MOODS",
+        "Preset"
+      ],
+      "missing": [],
+      "pointer": "dist/preset/index.d.ts"
+    }
+  ]
+}

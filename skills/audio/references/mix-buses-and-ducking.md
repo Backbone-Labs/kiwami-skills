@@ -7,7 +7,9 @@ Balancing simultaneous gameplay, dialogue, ambience, music, and UI stems; wiring
 Running all sounds flat into a single destination gain causes muddy masking, master bus clipping during intense combat, abrupt voice cutoffs (audible clicks) when voice caps hit, and silent broken audio on iOS Safari or after backgrounding a browser tab.
 
 ## Proven Mechanism
-1. **Canonical bus hierarchy & priority (`kiwami/audio`):** Route every cue to one of the six `AUDIO_BUSES` with built-in priority weights (`PRIORITY_MUSIC` 100, `PRIORITY_DIALOGUE` 95, `PRIORITY_UI` 90, `PRIORITY_HERO` 80, `PRIORITY_FOLEY` 50, `PRIORITY_AMBIENCE` 30). Control mix balance per bus via `setBusGainDb` / `setBusMuted` with ramped transitions (`0.02 s`) rather than hacking individual cue gains.
+1. **Route cues by role.** The eight `AUDIO_BUSES` feed the master. Pair `hero` and `impacts` at hero priority, `foley` and `rivals` at foley priority. Give `ambience`, `dialogue`, `ui` and `music` their own buses. Ramp changes with `setBusGainDb` and `setBusMuted`.
+   - Give related rival loops the same `emitterId`. Before HDR, `ImportanceScheduler` reserves one high and two normal ranks, filters low ranks and virtualizes overflow. Check a fast approach through a crowded scene.
+   - For loud cues, supply `hdr.loudnessDb`, a peak-relative RMS `envelope` in 10 ms bins and a positive `activeRangeDb`. When the tail drops below that range it stops driving the 45 dB window. Listen for smooth recovery behind the impact. Dialogue, UI and music bypass HDR.
 2. **Priority-based sidechain ducking (`duckingRules`):** Use `DEFAULT_DUCKING_RULES` (or custom `registerDuckingRule` entries) so high-priority stems carve space cleanly and recover before the next cue:
    - `dialogue_ducks_music` (`-6 dB`, `60 ms` attack, `200 ms` hold, `450 ms` release, `-36 dB` threshold) and `dialogue_ducks_ambience` (`-5 dB`).
    - `hero_ducks_music` / `hero_ducks_ambience` (`-4 dB`, `30 ms` attack, `100 ms` hold, `300–350 ms` release, `-12 dB` threshold).
@@ -25,4 +27,6 @@ Running all sounds flat into a single destination gain causes muddy masking, mas
 - **Stress & mobile lifecycle proof:** Spawning `> maxVoices` triggers `stealQuietest` / virtualization with zero pops (`getStats()` confirms bounded active voices); first user gesture unlocks on desktop Chrome and mobile Safari, and tab-hide/resume restores loops in phase without stuck silence.
 
 ## Evidence
-`engine/web/src/audio/{core,dynamics,snapshots,units}.ts` and `engine/web/blocks/audio/{index,tuning}.ts` implement the 6-bus priority graph, `DEFAULT_DUCKING_RULES`, `BUILTIN_MIX_SNAPSHOTS`, `25 ms` steal fades, phase-preserving voice virtualization, `-6 dB` headroom / `-1 dB` limiter, and iOS/Safari unlock + lifecycle handling. Full-mix bounce trials validated post-AAC `ebur128` compliance (`-14.0 LUFS`, `≤ -1.6 dBTP`, `13.9–15.7 dB` crest).
+See `engine/web/src/audio/{core,mix,dynamics,snapshots,units}.ts` for priority, loudness, ducking and gain rules. Exercise overflow and active-range recovery with `engine/web/tests/studio_audio.test.mjs`.
+
+Full-mix bounce trials met the delivery targets after AAC encoding (`-14.0 LUFS`, `≤ -1.6 dBTP`, `13.9–15.7 dB` crest).

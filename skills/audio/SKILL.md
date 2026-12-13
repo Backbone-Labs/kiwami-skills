@@ -1,46 +1,80 @@
 ---
 name: audio
-description: Direct, synthesize, spatialize, and mix game audio at Gates 1 and 4 across any genre or art style. Use for gameplay-feedback SFX, offline DSP and neural stems, 3D spatialization, physics occlusion, reverb zones, bus ducking, loudness budgets, and mobile Web Audio unlock.
+description: Wire gameplay feedback at Gate 1 and finish spatial acoustics and the live mix at Gate 4. Use for SFX, moving emitters, occlusion, adaptive music, mobile unlock or masked cues.
 ---
 
 # Audio (Gates 1 & 4)
 
-Treat audio as a core gameplay feedback channel, not a late polish pass. Lock responsive **gameplay-feedback cues in Gate 1** alongside movement and camera feel, then complete **spatial acoustics, occlusion, adaptive music, and final mix/loudness in Gate 4**. Works across realistic, sci-fi, arcade, stylized, and horror directions: never let harsh clipping, static loops, or broken mobile unlock undermine playability.
+## Establish the reference
 
-## 1. Strict Gate 1 vs Gate 4 responsibilities
+Start each game with fresh [reference forensics](../reference-forensics/SKILL.md).
+Choose permitted examples from its genre and a representative gameplay trace.
+Mark approach, contact, load changes, room boundaries and decay. Measure timing,
+spectral balance, modulation, crest and room decay. Derive filter bands, distances
+and decay targets from those examples and the scene scale.
 
-- **Gate 1 — Gameplay-feedback audio (with feel):** Wire real audio cues to simulation events (movement, traversal, impacts, hits, pickups, hazards, state changes, UI confirms) in the same tick as gameplay state. Lock audible feedback hierarchy, anti-fatigue variation, and cross-device gesture unlock (`autoUnlock`) before signing off on feel.
-- **Gate 4 — Spatial polish, acoustics & final mix:** Only after geometry and staging settle, layer 3D HRTF positioning, directional cones, air absorption, physics raycast occlusion (`connectPhysicsOcclusion`), acoustic reverb zones (`BUILTIN_AUDIO_ZONES` / `pyroomacoustics` RIRs), sidechain ducking, pause/state mix snapshots, and verified broadcast loudness.
+Check the [Atlas](https://kiwami-studio.pages.dev/atlas) for tools. Open only
+the reference that matches the task.
 
-## 2. Agent-native tool & runtime ladder
+## Gate 1 · Make actions audible
 
-Check [Atlas](https://kiwami-studio.pages.dev/atlas) and combine offline studio CLI tools with `kiwami/audio` runtime primitives:
+Trigger movement, hits, hazards and UI cues on the simulation tick that
+changes state. Replay the trace with sound on. Check feedback priority,
+variant shuffle, pitch and gain jitter, cooldowns and first-gesture unlock
+on desktop and mobile Safari.
 
-1. **Open-weights neural SFX stems:** Use [OpenMOSS MOSS-SoundEffect v2.0](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0) (`MossSoundEffectPipeline.from_pretrained("OpenMOSS-Team/MOSS-SoundEffect-v2.0")`, Apache-2.0 DiT + Flow Matching + DAC VAE + Qwen3) on GPU to generate micro-chaotic organic raw stems (mechanical grit, foliage, creatures, impacts, ambience).
-2. **Offline studio DSP & mastering:** Use [Spotify Pedalboard](https://github.com/spotify/pedalboard) (`Pedalboard`, `HighpassFilter`, `LowpassFilter`, `Compressor`, `Distortion`, `Reverb`, `Convolution`, `Limiter`, `AudioFile`) in Python to carve fatiguing resonances, shape dynamics, and master stems offline without a DAW.
-3. **Measured room impulse responses:** Use [pyroomacoustics](https://github.com/LCAV/pyroomacoustics) (`pra.inverse_sabine`, `pra.ShoeBox`, `pra.Material`, `add_source`, `add_microphone`, `compute_rir`) to synthesize physically grounded hybrid ISM/ray-traced RIRs from level room dimensions and wall absorption.
-4. **Pure-CPU DSP & `AudioWorklet` synthesis:** Use deterministic offline Python DSP (`numpy`/`scipy`) or prewarmed 128-frame `AudioWorkletProcessor` loops for zero-dependency procedural fallbacks, sub-bass layers, wind, and continuous physics-driven excitation.
-5. **Kiwami audio runtime & block:** Use `createGameAudio` (`engine/web/blocks/audio`) and `kiwami/audio` (`createAudioEngine`, `BUILTIN_AUDIO_ZONES`, `BUILTIN_MIX_SNAPSHOTS`, `DEFAULT_DUCKING_RULES`, `connectPhysicsOcclusion`, `attachEmitter`, `syncListener`, `playAt`, `addZone`, `registerCue`, `pushSnapshot`, `playAdaptiveMusic`).
+Use [SFX synthesis and layering](references/sfx-synthesis-and-layering.md)
+to build the dry sources.
 
-## 3. Core audio invariants (any genre or style)
+- For chaotic broadband detail, record dry mono takes, use verified CC0 recordings
+  or generate locally with Apache-2.0 open weights. Record provenance, license
+  and required notices. Exclude paid packs and paid APIs.
+- Use CPU DSP for coherent sub weight, wind, wakes, scrape texture and surgical
+  EQ. Generate diffuse impulse responses with pyroomacoustics. Remove direct
+  sound and early arrivals already rendered by the engine.
+- Listen to each stem. Reject ringing, repetitive or noisy takes. Align phase,
+  trim loop joins and retain the dry sources and control data for revision.
 
-- **Diegetic feedback hierarchy:** Route every voice to a canonical bus (`AUDIO_BUSES`: `hero`, `foley`, `ambience`, `dialogue`, `ui`, `music`) with clear priority ordering (`music` 100, `dialogue` 95, `ui` 90, `hero` 80, `foley` 50, `ambience` 30) so critical gameplay cues always cut through background beds.
-- **Zero clipping & headroom discipline:** Keep `-6 dB` bus headroom (`DEFAULT_HEADROOM_DB`) and `-1 dB` master limiting (`DEFAULT_LIMITER_THRESHOLD_DB`). Master delivered mixes to `-16` to `-12 LUFS` integrated, true peak `≤ -1.0 dBTP`, and mono-coherent bass (`< 120 Hz` L/R correlation `≥ +0.85`).
-- **Anti-fatigue variation:** Never trigger an identical static one-shot repeatedly. Use multi-variant shuffle bags (`registerCue({ variants })`), micro pitch/gain jitter (`pitchJitter`, `gainJitter`), and per-cue cooldowns.
-- **Single-tick AV sync & closed-loop listening:** Dispatch cues from simulation timestamps/collisions, never UI label scrapes. Verify bounces by both automated spectral/loudness analysis and direct ear audition—never ship audio deaf.
-- **Seamless mobile & browser lifecycle:** Enable gesture unlock (`autoUnlock` / `bindGestureUnlock` on `pointerup`, `touchend`, `click`, `keydown`) and automatic tab-hide suspend/resume + iOS `interrupted` recovery (`attachLifecycleListeners`).
+## Gate 4 · Connect physics to sound
 
-## 4. On-demand references (1 hop deep)
+Once geometry and staging settle, check [spatial acoustics and occlusion](references/spatial-acoustics-and-occlusion.md).
 
-Load only the reference matching the active audio task:
+Use `await game.audio.use()` or standalone `createAudioEngine()`.
+Load cues before play and unlock from a gesture. In standalone games,
+call `audio.step(seconds(dt))` each frame with elapsed seconds. The audio
+block pairs `createGameAudio()` with `connectGeometry(root)` and `syncListener(camera, dt)`.
 
-| Trigger | Read |
-|---|---|
-| Designing SFX stems, transient/body/tail layering, neural + `Pedalboard` DSP chains, seamless state-driven loops, or anti-fatigue variation | [SFX synthesis and layering](references/sfx-synthesis-and-layering.md) |
-| Setting up 3D HRTF attenuation, directional cones, air absorption, physics raycast occlusion, or `pyroomacoustics` / zone reverb | [Spatial acoustics and occlusion](references/spatial-acoustics-and-occlusion.md) |
-| Configuring bus hierarchy, sidechain ducking, pause/state mix snapshots, voice stealing, LUFS/true-peak checks, or mobile unlock | [Mix buses and ducking](references/mix-buses-and-ducking.md) |
+- Call `audio.setAcoustics(await RaycastAcoustics.create(triangles))`. Tag opaque world triangles by material.
+  Use `invalidate(updatedTriangles)` after structural changes. Check aperture
+  bleed, reflected direction on head turns and the old room's fading tail.
+  Reserve zones for levels without acoustic geometry.
+- Update listener and source poses each frame. Use `motion.wakeCue` for a closest-approach wake
+  alongside continuous HRTF and resampling Doppler. Check a slow overtake too.
+- Load independent on-load, off-load and idle recordings with measured periods
+  as a `vehicle` bank. Drive `setVehicle` from load and rate. Solo intake and
+  exhaust, then sweep through coast, shift, boost and limiter transitions.
+- Send contacts to `PhysicsFoleyRouter`. Give each material three transient
+  tiers, a body, close debris and a mono bass take. Select the transient by
+  normal approach speed and scale gain by impulse. Update air and scrape
+  loops from force, slip and rotation. Release each body when motion ends.
 
-## 5. Gate 1 & Gate 4 exit proof
+Use [mix buses and ducking](references/mix-buses-and-ducking.md) for the final mix.
 
-1. **Gate 1 gameplay-feedback proof:** Replay the deterministic gameplay trace with live audio enabled; verify every core action, hit, hazard, and UI confirm fires on the exact simulation tick with variant/pitch variation, zero clipping, and clean first-gesture unlock on desktop and mobile Safari.
-2. **Gate 4 spatial & final-mix proof:** Present rendered stereo + mono-sum bounces audited by both ear and automated metrics (`ebur128` `-16..-12 LUFS`, `≤ -1.0 dBTP`, `< 120 Hz` correlation `≥ +0.85`), occluded vs. unobstructed A/B checks, acoustic zone transitions without clicks, and pause-snapshot/ducking verification.
+- Group rival loops by emitter ID. Check importance ranks before HDR. Supply
+  peak-relative RMS bins and an active range for loud cues. Check that the
+  pack recovers during decay and speech, music and UI stay outside the window.
+- Test dialogue ducking, pause and resume, adaptive music stems, voice
+  overflow and recovery after an interrupted browser session.
+
+## Listening gate for both stages
+
+Bounce each stem and the runtime mix after every change. Have an audio-capable
+reviewer listen directly to the files, using `read_file` where supported.
+Compare at matched loudness in stereo and mono. Ask for direction, event order,
+masked cues and timestamped defects. Fix the responsible layer and repeat
+until the listener signs off. If listening is unavailable, mark QA incomplete.
+
+Measure the decoded delivery too. Target −16 to −12 LUFS integrated,
+≤ −1 dBTP and bass correlation ≥ +0.85 for the full mix. Check underruns,
+seams and frame cost during live play. Meters and spectrograms cannot approve
+the sound.

@@ -345,17 +345,17 @@
       "subsystem": "Audio",
       "state": "WIRED",
       "imports": [
-        "kiwami/audio"
+        "kiwami-studio/audio"
       ],
       "primitives": [
         "createAudioEngine",
         "spatial3d",
-        "AUDIO_BUSES",
-        "BUILTIN_MIX_SNAPSHOTS",
-        "sampleRate"
+        "RaycastAcoustics",
+        "MovingEmitterTracker",
+        "PhysicsFoleyRouter"
       ],
       "missing": [],
-      "pointer": "dist/audio/index.d.ts"
+      "pointer": "src/audio/index.ts"
     },
     {
       "subsystem": "Presets",

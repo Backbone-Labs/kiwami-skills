@@ -87,7 +87,7 @@ Build one space between frozen portals at a time. Rehearse approach, choice, fai
 
 **Only now** admit cinematic mood and lighting stills. Stage locked forms and materials to establish value grouping, focal contrast, depth, and motion readability. Verify hybrid GI through occlusion changes (lit, indirect-only, contact shadows).
 
-1. Compile and partition assets offline. Cold-cache transfer through the first playable frame must be **≤ 2.5 MB**; stream distant cells ahead of traversal. Read [threejs-webgpu-and-streaming-traps.md](references/threejs-webgpu-and-streaming-traps.md) before optimizing draws or streaming.
+1. Compile and partition assets offline. Cold-cache transfer through the first playable frame must be **≤ 2.5 MB**; stream distant cells ahead of traversal. Read [threejs-webgpu-and-streaming-traps.md](references/threejs-webgpu-and-streaming-traps.md) before optimizing draws, choosing r187 WebGPU packages, or wiring tuning/profiling (`blocks/debug-hud`).
 2. Build for production. Confirm WebGPU, native DPR, 4× MSAA, and zero console, CSP, or GPU errors.
 3. Time an uncontended production run on real hardware: GPU p95 **≤ 8.33 ms** at 2560×1440 and mobile DPR 3 (1170×2532 or landscape), **≤ 16.6 ms** at 3840×2160, with zero playable shader-compile hitches.
 4. Replay the Gate 1 bot and run independent blind critique against external shipped work between polish passes (read [blind-forensic-critique.md](references/blind-forensic-critique.md)). Resolve all Critical and Major gaps.

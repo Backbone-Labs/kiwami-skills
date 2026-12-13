@@ -24,7 +24,7 @@ Check [Atlas](https://kiwami-studio.pages.dev/atlas) and prefer zero-GUI CLI/run
    gltf-transform optimize in.glb out.glb --flatten false --join false --simplify false --prune false --compress meshopt
    ```
    `meshopt` compresses geometry and resampled animation tracks (`--resample`); `--flatten`/`--join`/`--prune` can strip named joints, sockets, or morph targets. Always diff bone names, IBMs, and sampled world transforms after decode.
-5. **Headless Blender fallback:** Use headless `bpy` only when custom weight painting, control-rig baking, or complex mocap/BVH retargeting exceeds the tools above.
+5. **Keyframed choreography & Blender fallback:** Author multi-track camera/reload curves in **`Theatre.js` Studio** and play exported JSON via `@theatre/core` synced to the game clock (see [WebGPU stack notes](../make-game/references/threejs-webgpu-and-streaming-traps.md)); drop to headless `bpy` only when custom weight painting, control-rig baking, or complex mocap/BVH retargeting exceeds the tools above.
 
 ## 3. Core deformation & solver invariants
 

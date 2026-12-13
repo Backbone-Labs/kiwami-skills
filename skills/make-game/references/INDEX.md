@@ -7,7 +7,7 @@ Read only the row for the current gate. Every reference is one hop deep and stay
 | Gate | Trigger | Read |
 |---|---|---|
 | 0–4 | Adjectives exist, but no testable mechanism or primary source | [Hunt primary evidence](how-to-research-craft.md) |
-| 4 | Draw calls drop yet frame time rises, cold load exceeds 2.5 MB, or compression breaks rigs | [WebGPU and streaming traps](threejs-webgpu-and-streaming-traps.md) |
+| 4 | Draw calls drop yet frame time rises, cold load exceeds 2.5 MB, or choosing debug HUD / profiling / r187 WebGPU packages | [WebGPU and streaming traps](threejs-webgpu-and-streaming-traps.md) |
 | 4 | A hero still looks good, but motion cues fail or GPU timing is unverified | [Blind forensic critique](blind-forensic-critique.md) |
 
 ## Composable skill library (3-tier ontology)

@@ -7,12 +7,15 @@ A physically based asset reads as plastic, flat, repetitively tiled, or loses mi
 Flat `#8080FF` normal maps pass visual glances when busy albedo hides them. Swapping sRGB/linear color spaces or ORM channels washes out roughness and crushes metalness. Hand-scripting headless Blender bake graphs wastes time when CPU bakers and periodic PBR synthesizers already produce verified glTF maps.
 
 ## Proven Mechanism
-1. **Zero-Blender CPU baking (`bluedraft-baker`):** For untextured multi-part assemblies, bake UVs, AO, procedural finishes, and decals on CPU into a self-contained GLB plus lossless QA plates:
-   ```sh
-   bluedraft-baker doctor --json
-   bluedraft-baker bake --in raw.glb --config recipe.json --out out.glb --out-png out-png.glb --qa-dir maps --res 2048 --ao-dirs 48
-   ```
-   Keep the source GLB: baking repacks UVs, replaces maps, and merges parts by default (use named layers/pivots for moving parts). Inspect `maps/{basecolor,normal,orm,emissive}.png` before rigging or compression.
+1. **Zero-Blender CPU baking (`bluedraft-baker`):** For untextured hard-surface assemblies, bake UVs, CPU ambient occlusion, procedural finishes, and decals into a self-contained GLB plus lossless QA plates in four stages:
+   - **Pre-pass:** Decompress Meshopt and run `dequantize()` (`@gltf-transform/core` + `MeshoptDecoder`) into one embedded uncompressed buffer before baking.
+   - **Selective UV unwrap:** Pre-unwrap UV-less hollow, concave, or decal-receiving CAD parts (`xatlas` WASM or `sculta` LSCM `unwrap()`) so default box projection never overlaps interior walls onto exterior AO or decals.
+   - **Offline bake:** Point `plate.dir` at local CC0 or self-authored PNG tile folders instead of embedded `builtin:*` plates. For articulated meshes, set `group_mode: "layers"` with `preserve_layer_transforms: true` (1-level moving pivots survive intact; nested multi-level hierarchies flatten to root siblings and re-parent post-bake or at runtime):
+     ```sh
+     bluedraft-baker doctor --json
+     bluedraft-baker bake --in raw.glb --config recipe.json --out out.glb --out-png out-png.glb --qa-dir maps --res 2048 --ao-dirs 48
+     ```
+   - **Delivery post-pass:** Inspect `maps/{basecolor,normal,orm,emissive}.png`, then run `gltf-transform` `quantize` + `meshopt` on the uncompressed `FLOAT32` output to cut delivery GLB size by ~60–76%.
 2. **Seamless tileable PBR (`hypbr`):** For tiling surfaces, query the 500-material calibrated atlas or synthesize exact periodic (`0.00 px` seam error) sets:
    ```sh
    hypbr atlas search "<surface>"

@@ -23,6 +23,7 @@ Detailing parts in isolation without an outer spatial envelope bakes in drift an
    - Block primary masses and negative space first. Cut holes and recesses **before** beveling; bound every bevel radius by the smallest adjacent clearance and recheck wall thickness via cross-sections.
    - Author continuous curved shells from one curvature-constrained cross-section with shared trim curves and analytic/weighted normals; never graft two independent surfaces across a tangent break.
    - Sweep every articulated joint through full travel (`min` to `max`) and test interference at the tightest pose.
+4. **Gate 2 → Gate 3 baking handoff (`bluedraft-baker`):** When handing hard-surface clay to offline CPU PBR/AO/decal baking (see `materials-and-lighting` / `pbr-authoring-and-baking.md`), retain an uncompressed single-buffer GLB (or decompress Meshopt + `dequantize()` pre-bake), pre-unwrap UV-less hollow or decal-receiving CAD parts (`xatlas` WASM or `sculta` LSCM `unwrap()`), and preserve stable part layer names for moving pivots.
 
 ## Hard Proof Gate
 - Post-export topology audit after welding coincident seam vertices **within each solid**: `0` non-manifold edges/vertices, `0` degenerate triangles, outward winding, and `0` unintended floating islands.

@@ -5,7 +5,7 @@ description: Run a five-gate browser game production pipeline in Three.js WebGPU
 
 # Make a game in five gates
 
-Every 3D demo/game must compose existing Kiwami blocks (`lighting`, `materials`, `foliage`, `character`, `audio`, `hud`, `debug-hud`) instead of hand-rolling; only hand-roll what is not supported by an existing block.
+Every 3D demo/game must compose `kiwami-studio/*` runtime primitives (`game`, `lighting`, `materials`, `foliage`, `character`, `physics`, `audio`, `input`, `ui`) and source-owned UI blocks (`hud`, `hud-shooter`, `hud-racer`, `menu-title`, `menu-pause`, `debug-hud`) instead of hand-rolling; only hand-roll what is not supported.
 
 ## Turn contract & progressive disclosure
 
@@ -47,7 +47,7 @@ Every 3D demo/game must compose existing Kiwami blocks (`lighting`, `materials`,
 
 **Admit** blockout commentary, input timing, movement traces, maps, and measured terrain. Exclude model detail, textures, mood light, and art references. Route layout to [level-design](../level-design/SKILL.md), motion/camera to [gameplay-feel](../gameplay-feel/SKILL.md), game UI and HUD to [ui-and-hud](../ui-and-hud/SKILL.md), and gameplay cues to [audio](../audio/SKILL.md).
 
-- **Boot on the real engine and blocks from commit 1.** "Graybox" means untextured clay/grid geometry—never bypassing `createGame()` or installed Kiwami blocks (`character`, `lighting`, `audio`, `hud*`, `menu-*`, `debug-hud`) with throwaway raw Three.js or bare `createCharacterBody` capsules. Use the installed `character` block's default rig and 68-bone FPS viewmodel arms directly in Gate 1; never author or skin custom arms or bodies during graybox. Keep `debug-hud` mounted behind its toggle from the first playable frame.
+- **Boot on the real engine from commit 1.** "Graybox" means untextured clay/grid geometry—never bypassing `createGame()` or `kiwami-studio/*` primitives (`character`, `lighting`, `audio`, `physics`) and UI blocks (`hud*`, `menu-*`, `debug-hud`) with throwaway raw Three.js or bare `createCharacterBody` capsules. Use `kiwami-studio/character`'s default rig and 68-bone FPS viewmodel arms directly in Gate 1; never author or skin custom arms or bodies during graybox. Keep `debug-hud` mounted behind its toggle from the first playable frame.
 - Run the smallest playable loop on a world-space **1 m** grid. Lock eye height, body bounds, step, reach, acceleration, and stopping distance before sizing spaces.
 - Tag semantic affordances in world geometry and spatial queries (cover heights, traversable lips, hazards, objectives, landmarks).
 - Wire real input, physics, audio cues, failure, and restart across target devices (pointer lock, controller, touch, audio unlock).
@@ -87,11 +87,12 @@ Build one space between frozen portals at a time. Rehearse approach, choice, fai
 - **PBR** — use measured scans, zero-Blender CPU baking, or calibrated six-view projections with de-lit albedo, UV utilization **≥ 75%**, linear ORM packing, and exported multi-scale tangent normals (**p95_tilt_deg ≥ 8°** on intended relief; flat `#8080FF` fails).
 - **Other styles** — validate on a held-out camera angle under neutral light.
 
-**STOP —** Present neutral-light macros and style-specific proofs (UV, normal, and channel plates for PBR). Wait for surface approval.
+- **Ruthless per-prop visual review.** Before advancing past Gate 2/3, inspect close-up 1:1 shots of every visible hero prop (architecture, rails, lanterns, rocks, weapons) and reject generic "Three.js shiny plastic" or blobby procedural silhouettes—spawn focused sub-passes on individual weak props until every visible detail matches the bar.
+- **STOP —** Present neutral-light macros and style-specific proofs (UV, normal, and channel plates for PBR). Wait for surface approval.
 
 ## Gate 4 — Lighting, atmosphere, streaming & performance
 
-Recheck prompt visibility, contrast and reduced motion under final lighting with [ui-and-hud](../ui-and-hud/SKILL.md).
+Recheck prompt visibility and contrast under final lighting with [ui-and-hud](../ui-and-hud/SKILL.md).
 
 **Only now** admit cinematic mood and lighting stills. Stage locked forms and materials to establish value grouping, focal contrast, depth, and motion readability. Verify hybrid GI through occlusion changes (lit, indirect-only, contact shadows).
 

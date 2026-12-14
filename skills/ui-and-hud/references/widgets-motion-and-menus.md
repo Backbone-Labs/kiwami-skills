@@ -23,7 +23,7 @@ scene. Menu focus and gameplay target selection have separate lifetimes.
   Supply scene luminance per region to strengthen the strip from 36% to 64%
   over bright patches. Include shape and text for color-independent recognition.
 - For DOM menus, pass one `createScreenStack({ host, canvas, input, audio })`
-  from `kiwami/ui` to both blocks as `stack`. Push a child with
+  from `kiwami-studio/ui` to both blocks as `stack`. Push a child with
   `stack.push({ element, back: () => stack.pop() })`. Only the top screen
   owns navigation and the bottom legend. Back restores the initiating row.
   Freeze world updates in `onSuspendGameplay` and resume in `onResumeGameplay`.

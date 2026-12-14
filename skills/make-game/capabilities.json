@@ -1,391 +1,85 @@
 {
-  "version": 1,
+  "version": 2,
   "rows": [
     {
-      "subsystem": "Runtime & host",
+      "subsystem": "Game runtime & loading",
       "state": "WIRED",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "createWebHost",
-        "HostServices",
-        "showBootError"
-      ],
-      "missing": [],
-      "pointer": "dist/index.d.ts"
-    },
-    {
-      "subsystem": "Game runtime",
-      "state": "WIRED",
-      "imports": [
-        "kiwami/game"
-      ],
-      "primitives": [
-        "createGame",
-        "Game",
-        "GameOptions",
-        "GameView",
-        "GameLevel"
-      ],
+      "imports": ["kiwami-studio/game"],
+      "primitives": ["createGame", "Game", "GameOptions", "GameView", "GameLevel", "TechnicalLoader", "loadCompressedGltf"],
       "missing": [],
       "pointer": "dist/game/index.d.ts"
     },
     {
-      "subsystem": "Loading",
+      "subsystem": "Lighting, atmosphere & GI probes",
       "state": "WIRED",
-      "imports": [
-        "kiwami/game"
-      ],
-      "primitives": [
-        "TechnicalLoader",
-        "loadCompressedGltf"
-      ],
+      "imports": ["kiwami-studio/lighting"],
+      "primitives": ["createLighting", "createDaylightCycle", "sampleDaylight", "createProbeGrid", "readOptics"],
       "missing": [],
-      "pointer": "dist/game/index.d.ts"
+      "pointer": "dist/lighting/index.d.ts"
     },
     {
-      "subsystem": "Frame budget degradation",
+      "subsystem": "Materials & anti-tiling PBR",
       "state": "WIRED",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "FrameEvents"
-      ],
+      "imports": ["kiwami-studio/materials"],
+      "primitives": ["createMaterial", "createUnlitMaterial", "bindTexture", "sampleHexAntiTiledPBR", "createCourtyardMaterials", "createReflectingPool"],
       "missing": [],
-      "pointer": "dist/units.d.ts"
+      "pointer": "dist/materials/index.d.ts"
     },
     {
-      "subsystem": "Transform & entities",
+      "subsystem": "Foliage & procedural trees",
       "state": "WIRED",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "Transform",
-        "EntityHandle",
-        "worldPos",
-        "rotation",
-        "EntityEntry"
-      ],
+      "imports": ["kiwami-studio/foliage"],
+      "primitives": ["createForest", "createTree", "scatterTrees", "createPlantingBeds", "createRiverEnvironment"],
       "missing": [],
-      "pointer": "dist/index.d.ts"
+      "pointer": "dist/foliage/index.d.ts"
     },
     {
-      "subsystem": "Parent & socket hierarchy",
-      "state": "PARTIAL",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "SocketHandle",
-        "SocketEntry"
-      ],
-      "missing": [
-        "generic AttachTo (ext 45, #214)"
-      ],
-      "pointer": "dist/index.d.ts"
-    },
-    {
-      "subsystem": "Camera",
-      "state": "PARTIAL",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "camera",
-        "CameraPlacement",
-        "CameraLens",
-        "LevelCamera",
-        "createTopDownRig"
-      ],
-      "missing": [
-        "camera.attach (ext 45, #214)"
-      ],
-      "pointer": "dist/camera/placement.d.ts"
-    },
-    {
-      "subsystem": "Physics: bodies, raycast, sweep & overlap (Jolt)",
-      "state": "PARTIAL",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "BodySpec",
-        "Collider",
-        "CollisionEvent",
-        "collisionLayers",
-        "WorldQuery"
-      ],
-      "missing": [
-        "kinematic character (world.character over CharacterVirtual, #89)"
-      ],
-      "pointer": "dist/index.d.ts"
-    },
-    {
-      "subsystem": "Physics facade & query recipes",
+      "subsystem": "Physics (Jolt) & escape hatch",
       "state": "WIRED",
-      "imports": [
-        "kiwami/physics"
-      ],
-      "primitives": [
-        "LevelPhysics",
-        "BodyWriter",
-        "ColliderWriter",
-        "mantle",
-        "ground"
-      ],
+      "imports": ["kiwami-studio/physics"],
+      "primitives": ["createPhysicsWorld", "createCharacterBody", "physicsBindings", "getJoltBindings", "mantle", "ground", "RigidBody", "PhysicsImpact"],
       "missing": [],
       "pointer": "dist/physics/index.d.ts"
     },
     {
-      "subsystem": "Standalone physics",
+      "subsystem": "Character, ALS locomotion & 68-bone FPS viewmodel",
       "state": "WIRED",
-      "imports": [
-        "kiwami/physics"
-      ],
-      "primitives": [
-        "createPhysicsWorld",
-        "PhysicsBox",
-        "RigidBodyConfig",
-        "RigidBody",
-        "PhysicsImpact",
-        "createCharacterBody",
-        "CharacterBody"
-      ],
-      "missing": [],
-      "pointer": "dist/physics/index.d.ts"
-    },
-    {
-      "subsystem": "2D physics helpers",
-      "state": "WIRED",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "circle2dBody",
-        "capsule2dBody",
-        "aabb2dCollider",
-        "attachAabb2d",
-        "spawn2d"
-      ],
-      "missing": [],
-      "pointer": "dist/physics2d.d.ts"
-    },
-    {
-      "subsystem": "Animation & AnimGraph",
-      "state": "WIRED",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "createAnimController",
-        "AnimController",
-        "LevelAnim",
-        "AnimGraphHandle",
-        "AnimMontageOptions"
-      ],
-      "missing": [],
-      "pointer": "dist/anim.d.ts"
-    },
-    {
-      "subsystem": "GPU VFX",
-      "state": "WIRED",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "VfxHandle",
-        "VfxEntry"
-      ],
-      "missing": [],
-      "pointer": "dist/units.d.ts"
-    },
-    {
-      "subsystem": "Meshes, materials & lights",
-      "state": "WIRED",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "MeshHandle",
-        "MaterialHandle",
-        "LightEntry",
-        "LIGHT_LIMITS",
-        "linearRgb"
-      ],
-      "missing": [],
-      "pointer": "dist/index.d.ts"
-    },
-    {
-      "subsystem": "Atmosphere & sky",
-      "state": "WIRED",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "Atmosphere",
-        "LevelAtmosphere",
-        "SkyMode",
-        "SunState",
-        "kelvin"
-      ],
-      "missing": [],
-      "pointer": "dist/atmosphere/index.d.ts"
-    },
-    {
-      "subsystem": "Sprites, pixel surface & DoF",
-      "state": "WIRED",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "PixelSurfaceOp",
-        "pixelSurfaceId",
-        "TexelRect",
-        "PixelFit"
-      ],
-      "missing": [],
-      "pointer": "dist/index.d.ts"
-    },
-    {
-      "subsystem": "Save & storage",
-      "state": "WIRED",
-      "imports": [
-        "kiwami"
-      ],
-      "primitives": [
-        "saveSlot",
-        "SaveSnapshot",
-        "WebStorageAdapter",
-        "HostStorage"
-      ],
-      "missing": [],
-      "pointer": "dist/index.d.ts"
-    },
-    {
-      "subsystem": "Game UI",
-      "state": "WIRED",
-      "imports": [
-        "kiwami/ui"
-      ],
-      "primitives": [
-        "createUi",
-        "GameUi",
-        "HudRoot",
-        "UI_THEMES",
-        "projectWorldToScreen",
-        "resolveHudFrame",
-        "resolveHudSafeRect",
-        "createHudShell",
-        "createScreenStack",
-        "WorldPromptLayer",
-        "renderBindingGlyph",
-        "createHoldRing",
-        "createSegmentedMeter",
-        "formatHudCount",
-        "HUD_COLORS"
-      ],
-      "missing": [],
-      "pointer": "dist/ui/index.d.ts"
-    },
-    {
-      "subsystem": "Game UI block themes",
-      "state": "WIRED",
-      "imports": [
-        "kiwami/ui-theme"
-      ],
-      "primitives": [
-        "applyBlockTheme",
-        "loadVisualTasteTokens",
-        "themeFromVisualTaste"
-      ],
-      "missing": [],
-      "pointer": "dist/ui/block-theme.d.mts"
-    },
-    {
-      "subsystem": "Character controller & third-person camera",
-      "state": "WIRED",
-      "imports": [
-        "kiwami/character"
-      ],
-      "primitives": [
-        "createCharacter",
-        "createCharacterAnimation",
-        "createThirdPersonCamera",
-        "extendCharacterGltfLoader",
-        "probeFoot"
-      ],
+      "imports": ["kiwami-studio/character"],
+      "primitives": ["createCharacter", "createAlsPlayer", "createPlayer", "bindAlsControls", "createRifleEquipment", "createViewmodelMount", "createWeaponChoreographyPlayer", "extendCharacterGltfLoader", "rigBonesFromModel", "probeFoot", "solveTwoBoneArmIK"],
       "missing": [],
       "pointer": "dist/character/index.d.ts"
     },
     {
-      "subsystem": "Character perspectives",
+      "subsystem": "Spatial audio & raycast acoustics",
       "state": "WIRED",
-      "imports": [
-        "kiwami/character"
-      ],
-      "primitives": [
-        "CharacterMode",
-        "CharacterView",
-        "rigBonesFromModel",
-        "CharacterAnimState",
-        "ViewmodelEquipment",
-        "createViewmodelPresentation",
-        "ViewmodelArms"
-      ],
+      "imports": ["kiwami-studio/audio"],
+      "primitives": ["createAudioEngine", "createGameAudio", "RaycastAcoustics", "PhysicsFoleyRouter", "MovingEmitterTracker", "HdrWindowController", "BUILTIN_AUDIO_ZONES"],
       "missing": [],
-      "pointer": "dist/character/index.d.ts"
+      "pointer": "dist/audio/index.d.ts"
     },
     {
-      "subsystem": "Enhanced input",
+      "subsystem": "Enhanced input (keyboard, mouse, gamepad, touch)",
       "state": "WIRED",
-      "imports": [
-        "kiwami/input"
-      ],
-      "primitives": [
-        "createEnhancedInput",
-        "mappingContext",
-        "delta2dAction",
-        "pointerMotionBinding",
-        "mountTouchOverlay",
-        "resolveBindingGlyph",
-        "BindingGlyph"
-      ],
+      "imports": ["kiwami-studio/input"],
+      "primitives": ["createEnhancedInput", "attachKeyboardMouseAdapter", "createGamepadAdapter", "createTouchInputSurface", "mappingContext", "digitalAction", "axis1dAction", "axis2dAction", "delta2dAction", "resolveBindingGlyph"],
       "missing": [],
       "pointer": "dist/input/index.d.ts"
     },
     {
-      "subsystem": "Audio",
+      "subsystem": "DOM HUD shell, world prompts & screen stack",
       "state": "WIRED",
-      "imports": [
-        "kiwami-studio/audio"
-      ],
-      "primitives": [
-        "createAudioEngine",
-        "spatial3d",
-        "RaycastAcoustics",
-        "MovingEmitterTracker",
-        "PhysicsFoleyRouter"
-      ],
+      "imports": ["kiwami-studio/ui", "kiwami-studio/ui-theme"],
+      "primitives": ["createHudShell", "acquireScreenStack", "createScreenStack", "WorldPromptLayer", "createWorldAnchors", "createHoldRing", "createSegmentedMeter", "renderBindingGlyph", "applyBlockTheme"],
       "missing": [],
-      "pointer": "src/audio/index.ts"
+      "pointer": "dist/ui/index.d.ts"
     },
     {
-      "subsystem": "Presets",
+      "subsystem": "Source-owned UI & HUD blocks (CLI)",
       "state": "WIRED",
-      "imports": [
-        "kiwami/preset"
-      ],
-      "primitives": [
-        "encodePreset",
-        "decodePreset",
-        "PRESET_MOODS",
-        "Preset"
-      ],
+      "imports": ["npx kiwami-studio add hud hud-shooter hud-racer menu-title menu-pause debug-hud"],
+      "primitives": ["hud", "hud-shooter", "hud-racer", "menu-title", "menu-pause", "debug-hud"],
       "missing": [],
-      "pointer": "dist/preset/index.d.ts"
+      "pointer": "registry/registry.json"
     }
   ]
 }

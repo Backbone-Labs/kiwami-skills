@@ -22,7 +22,7 @@ Flat `#8080FF` normal maps pass visual glances when busy albedo hides them. Swap
    hypbr synth <material_id> --size 2048 --weather-preset aged
    ```
    Use the spec card's `real_world_size_m` for physical UV scale and measured roughness/metalness bounds.
-3. **Linear ORM packing & color spaces:** Pack cavity AO in **R**, calibrated roughness in **G**, and metalness in **B** (`orm.png`). In `kiwami/materials`, call `bindTexture(albedo, 'color')` (`THREE.SRGBColorSpace`) and `bindTexture(normal | orm, 'data')` (`THREE.NoColorSpace`), or construct triplanar hex-anti-tiled surfaces via `createMaterial({ textures, scale, groundY })`.
+3. **Linear ORM packing & color spaces:** Pack cavity AO in **R**, calibrated roughness in **G**, and metalness in **B** (`orm.png`). In `kiwami-studio/materials`, call `bindTexture(albedo, 'color')` (`THREE.SRGBColorSpace`) and `bindTexture(normal | orm, 'data')` (`THREE.NoColorSpace`), or construct triplanar hex-anti-tiled surfaces via `createMaterial({ textures, scale, groundY })`.
 4. **Anti-tiling by surface class:** On organic surfaces (soil, stone, foliage, plaster), sample through `sampleHexAntiTiledPBR(albedo, normal, orm, uv, meanAlbedo)` so stochastic hex rotations with `dFdx`/`dFdy` gradients and variance-preserving blending eliminate macro tiling without blurring normals. Keep structured surfaces (brick, tiles, panels) grid-aligned.
 5. **Measured reflectance discipline:** Keep dielectric albedos within physically plausible linear bounds (avoid crushed `0.0` blacks or blown `> 0.85` whites), separate painted vs chipped bare-metal zones in metalness/roughness, and never bake cast shadows into albedo.
 

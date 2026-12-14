@@ -1,0 +1,41 @@
+# Widgets, motion and menus
+
+## Trigger
+
+Digits shift on pickup, a flash washes out instructions, or closing a menu
+also activates a nearby target.
+
+## Trap
+
+Smoothing authoritative numbers delays feedback. A global dark plate hides the
+scene. Menu focus and gameplay target selection have separate lifetimes.
+
+## Proven mechanism
+
+- Commit related counts together. Use `formatHudCount`, a right-aligned run of
+  fixed cells and tabular figures. Allocate enough cells for the maximum.
+- Mount `createSegmentedMeter` once per stable ID. Use gameplay plate boundaries.
+  Update fill immediately. Advance the delayed trail with elapsed seconds via
+  `stepMeterDrain`. Keep the empty track dark. Pulse the remaining critical
+  fill once per second and retain a static warning symbol under reduced motion.
+- Composite `HUD_COLORS` in display sRGB after tone mapping. Pair a 1 px dark
+  keyline and a two-pixel downward shadow with a feathered local strip.
+  Supply scene luminance per region to strengthen the strip from 36% to 64%
+  over bright patches. Include shape and text for color-independent recognition.
+- Use `ModalScreen`, `FocusList` or `FocusGrid` with a blocking input context
+  for menus. Release pointer lock and cancel outstanding gameplay holds.
+  On dismissal restore the previous focus and require a fresh gameplay press.
+
+## Hard proof gate
+
+Record 100 → 099 → 009 → 000. Check cell origins, the immediate fill, delayed
+trail, rapid second hit and healing. Replay against sky and dark surfaces with
+motion reduced. Open a menu during a hold, navigate by pad, dismiss and release.
+Verify zero gameplay activations through the modal.
+
+## Evidence
+
+The [elimination clip](https://interfaceingame.com/screenshots/apex-legends-eliminated/)
+shows roughly one second between low-health pulses. The [count transition and flash](https://interfaceingame.com/screenshots/destiny-2-shoot-at-enemies/)
+expose the cost of weak numeral contrast. Check [tabular figures](https://www.w3.org/TR/css-fonts-4/#font-variant-numeric-prop)
+and [reduced motion](https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion) in the target browser.

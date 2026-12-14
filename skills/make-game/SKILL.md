@@ -15,13 +15,14 @@ description: Run a five-gate browser game production pipeline in Three.js WebGPU
 ## Three-tier studio ontology
 
 - **Tier 0 — Producer OS & process methods:** `make-game` (this router) plus cross-cutting methods [reference-forensics](../reference-forensics/SKILL.md) (measure a disputed cue) and [parallel-poc-research](../parallel-poc-research/SKILL.md) (spike competing mechanisms).
-- **Tier 1 — Six orthogonal studio departments:** One skill per craft domain. Each gate freezes a handoff contract before the next department enters.
+- **Tier 1 — Seven studio departments:** One skill per craft domain. Each gate freezes a handoff contract before the next department enters.
 - **Tier 2 — On-demand references (`references/*.md`):** One level deep inside each owning skill. Open [references/INDEX.md](references/INDEX.md) for producer notes.
 
 | Department slot | Current skill | Owning gate | Frozen handoff contract |
 |---|---|---|---|
 | `level-design` | [level-design](../level-design/SKILL.md) | Gate 1 | Macro portals, metric collision shell, sightlines, affordance tags |
 | `gameplay-feel` | [gameplay-feel](../gameplay-feel/SKILL.md) | Gate 1 | Control loop, camera response, game feel, deterministic bot run |
+| `ui-and-hud` | [ui-and-hud](../ui-and-hud/SKILL.md) | Gate 1 / 4 | Screen zones, world prompts, glyphs, menus, contrast and motion |
 | `audio` | [audio](../audio/SKILL.md) | Gate 1 / 4 | Gameplay feedback cues, stem mix, spatial acoustics |
 | `modeling` | [modeling](../modeling/SKILL.md) | Gate 2 | Watertight clay silhouettes, orthographic proportions, topology, UVs |
 | `rigging-and-animation` | [rigging-and-animation](../rigging-and-animation/SKILL.md) | Gate 2 | Skeleton, bind pose, deformation, state cycles |
@@ -42,7 +43,7 @@ description: Run a five-gate browser game production pipeline in Three.js WebGPU
 
 ## Gate 1 — Design & feel in a metric whitebox (Graybox vertical slice)
 
-**Admit** blockout commentary, input timing, movement traces, maps, and measured terrain. Exclude model detail, textures, mood light, and art references. Route layout to [level-design](../level-design/SKILL.md), motion/camera to [gameplay-feel](../gameplay-feel/SKILL.md), and gameplay cues to [audio](../audio/SKILL.md).
+**Admit** blockout commentary, input timing, movement traces, maps, and measured terrain. Exclude model detail, textures, mood light, and art references. Route layout to [level-design](../level-design/SKILL.md), motion/camera to [gameplay-feel](../gameplay-feel/SKILL.md), game UI and HUD to [ui-and-hud](../ui-and-hud/SKILL.md), and gameplay cues to [audio](../audio/SKILL.md).
 
 - Run the smallest playable loop on a world-space **1 m** grid. Lock eye height, body bounds, step, reach, acceleration, and stopping distance before sizing spaces.
 - Tag semantic affordances in world geometry and spatial queries (cover heights, traversable lips, hazards, objectives, landmarks).
@@ -84,6 +85,8 @@ Build one space between frozen portals at a time. Rehearse approach, choice, fai
 **STOP —** Present neutral-light macros and style-specific proofs (UV, normal, and channel plates for PBR). Wait for surface approval.
 
 ## Gate 4 — Lighting, atmosphere, streaming & performance
+
+Recheck prompt visibility, contrast and reduced motion under final lighting with [ui-and-hud](../ui-and-hud/SKILL.md).
 
 **Only now** admit cinematic mood and lighting stills. Stage locked forms and materials to establish value grouping, focal contrast, depth, and motion readability. Verify hybrid GI through occlusion changes (lit, indirect-only, contact shadows).
 

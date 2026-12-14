@@ -32,7 +32,7 @@ Your agent runs five separated studio gates — pausing for your review between 
 |---|---|---|
 | **Producer OS** | [`make-game`](skills/make-game/SKILL.md) | Routes the five gates, frozen handoffs, and keep-vs-burn discipline |
 | **Research & Verification** | [`reference-forensics`](skills/reference-forensics/SKILL.md), [`parallel-poc-research`](skills/parallel-poc-research/SKILL.md), [`kiwami-retro`](skills/kiwami-retro/SKILL.md) | Measure primary references, spike competing techniques, audit shipped sessions |
-| **Studio Departments** | [`level-design`](skills/level-design/SKILL.md), [`gameplay-feel`](skills/gameplay-feel/SKILL.md), [`modeling`](skills/modeling/SKILL.md), [`rigging-and-animation`](skills/rigging-and-animation/SKILL.md), [`materials-and-lighting`](skills/materials-and-lighting/SKILL.md), [`audio`](skills/audio/SKILL.md) | Focused craft skills with one-hop `references/*.md` workflows and agent-native tools |
+| **Studio Departments** | [`level-design`](skills/level-design/SKILL.md), [`gameplay-feel`](skills/gameplay-feel/SKILL.md), [`modeling`](skills/modeling/SKILL.md), [`rigging-and-animation`](skills/rigging-and-animation/SKILL.md), [`materials-and-lighting`](skills/materials-and-lighting/SKILL.md), [`audio`](skills/audio/SKILL.md), [`ui-and-hud`](skills/ui-and-hud/SKILL.md) | Focused craft skills with one-hop `references/*.md` workflows and agent-native tools |
 
 ## Links
 

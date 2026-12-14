@@ -19,6 +19,7 @@ Start with [make-game](../SKILL.md). Load one process or department skill for th
 - Tier 0, post-session audit → [kiwami-retro](../../kiwami-retro/SKILL.md)
 - Tier 1 (`level-design`, Gate 1) → [level-design](../../level-design/SKILL.md)
 - Tier 1 (`gameplay-feel`, Gate 1) → [gameplay-feel](../../gameplay-feel/SKILL.md)
+- Tier 1 (`ui-and-hud`, Gate 1 / 4) → [ui-and-hud](../../ui-and-hud/SKILL.md) for HUD layout, world cues, glyphs, meters and menus
 - Tier 1 (`audio`, Gate 1 / 4) → [audio](../../audio/SKILL.md)
 - Tier 1 (`modeling`, Gate 2) → [modeling](../../modeling/SKILL.md)
 - Tier 1 (`rigging-and-animation`, Gate 2) → [rigging-and-animation](../../rigging-and-animation/SKILL.md)

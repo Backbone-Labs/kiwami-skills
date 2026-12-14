@@ -275,7 +275,16 @@
         "GameUi",
         "HudRoot",
         "UI_THEMES",
-        "projectWorldToScreen"
+        "projectWorldToScreen",
+        "resolveHudFrame",
+        "resolveHudSafeRect",
+        "createHudShell",
+        "WorldPromptLayer",
+        "renderBindingGlyph",
+        "createHoldRing",
+        "createSegmentedMeter",
+        "formatHudCount",
+        "HUD_COLORS"
       ],
       "missing": [],
       "pointer": "dist/ui/index.d.ts"
@@ -339,7 +348,9 @@
         "mappingContext",
         "delta2dAction",
         "pointerMotionBinding",
-        "mountTouchOverlay"
+        "mountTouchOverlay",
+        "resolveBindingGlyph",
+        "BindingGlyph"
       ],
       "missing": [],
       "pointer": "dist/input/index.d.ts"

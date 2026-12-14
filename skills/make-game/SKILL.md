@@ -52,6 +52,7 @@ Every 3D demo/game must compose existing Kiwami blocks (`lighting`, `materials`,
 - Tag semantic affordances in world geometry and spatial queries (cover heights, traversable lips, hazards, objectives, landmarks).
 - Wire real input, physics, audio cues, failure, and restart across target devices (pointer lock, controller, touch, audio unlock).
 - Stage sightlines so players see the problem before committing and read recovery routes in motion.
+- **Direct a real game flow, never drop the player cold into a box.** Every playable build needs a living establishing title camera over the real world, a seamless 5–8 s in-engine arrival/insertion handoff into player control (no abrupt spawn cut), and a 3-act mission/match arc (arrival & staging → escalation/complication → climax & payoff/replay).
 - Build a deterministic playtest bot driving real inputs and collisions (no teleporting or skipped hazards). Save seed, input trace, event times, and replay a win, a deliberate failure, and a restart.
 
 ### Gate 1A — Macro world shell (multi-area slices)

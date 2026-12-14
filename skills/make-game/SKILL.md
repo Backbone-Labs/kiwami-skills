@@ -5,7 +5,7 @@ description: Run a five-gate browser game production pipeline in Three.js WebGPU
 
 # Make a game in five gates
 
-Every 3D demo/game must compose `kiwami-studio/*` runtime primitives (`game`, `lighting`, `materials`, `foliage`, `character`, `physics`, `audio`, `input`, `ui`) and source-owned UI blocks (`hud`, `hud-shooter`, `hud-racer`, `menu-title`, `menu-pause`, `debug-hud`) instead of hand-rolling; only hand-roll what is not supported.
+Every 3D demo/game must compose `kiwami-studio/*` headless runtime primitives (`game`, `lighting`, `materials`, `foliage`, `character`, `physics`, `audio`, `input`, `ui`) and source-owned Layer 2 head blocks (`environment`, `character`, `materials`, `foliage`, `hud`, `hud-shooter`, `hud-racer`, `menu-title`, `menu-pause`, `debug-hud`) instead of hand-rolling; only hand-roll what is not supported.
 
 ## Turn contract & progressive disclosure
 
@@ -32,19 +32,13 @@ Every 3D demo/game must compose `kiwami-studio/*` runtime primitives (`game`, `l
 
 ## Gate 0 — Direction (Game concept grill & pillar lock)
 
-We are making **games**, not isolated single-room demos. Start by interviewing the director in **frontier rounds** down the **game ontology dependency tree**—never asking a downstream question whose prerequisites are still open, because upper branches answer or eliminate lower ones:
-
-1. **High Concept & Mode:** Fantasy/hook, genre & reference touchstones, mode (singleplayer / co-op / multiplayer), target devices & controls.
-2. **World, Style & Tone:** Setting, era, visual/lighting aesthetic, and audio identity *(unlocked once High Concept is settled)*.
-3. **Core Loop, Systems & Progression:** Moment-to-moment loop, interacting systems, and full-game progression across levels, raids, or matches *(unlocked once High Concept + Mode are settled)*.
-4. **Cast, Perspective & Vertical Slice:** Player character/camera (TPP / FPP / True FP / isometric), factions/enemies, and which level or match becomes the first playable slice inside the full game *(unlocked once World + Loop are settled)*.
-
-- In each round, ask only the unsettled questions on the current frontier, number each question, and give a concrete **`➡️` recommended default** so the director can steer in shorthand or accept defaults in one reply. Skip any branch already answered by the user's prompt.
-- **Research facts yourself; never ask the user for facts.** Look up reference games, primary developer talks, Kiwami capabilities, and Atlas tools in parallel while waiting on creative calls.
-- Once the frontier is empty (or the director explicitly waves through with defaults), lock the settled game concept into two crisp root files that every downstream gate and subagent treats as ground truth:
-  - **`GDD.md`** — the living Game Design Document (High Concept & Mode, World/Style/Tone, Core Loop/Systems/Progression, Cast/Perspective & how the playable vertical slice fits the full game, primary references, and Vibe → Mechanism table).
-  - **`CONTEXT.md`** — the Domain Model & Ubiquitous Language (canonical names for factions, units, zones, mechanics, and states so code, HUD, audio, and subagents share one vocabulary, plus hard invariants and key decisions).
-
+We are making **games**, not isolated single-room demos. Interview the director in **frontier rounds** down the **game ontology dependency tree**—never asking a downstream question whose prerequisites are still open:
+1. **High Concept & Mode:** Fantasy/hook, genre & reference touchstones, mode (SP/co-op/MP), target devices & controls.
+2. **World, Style & Tone:** Setting, era, visual/lighting aesthetic, and audio identity *(unlocked after 1)*.
+3. **Core Loop, Systems & Progression:** Moment-to-moment loop, interacting systems, and full-game progression across levels, raids, or matches *(unlocked after 1)*.
+4. **Cast, Perspective & Vertical Slice:** Player character/camera (TPP / FPP / True FP / isometric), factions/enemies, and which level or match becomes the first playable slice *(unlocked after 2–3)*.
+- Ask only unsettled frontier questions, numbered with a concrete **`➡️` recommended default**; skip branches already answered. **Research facts yourself** (reference games, primary dev talks, Kiwami capabilities, Atlas tools) in parallel.
+- Lock settled answers into **`GDD.md`** (High Concept/Mode, World/Style/Tone, Core Loop/Systems/Progression, Cast/Perspective/Slice, primary references, Vibe → Mechanism table) and **`CONTEXT.md`** (Domain Model & Ubiquitous Language: canonical names for factions, units, zones, mechanics, states, invariants, and key decisions).
 **Admit** primary developer accounts of mechanics, timestamped play footage for decisions and timing, and user constraints. Exclude mood boards and visual target collection. Read [how-to-research-craft.md](references/how-to-research-craft.md) if adjectives lack testable decisions.
 
 1. Cite a primary developer rationale and a timestamped shipped sequence showing its gameplay consequence.
@@ -99,15 +93,12 @@ Build one space between frozen portals at a time. Rehearse approach, choice, fai
 - **Stylized / toon / cel** — lock approved color shapes and value bands; sweep a key light across moving forms to verify band transitions, line stability, and silhouette clarity at native resolution (do not apply a PBR micro-normal noise floor).
 - **PBR** — use measured scans, zero-Blender CPU baking, or calibrated six-view projections with de-lit albedo, UV utilization **≥ 75%**, linear ORM packing, and exported multi-scale tangent normals (**p95_tilt_deg ≥ 8°** on intended relief; flat `#8080FF` fails).
 - **Other styles** — validate on a held-out camera angle under neutral light.
-
 - **Ruthless per-prop visual review.** Before advancing past Gate 2/3, inspect close-up 1:1 shots of every visible hero prop (architecture, rails, lanterns, rocks, weapons) and reject generic "Three.js shiny plastic" or blobby procedural silhouettes—spawn focused sub-passes on individual weak props until every visible detail matches the bar.
 - **STOP —** Present neutral-light macros and style-specific proofs (UV, normal, and channel plates for PBR). Wait for surface approval.
 
 ## Gate 4 — Lighting, atmosphere, streaming & performance
 
-Recheck prompt visibility and contrast under final lighting with [ui-and-hud](../ui-and-hud/SKILL.md).
-
-**Only now** admit cinematic mood and lighting stills. Stage locked forms and materials to establish value grouping, focal contrast, depth, and motion readability. Verify hybrid GI through occlusion changes (lit, indirect-only, contact shadows).
+Recheck prompt visibility and contrast under final lighting with [ui-and-hud](../ui-and-hud/SKILL.md). **Only now** admit cinematic mood and lighting stills. Stage locked forms and materials to establish value grouping, focal contrast, depth, and motion readability. Verify hybrid GI through occlusion changes (lit, indirect-only, contact shadows).
 
 1. Compile and partition assets offline. Cold-cache transfer through the first playable frame must be **≤ 2.5 MB**; stream distant cells ahead of traversal. Read [threejs-webgpu-and-streaming-traps.md](references/threejs-webgpu-and-streaming-traps.md) before optimizing draws, choosing r187 WebGPU packages, or wiring tuning/profiling (`blocks/debug-hud`).
 2. Build for production. Confirm WebGPU, native DPR, 4× MSAA, and zero console, CSP, or GPU errors.

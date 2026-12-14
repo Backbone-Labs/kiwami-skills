@@ -5,6 +5,8 @@ description: Run a five-gate browser game production pipeline in Three.js WebGPU
 
 # Make a game in five gates
 
+Every 3D demo/game must compose existing Kiwami blocks (`lighting`, `materials`, `foliage`, `character`, `audio`, `hud`, `debug-hud`) instead of hand-rolling; only hand-roll what is not supported by an existing block.
+
 ## Turn contract & progressive disclosure
 
 - Start a new game at Gate 0. For existing games, enter the earliest affected gate; preserve approved locks and rerun any downstream proof you invalidate.

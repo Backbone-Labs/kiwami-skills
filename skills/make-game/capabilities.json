@@ -279,6 +279,7 @@
         "resolveHudFrame",
         "resolveHudSafeRect",
         "createHudShell",
+        "createScreenStack",
         "WorldPromptLayer",
         "renderBindingGlyph",
         "createHoldRing",

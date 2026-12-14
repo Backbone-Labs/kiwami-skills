@@ -26,7 +26,7 @@ One row per SDK subsystem mapped to `engine/web/package.json` exports. Open the 
 | Atmosphere & sky | WIRED | `kiwami` | `Atmosphere`, `LevelAtmosphere`, `SkyMode`, `SunState`, `kelvin` | — | `dist/atmosphere/index.d.ts` |
 | Sprites, pixel surface & DoF | WIRED | `kiwami` | `PixelSurfaceOp`, `pixelSurfaceId`, `TexelRect`, `PixelFit` | — | `dist/index.d.ts` |
 | Save & storage | WIRED | `kiwami` | `saveSlot`, `SaveSnapshot`, `WebStorageAdapter`, `HostStorage` | — | `dist/index.d.ts` |
-| Game UI | WIRED | `kiwami/ui` | `createUi`, `GameUi`, `HudRoot`, `UI_THEMES`, `projectWorldToScreen`, `resolveHudFrame`, `resolveHudSafeRect`, `createHudShell`, `WorldPromptLayer`, `renderBindingGlyph`, `createHoldRing`, `createSegmentedMeter`, `formatHudCount`, `HUD_COLORS` | — | `dist/ui/index.d.ts` |
+| Game UI | WIRED | `kiwami/ui` | `createUi`, `GameUi`, `HudRoot`, `UI_THEMES`, `projectWorldToScreen`, `resolveHudFrame`, `resolveHudSafeRect`, `createHudShell`, `createScreenStack`, `WorldPromptLayer`, `renderBindingGlyph`, `createHoldRing`, `createSegmentedMeter`, `formatHudCount`, `HUD_COLORS` | — | `dist/ui/index.d.ts` |
 | Game UI block themes | WIRED | `kiwami/ui-theme` | `applyBlockTheme`, `loadVisualTasteTokens`, `themeFromVisualTaste` | — | `dist/ui/block-theme.d.mts` |
 | Character controller & third-person camera | WIRED | `kiwami/character` | `createCharacter`, `createCharacterAnimation`, `createThirdPersonCamera`, `extendCharacterGltfLoader`, `probeFoot` | — | `dist/character/index.d.ts` |
 | Character perspectives | WIRED | `kiwami/character` | `CharacterMode`, `CharacterView`, `rigBonesFromModel`, `CharacterAnimState`, `ViewmodelEquipment`, `createViewmodelPresentation`, `ViewmodelArms` | — | `dist/character/index.d.ts` |

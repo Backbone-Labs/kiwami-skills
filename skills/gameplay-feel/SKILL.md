@@ -16,6 +16,7 @@ Lock real-time control, physical weight, camera readability, and impact feedback
 
 ## 2. Core responsiveness & feel invariants
 
+- **Grounded control & camera design:** Before designing or modifying controls, aiming, or camera targeting for a genre, research how shipped PC (Mouse+Keyboard) and Gamepad games solve it—innovating is welcome, guessing in a vacuum (like letting WASD override mouse look/aim or breaking seamless Pointer Lock on click) is not.
 - **Frame-1 response:** Every player input must produce a readable reaction (velocity change, pose shift, reticle tick, or audio onset) within `≤ 1` fixed tick (`< 100 ms` end-to-end). Never gate movement or defensive cancels behind an uninterruptible animation wind-up.
 - **Forgiving intent windows:** Combine coyote time (`80–150 ms`), pre-landing/pre-recovery input buffering (`80–150 ms`), and corner-correction nudges so clear player intent beats pixel-edge pedantry.
 - **Sightline-preserving polish:** Gate camera shake, buffeting, and FOV kicks strictly to high-energy events (peak load, impact, boost); fade buffeting to `0` at steady cruise. Respect `prefers-reduced-motion` by clamping or disabling camera shake and FOV pulses without sacrificing gameplay feedback.

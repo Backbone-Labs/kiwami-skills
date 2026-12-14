@@ -10,7 +10,8 @@ Every 3D demo/game must compose `kiwami-studio/*` headless runtime primitives (`
 ## Turn contract & progressive disclosure
 
 - Start a new game at Gate 0. For existing games, enter the earliest affected gate; preserve approved locks and rerun any downstream proof you invalidate.
-- **Every STOP ends your turn.** Present concrete evidence and wait. Approval advances one gate; silence never advances it. Only explicit **autonomous end-to-end** direction waives stops, never proofs.
+- **Every STOP ends your turn.** Favor small, testable milestones with real STOP/playtest gates over endless autonomous loops—present concrete evidence and wait. Approval advances one gate; silence never advances it. Only explicit **autonomous end-to-end** direction waives stops, never proofs.
+- **Research actively at every gate and every new requirement**—never treat research as one-shot Gate 0 work. Whenever a control scheme, mechanic, or visual question arises (even if you think you already know), look up primary sources and shipped SOTA before building; never guess in a vacuum.
 - Load only the active gate's department skill and its matching `references/*.md` file (one hop deep, zero tokens until needed). Hold art and lighting references until their owning gate.
 - Before writing a procedural generator or runtime system, check [Atlas](https://kiwami-studio.pages.dev/atlas) (`https://kiwami-studio.pages.dev/atlas.json`) and [llms.txt](https://kiwami-studio.pages.dev/llms.txt) for existing tools, and [the block registry](https://kiwami-studio.pages.dev/r/registry.json) for source-owned blocks. Preserve local edits.
 - **Maintain a living `PLAN.md`** in the repo root (`## Now`, `## Up Next`, `## Done (Recent)`). Re-read `PLAN.md` from disk before starting every new work item and honor director edits, additions, or reprioritizations without requiring a steer.

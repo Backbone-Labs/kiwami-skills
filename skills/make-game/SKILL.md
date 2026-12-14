@@ -13,6 +13,7 @@ Every 3D demo/game must compose `kiwami-studio/*` headless runtime primitives (`
 - **Every STOP ends your turn.** Present concrete evidence and wait. Approval advances one gate; silence never advances it. Only explicit **autonomous end-to-end** direction waives stops, never proofs.
 - Load only the active gate's department skill and its matching `references/*.md` file (one hop deep, zero tokens until needed). Hold art and lighting references until their owning gate.
 - Before writing a procedural generator or runtime system, check [Atlas](https://kiwami-studio.pages.dev/atlas) (`https://kiwami-studio.pages.dev/atlas.json`) and [llms.txt](https://kiwami-studio.pages.dev/llms.txt) for existing tools, and [the block registry](https://kiwami-studio.pages.dev/r/registry.json) for source-owned blocks. Preserve local edits.
+- **Maintain a living `PLAN.md`** in the repo root (`## Now`, `## Up Next`, `## Done (Recent)`). Re-read `PLAN.md` from disk before starting every new work item and honor director edits, additions, or reprioritizations without requiring a steer.
 
 ## Three-tier studio ontology
 

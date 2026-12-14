@@ -1,16 +1,16 @@
-# Kiwami SDK Capabilities (`kiwami-studio@0.5.0`)
+# Kiwami SDK Capabilities (`kiwami-studio@0.6.0`)
 
-Every runtime subsystem lives in `kiwami-studio/*` using plain TypeScript numbers. Visual/UI skins are installed as editable source via `npx kiwami-studio add <block>`.
+Headless runtime primitives live in `kiwami-studio/*` (Base UI layer) using plain TypeScript numbers. Controlled, source-owned heads are installed as editable code via `npx kiwami-studio add <block>` (shadcn layer).
 
 | Subsystem | Import | Key primitives |
 |---|---|---|
-| Game runtime & loading | `kiwami-studio/game` | `createGame`, `TechnicalLoader`, `loadCompressedGltf` |
-| Lighting & atmosphere | `kiwami-studio/lighting` | `createLighting`, `createDaylightCycle`, `sampleDaylight`, `createProbeGrid` |
-| Materials & PBR | `kiwami-studio/materials` | `createMaterial`, `createUnlitMaterial`, `sampleHexAntiTiledPBR`, `createReflectingPool` |
-| Foliage & trees | `kiwami-studio/foliage` | `createForest`, `createTree`, `scatterTrees`, `createPlantingBeds` |
+| Game runtime & loading | `kiwami-studio/game` | `createGame` (`postProcess`), `TechnicalLoader`, `loadCompressedGltf` |
+| Lighting & atmosphere | `kiwami-studio/lighting` | `createLighting`, `createSunRig`, `createSkyRig`, `SunShadowNode`, `createProbeVolume`, `configureOptics`, `createDaylightCycle`, `sampleDaylight` |
+| Materials & PBR | `kiwami-studio/materials` | `createMaterial` (`sampleWorld`, `modifiers`, `onCompose`), `sampleTriplanarHex`, `applyWeathering`, `createUnlitMaterial`, `sampleHexAntiTiledPBR`, `createReflectingPool` |
+| Foliage & trees | `kiwami-studio/foliage` | `createForest` (`onMaterial`, `sunAccess`), `createTree`, `scatterTrees`, `createPlantingBeds`, `createFoliage` |
 | Physics (Jolt) | `kiwami-studio/physics` | `createPhysicsWorld`, `createCharacterBody`, `physicsBindings` (`getJoltBindings`), `mantle`, `ground` |
-| Character & FPS arms | `kiwami-studio/character` | `createCharacter`, `createAlsPlayer`, `createPlayer`, `bindAlsControls`, `createRifleEquipment`, `createWeaponChoreographyPlayer` |
-| Spatial audio | `kiwami-studio/audio` | `createAudioEngine`, `createGameAudio`, `RaycastAcoustics`, `PhysicsFoleyRouter` |
+| Character & FPS arms | `kiwami-studio/character` | `createCharacter`, `createAlsPlayer` (`overlays`, `loadAsset`, `onModelReady`, `capsule`, `body`, `equipment`, `foley`), `createEquipment`, `createPlayer`, `bindAlsControls`, `createWeaponChoreographyPlayer` |
+| Spatial audio | `kiwami-studio/audio` | `createAudioEngine`, `createGameAudio`, `extractAcousticTriangles`, `RaycastAcoustics`, `PhysicsFoleyRouter` |
 | Enhanced input | `kiwami-studio/input` | `createEnhancedInput`, `attachKeyboardMouseAdapter`, `createGamepadAdapter`, `createTouchInputSurface` |
 | HUD shell & screen stack | `kiwami-studio/ui`, `kiwami-studio/ui-theme` | `createHudShell`, `acquireScreenStack`, `WorldPromptLayer`, `createHoldRing`, `createSegmentedMeter`, `applyBlockTheme` |
-| Source-owned UI blocks | `npx kiwami-studio add ...` | `hud`, `hud-shooter`, `hud-racer`, `menu-title`, `menu-pause`, `debug-hud` |
+| Controlled head blocks | `npx kiwami-studio add ...` | `environment`, `character`, `materials`, `foliage`, `hud`, `hud-shooter`, `hud-racer`, `menu-title`, `menu-pause`, `debug-hud` |

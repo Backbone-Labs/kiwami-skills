@@ -13,7 +13,7 @@
       "subsystem": "Lighting, atmosphere & GI probes",
       "state": "WIRED",
       "imports": ["kiwami-studio/lighting"],
-      "primitives": ["createLighting", "createDaylightCycle", "sampleDaylight", "createProbeGrid", "readOptics"],
+      "primitives": ["createLighting", "createSunRig", "createSkyRig", "SunShadowNode", "createProbeVolume", "configureOptics", "readOptics", "createDaylightCycle", "sampleDaylight"],
       "missing": [],
       "pointer": "dist/lighting/index.d.ts"
     },
@@ -21,7 +21,7 @@
       "subsystem": "Materials & anti-tiling PBR",
       "state": "WIRED",
       "imports": ["kiwami-studio/materials"],
-      "primitives": ["createMaterial", "createUnlitMaterial", "bindTexture", "sampleHexAntiTiledPBR", "createCourtyardMaterials", "createReflectingPool"],
+      "primitives": ["createMaterial", "createUnlitMaterial", "bindTexture", "sampleTriplanarHex", "applyWeathering", "sampleHexAntiTiledPBR", "createCourtyardMaterials", "createReflectingPool"],
       "missing": [],
       "pointer": "dist/materials/index.d.ts"
     },
@@ -45,7 +45,7 @@
       "subsystem": "Character, ALS locomotion & 68-bone FPS viewmodel",
       "state": "WIRED",
       "imports": ["kiwami-studio/character"],
-      "primitives": ["createCharacter", "createAlsPlayer", "createPlayer", "bindAlsControls", "createRifleEquipment", "createViewmodelMount", "createWeaponChoreographyPlayer", "extendCharacterGltfLoader", "rigBonesFromModel", "probeFoot", "solveTwoBoneArmIK"],
+      "primitives": ["createCharacter", "createAlsPlayer", "createPlayer", "bindAlsControls", "createEquipment", "createRifleEquipment", "createViewmodelMount", "createWeaponChoreographyPlayer", "extendCharacterGltfLoader", "rigBonesFromModel", "probeFoot", "solveTwoBoneArmIK"],
       "missing": [],
       "pointer": "dist/character/index.d.ts"
     },
@@ -53,7 +53,7 @@
       "subsystem": "Spatial audio & raycast acoustics",
       "state": "WIRED",
       "imports": ["kiwami-studio/audio"],
-      "primitives": ["createAudioEngine", "createGameAudio", "RaycastAcoustics", "PhysicsFoleyRouter", "MovingEmitterTracker", "HdrWindowController", "BUILTIN_AUDIO_ZONES"],
+      "primitives": ["createAudioEngine", "createGameAudio", "extractAcousticTriangles", "RaycastAcoustics", "PhysicsFoleyRouter", "MovingEmitterTracker", "HdrWindowController", "BUILTIN_AUDIO_ZONES"],
       "missing": [],
       "pointer": "dist/audio/index.d.ts"
     },
@@ -74,10 +74,10 @@
       "pointer": "dist/ui/index.d.ts"
     },
     {
-      "subsystem": "Source-owned UI & HUD blocks (CLI)",
+      "subsystem": "Source-owned controlled head blocks (CLI)",
       "state": "WIRED",
-      "imports": ["npx kiwami-studio add hud hud-shooter hud-racer menu-title menu-pause debug-hud"],
-      "primitives": ["hud", "hud-shooter", "hud-racer", "menu-title", "menu-pause", "debug-hud"],
+      "imports": ["npx kiwami-studio add environment character materials foliage hud hud-shooter hud-racer menu-title menu-pause debug-hud"],
+      "primitives": ["environment", "character", "materials", "foliage", "hud", "hud-shooter", "hud-racer", "menu-title", "menu-pause", "debug-hud"],
       "missing": [],
       "pointer": "registry/registry.json"
     }

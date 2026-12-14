@@ -30,18 +30,24 @@ Every 3D demo/game must compose `kiwami-studio/*` runtime primitives (`game`, `l
 | `rigging-and-animation` | [rigging-and-animation](../rigging-and-animation/SKILL.md) | Gate 2 | Skeleton, bind pose, deformation, state cycles |
 | `materials-and-lighting` | [materials-and-lighting](../materials-and-lighting/SKILL.md) | Gate 3 / 4 | Neutral-light calibrated surfaces, then staged lighting & atmosphere |
 
-## Gate 0 — Direction (Pre-production & pillar lock)
+## Gate 0 — Direction (Game concept grill & pillar lock)
+
+We are making **games**, not isolated single-room demos. Start by interviewing the director like a creative-director design-tree grill across the **game ontology** (`Game` → World & Setting, Fantasy & Visual Style, Mode [singleplayer / multiplayer], Characters & Factions, Core Loop & Progression, Levels/Zones & where the first playable slice sits inside the full game, Target Devices & Controls):
+
+- Work the design tree in **frontier rounds**: ask only the open creative/product decisions whose prerequisites are settled, number each question, and give a concrete **`➡️` recommended default** so the director can steer in shorthand or accept defaults in one reply.
+- **Research facts yourself; never ask the user for facts.** Look up reference games, primary developer talks, Kiwami capabilities, and Atlas tools in parallel while waiting on creative calls.
+- Once the frontier is empty (or the director explicitly waves through with defaults), lock the settled game concept into a crisp **one-page mechanical & game thesis**:
 
 **Admit** primary developer accounts of mechanics, timestamped play footage for decisions and timing, and user constraints. Exclude mood boards and visual target collection. Read [how-to-research-craft.md](references/how-to-research-craft.md) if adjectives lack testable decisions.
 
 1. Cite a primary developer rationale and a timestamped shipped sequence showing its gameplay consequence.
-2. Write a **one-page mechanical thesis**: who acts, under what pressure, what separates two plausible choices, and what failure teaches.
+2. Lock the **game ontology & mechanical thesis**: world, style, characters, mode (SP/MP), progression across levels/matches, who acts, under what pressure, what separates two plausible choices, and what failure teaches.
 3. Specify **three interacting core systems** (input, rule, readable response, cost), one moment where all three collide, and one tempting cut you refuse to build.
 4. State **one line of anti-cliché aesthetic direction** tied to that moment.
 5. Translate intent into technique (**vibe → mechanism**) using [Game Dev Cheatsheet](https://gamedev-cheatsheet.com/), [TexelAtlas](https://texelatlas.wrong.systems/), and [`/atlas.json`](https://kiwami-studio.pages.dev/atlas.json): name the cue, the Three.js WebGPU mechanism, the owning gate, and the test that could falsify it.
-6. Define the smallest vertical slice, target device/controls, and explicit kill/pivot criteria.
+6. Define how the playable vertical slice represents the real game (target devices/controls, level/match flow, and explicit kill/pivot criteria).
 
-**STOP —** Present the one-page thesis. Get human alignment before scaffolding or sourcing art.
+**STOP —** Confirm shared understanding on the game concept and thesis before scaffolding or sourcing art.
 
 ## Gate 1 — Design & feel in a metric whitebox (Graybox vertical slice)
 
@@ -52,7 +58,7 @@ Every 3D demo/game must compose `kiwami-studio/*` runtime primitives (`game`, `l
 - Tag semantic affordances in world geometry and spatial queries (cover heights, traversable lips, hazards, objectives, landmarks).
 - Wire real input, physics, audio cues, failure, and restart across target devices (pointer lock, controller, touch, audio unlock).
 - Stage sightlines so players see the problem before committing and read recovery routes in motion.
-- **Direct a real game flow, never drop the player cold into a box.** Every playable build needs a living establishing title camera over the real world, a seamless 5–8 s in-engine arrival/insertion handoff into player control (no abrupt spawn cut), and a 3-act mission/match arc (arrival & staging → escalation/complication → climax & payoff/replay).
+- **Design real genre-appropriate level/match flow, never drop the player cold into a box.** Research how shipped games in the genre open, stage, onboard, escalate, and pay off (using live title framing, in-engine arrival/briefing/cutscene beats, landmark sightlines, and interlocking routes wherever the genre calls for them).
 - Build a deterministic playtest bot driving real inputs and collisions (no teleporting or skipped hazards). Save seed, input trace, event times, and replay a win, a deliberate failure, and a restart.
 
 ### Gate 1A — Macro world shell (multi-area slices)

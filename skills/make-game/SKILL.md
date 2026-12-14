@@ -65,15 +65,15 @@ We are making **games**, not isolated single-room demos. Interview the director 
 - **Design real genre-appropriate level/match flow, never drop the player cold into a box.** Research how shipped games in the genre open, stage, onboard, escalate, and pay off (using live title framing, in-engine arrival/briefing/cutscene beats, landmark sightlines, and interlocking routes wherever the genre calls for them).
 - Build a deterministic playtest bot driving real inputs and collisions (no teleporting or skipped hazards). Save seed, input trace, event times, and replay a win, a deliberate failure, and a restart.
 
-### Gate 1A — Macro world shell (multi-area slices)
+### Gate 1A — Macro world shell (required for every game)
 
-Block the full journey first. Traverse the critical path at game speed. Freeze shared portals (position, heading, width, height, grade, approach speed), crossing times, reveals, and per-area decisions.
+Research real-world scale and what makes great spatial design for *this* genre first. Block the full macro journey, exterior approach/context, and pacing bubbles before detailing any room. Traverse at game speed and freeze shared portals (position, heading, aperture, grade, crossing speed, reveals).
 
-**STOP & walk —** Deliver the playable shell, controls, route, and bot trace. Wait for portal approval before building interiors.
+**STOP & walk —** Deliver macro blueprints/site plan, playable shell, controls, and route trace. Wait for macro scale & portal approval before zooming into interiors.
 
 ### Gate 1B — Bubble-by-bubble zoom-in
 
-Build one space between frozen portals at a time. Rehearse approach, choice, failure, recovery, and exit, then replay the full route. Reopen 1A if a portal must move. Single-area slices enter 1B directly.
+Build one space between frozen portals at a time. Rehearse approach, choice, failure, recovery, and exit, then replay the full route. Reopen 1A if a portal must move.
 
 **STOP —** Deliver a playable link or launch steps, controls, bot receipt, and an uncut run. Wait for layout and feel sign-off.
 

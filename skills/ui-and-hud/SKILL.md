@@ -1,11 +1,9 @@
 ---
 name: ui-and-hud
-description: Design and verify game HUDs, world prompts, input glyphs, telemetry, stacked menus and focus. Use at Gate 1 for action readability and Gate 4 for contrast, motion and device proof.
+description: Design and verify game HUDs, world prompts, input glyphs, telemetry, menus and focus. Use at Gate 1 for action readability and Gate 4 for contrast, motion and device proof.
 ---
 
 # UI and HUD (Gates 1 & 4)
-
-Every 3D demo/game must compose existing Kiwami blocks (`lighting`, `materials`, `foliage`, `character`, `audio`, `hud`, `debug-hud`) instead of hand-rolling; only hand-roll what is not supported by an existing block.
 
 ## Gate 1 · Make the decision readable
 

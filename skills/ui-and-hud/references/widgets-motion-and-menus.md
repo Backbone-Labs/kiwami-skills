@@ -22,13 +22,9 @@ scene. Menu focus and gameplay target selection have separate lifetimes.
   keyline and a two-pixel downward shadow with a feathered local strip.
   Supply scene luminance per region to strengthen the strip from 36% to 64%
   over bright patches. Include shape and text for color-independent recognition.
-- For DOM menus, pass one `createScreenStack({ host, canvas, input, audio })`
-  from `kiwami/ui` to both blocks as `stack`. Push a child with
-  `stack.push({ element, back: () => stack.pop() })`. Only the top screen
-  owns navigation and the bottom legend. Back restores the initiating row.
-  Freeze world updates in `onSuspendGameplay` and resume in `onResumeGameplay`.
-  Keep sampling input during pause. Call `stack.dispose()` on scene exit.
-  For a GPU UI tree use `ModalScreen` with `FocusList` or `FocusGrid`.
+- Use `ModalScreen`, `FocusList` or `FocusGrid` with a blocking input context
+  for menus. Release pointer lock and cancel outstanding gameplay holds.
+  On dismissal restore the previous focus and require a fresh gameplay press.
 
 ## Hard proof gate
 

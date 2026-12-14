@@ -5,8 +5,6 @@ description: Run a five-gate browser game production pipeline in Three.js WebGPU
 
 # Make a game in five gates
 
-Every 3D demo/game must compose existing Kiwami blocks (`lighting`, `materials`, `foliage`, `character`, `audio`, `hud`, `debug-hud`) instead of hand-rolling; only hand-roll what is not supported by an existing block.
-
 ## Turn contract & progressive disclosure
 
 - Start a new game at Gate 0. For existing games, enter the earliest affected gate; preserve approved locks and rerun any downstream proof you invalidate.
@@ -47,6 +45,7 @@ Every 3D demo/game must compose existing Kiwami blocks (`lighting`, `materials`,
 
 **Admit** blockout commentary, input timing, movement traces, maps, and measured terrain. Exclude model detail, textures, mood light, and art references. Route layout to [level-design](../level-design/SKILL.md), motion/camera to [gameplay-feel](../gameplay-feel/SKILL.md), game UI and HUD to [ui-and-hud](../ui-and-hud/SKILL.md), and gameplay cues to [audio](../audio/SKILL.md).
 
+- **Boot on the real engine and blocks from commit 1.** "Graybox" means untextured clay/grid geometry—never bypassing `createGame()` or installed Kiwami blocks (`character`, `lighting`, `audio`, `hud*`, `menu-*`, `debug-hud`) with throwaway raw Three.js or bare `createCharacterBody` capsules. Use the installed `character` block's default rig and 68-bone FPS viewmodel arms directly in Gate 1; never author or skin custom arms or bodies during graybox. Keep `debug-hud` mounted behind its toggle from the first playable frame.
 - Run the smallest playable loop on a world-space **1 m** grid. Lock eye height, body bounds, step, reach, acceleration, and stopping distance before sizing spaces.
 - Tag semantic affordances in world geometry and spatial queries (cover heights, traversable lips, hazards, objectives, landmarks).
 - Wire real input, physics, audio cues, failure, and restart across target devices (pointer lock, controller, touch, audio unlock).
@@ -73,6 +72,7 @@ Build one space between frozen portals at a time. Rehearse approach, choice, fai
 - Build watertight solids from load-bearing masses and negative space down to joints and bevels.
 - Render strictly in uniform neutral clay—no textures, authored albedo, emissives, or mood lighting. Inspect all sides, edge-on profiles, and actual playable framing.
 - Verify topology, UV readiness, rig deformations, and replay the Gate 1 bot against the approved collision shell.
+- When replacing default character or FPS weapon meshes, attach them to the installed `character` rig and `viewmodel.ts` framing (independent narrow viewmodel FOV, lower-right shoulder-pocket hip anchor, and optic eye-relief alignment)—verify hip and ADS framing side-by-side against gameplay references before advancing.
 
 **STOP —** Present clay turnarounds, matched silhouettes, and rig/collision checks. Wait for form approval.
 

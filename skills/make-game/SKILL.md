@@ -32,9 +32,14 @@ Every 3D demo/game must compose `kiwami-studio/*` runtime primitives (`game`, `l
 
 ## Gate 0 — Direction (Game concept grill & pillar lock)
 
-We are making **games**, not isolated single-room demos. Start by interviewing the director like a creative-director design-tree grill across the **game ontology** (`Game` → World & Setting, Fantasy & Visual Style, Mode [singleplayer / multiplayer], Characters & Factions, Core Loop & Progression, Levels/Zones & where the first playable slice sits inside the full game, Target Devices & Controls):
+We are making **games**, not isolated single-room demos. Start by interviewing the director in **frontier rounds** down the **game ontology dependency tree**—never asking a downstream question whose prerequisites are still open, because upper branches answer or eliminate lower ones:
 
-- Work the design tree in **frontier rounds**: ask only the open creative/product decisions whose prerequisites are settled, number each question, and give a concrete **`➡️` recommended default** so the director can steer in shorthand or accept defaults in one reply.
+1. **High Concept & Mode:** Fantasy/hook, genre & reference touchstones, mode (singleplayer / co-op / multiplayer), target devices & controls.
+2. **World, Style & Tone:** Setting, era, visual/lighting aesthetic, and audio identity *(unlocked once High Concept is settled)*.
+3. **Core Loop, Systems & Progression:** Moment-to-moment loop, interacting systems, and full-game progression across levels, raids, or matches *(unlocked once High Concept + Mode are settled)*.
+4. **Cast, Perspective & Vertical Slice:** Player character/camera (TPP / FPP / True FP / isometric), factions/enemies, and which level or match becomes the first playable slice inside the full game *(unlocked once World + Loop are settled)*.
+
+- In each round, ask only the unsettled questions on the current frontier, number each question, and give a concrete **`➡️` recommended default** so the director can steer in shorthand or accept defaults in one reply. Skip any branch already answered by the user's prompt.
 - **Research facts yourself; never ask the user for facts.** Look up reference games, primary developer talks, Kiwami capabilities, and Atlas tools in parallel while waiting on creative calls.
 - Once the frontier is empty (or the director explicitly waves through with defaults), lock the settled game concept into a crisp **one-page mechanical & game thesis**:
 

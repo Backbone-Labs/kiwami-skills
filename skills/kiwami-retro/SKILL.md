@@ -16,8 +16,8 @@ Proceed only in a separate, fresh thread that did not author the game.
 Collect three sources before judging any friction; treat the author as someone trying to ship a great game, not as a bug hunter.
 
 1. **Raw transcript & tool calls** — read the supplied Claude Code JSONL, Codex log, Antigravity `transcript.jsonl`, or exported transcript, including tool inputs and outputs. Follow linked parts when present. State the source and coverage window; mark missing tool output as unknown.
-2. **Project file tree & git diff inventory** — inspect the dogfood project's file tree, `package.json`, and git history/diff. Measure the ratio of `kiwami/*` SDK imports and source-owned `blocks/*` against hand-rolled runtime boilerplate, and flag heavily rewritten blocks or reinvented primitives.
-3. **Gate proof artifacts on disk** — open actual saved captures, clay turnarounds, neutral surface plates, bot traces, and timing logs rather than trusting prose claims. Catch rubber-stamped proxy metrics that hid real visual, feel, or audio defects.
+2. **Project file tree & git diff inventory** — inspect the dogfood project's file tree, `package.json`, and git history/diff. Measure the ratio of `kiwami-studio/*` SDK imports and source-owned `blocks/*` against hand-rolled runtime boilerplate, and flag heavily rewritten blocks or reinvented primitives.
+3. **Gate proof artifacts on disk** — open actual saved captures, clay turnarounds, neutral surface plates, bot traces, and timing logs rather than trusting prose claims. Catch rubber-stamped proxy metrics that hid real visual, feel, or audio defects, and explicitly audit for **cheated look-dev / diorama collapse** (pasting concept or reference art as a flat background, backdrop, skybox, or billboard instead of building real 3D terrain, geometry, materials, and lighting, or getting pigeonholed on an early hack instead of invoking `KEEP vs. BURN`).
 
 ## 2. Build the evidence ledger & turn burn map
 
@@ -28,7 +28,7 @@ Classify every friction point into its true owning surface (distinguishing produ
 | Surface | What belongs here |
 |---|---|
 | **Composable Skills** (`skills/*`) | Which skill was loaded, skipped, misapplied, or lacked a decisive rule or stop gate |
-| **SDK Primitives** (`kiwami/*`) | Runtime, WebGPU, physics, character, input, audio, or UI API friction, type gaps, or bugs |
+| **SDK Primitives** (`kiwami-studio/*`) | Runtime, WebGPU, physics, character, input, audio, or UI API friction, type gaps, or bugs |
 | **Source-Owned Blocks** (`blocks/*`) | Heavy per-game rewrites, wiring friction, or repeated game code signaling a new block |
 | **Tool Atlas** (`/atlas`, `atlas.json`) | Missing external tools, wrong recommendations, or undocumented setup traps |
 
@@ -40,10 +40,10 @@ Apply the Google Test in [INDEX.md](../make-game/references/INDEX.md) to candida
 
 Write a standardized `<project>/RETRO.md` (for cross-project comparison over time) and print a concise summary in chat using these exact sections in order:
 
-1. **Session Snapshot** — game target, gates completed, coverage window, `kiwami/*` + `blocks/*` vs. hand-rolled boilerplate ratio, and proof-artifact audit status.
-2. **Gate Outcomes & Proof Verification** — observed human decisions, verified proofs vs. rubber-stamped proxy metrics, missed visual/audio defects, premature work, and effective pivots. Mark missing evidence explicitly.
+1. **Session Snapshot** — game target, gates completed, coverage window, `kiwami-studio/*` + `blocks/*` vs. hand-rolled boilerplate ratio, and proof-artifact audit status.
+2. **Gate Outcomes & Proof Verification** — observed human decisions, verified proofs vs. rubber-stamped proxy metrics, missed visual/audio defects, cheated look-dev / diorama collapse (flat background/skybox shortcuts or failing to invoke `KEEP vs. BURN` on a boxed-in hack), premature work, and effective pivots. Mark missing evidence explicitly.
 3. **Turn / Retry Burn Map (Top 3 Sinks)** — sink → transcript span & turns burned → root surface → fix with highest leverage.
-4. **Four-Surface Friction Triage** — grouped by **Composable Skills**, **SDK Primitives (`kiwami/*`)**, **Source-Owned Blocks (`blocks/*`)**, and **Tool Atlas (`/atlas`)**: attempted action → observed result → impact → evidence locator.
+4. **Four-Surface Friction Triage** — grouped by **Composable Skills**, **SDK Primitives (`kiwami-studio/*`)**, **Source-Owned Blocks (`blocks/*`)**, and **Tool Atlas (`/atlas`)**: attempted action → observed result → impact → evidence locator.
 5. **Field Note Proposals (Routed by Owning Skill)** — target path under the owning composable skill (`skills/<skill>/references/*.md`, e.g. `level-design`, `gameplay-feel`, `audio`, `modeling`, `rigging-and-animation`, `materials-and-lighting`, or `make-game`), novel mechanism, evidence, and primary source. Omit unsupported promotions.
 6. **What Worked** — specific skill, SDK primitive, block, or Atlas tool, with evidence and concrete benefit.
 7. **Ready-to-File GitHub Issue Dump** — separate `gh issue create --title ... --body-file ...` drafts with a Markdown body for each actionable root issue (merge duplicate symptoms, rank by game impact). Include reproduction, expected vs. observed behavior, impact, evidence locator, owning surface/component, and acceptance check. Do not run `gh issue create` unless explicitly asked.

@@ -14,6 +14,7 @@ Every 3D demo/game must compose `kiwami-studio/*` headless runtime primitives (`
 - Load only the active gate's department skill and its matching `references/*.md` file (one hop deep, zero tokens until needed). Hold art and lighting references until their owning gate.
 - Before writing a procedural generator or runtime system, check [Atlas](https://kiwami-studio.pages.dev/atlas) (`https://kiwami-studio.pages.dev/atlas.json`) and [llms.txt](https://kiwami-studio.pages.dev/llms.txt) for existing tools, and [the block registry](https://kiwami-studio.pages.dev/r/registry.json) for source-owned blocks. Preserve local edits.
 - **Maintain a living `PLAN.md`** in the repo root (`## Now`, `## Up Next`, `## Done (Recent)`). Re-read `PLAN.md` from disk before starting every new work item and honor director edits, additions, or reprioritizations without requiring a steer.
+- **Initialize project-local studio setup** via `npx kiwami-studio init` (writes `.kiwami/hook.mjs` and `.claude`/`.gemini`/`.codex` project wiring; never touches global user config).
 
 ## Three-tier studio ontology
 
@@ -89,7 +90,7 @@ Build one space between frozen portals at a time. Rehearse approach, choice, fai
 
 ## Gate 3 — Surface & material in a neutral studio
 
-**Admit** surface references matching the approved art direction. Route surface authoring to [materials-and-lighting](../materials-and-lighting/SKILL.md). Lock geometry, camera, and exposure under neutral white calibration light with no fog, bloom, or colored lights. Return any form defect to Gate 2.
+**Admit** surface references matching the approved art direction. Route surface authoring to [materials-and-lighting](../materials-and-lighting/SKILL.md). Lock geometry, camera, and exposure under neutral white calibration light with no fog, bloom, or colored lights. **Never cheat look-dev** by pasting reference or concept art as a flat background, backdrop, skybox, or billboard—decompose into real 3D terrain, geometry, materials, and lighting. Return any form defect to Gate 2.
 
 - **Stylized / toon / cel** — lock approved color shapes and value bands; sweep a key light across moving forms to verify band transitions, line stability, and silhouette clarity at native resolution (do not apply a PBR micro-normal noise floor).
 - **PBR** — use measured scans, zero-Blender CPU baking, or calibrated six-view projections with de-lit albedo, UV utilization **≥ 75%**, linear ORM packing, and exported multi-scale tangent normals (**p95_tilt_deg ≥ 8°** on intended relief; flat `#8080FF` fails).

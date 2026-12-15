@@ -21,7 +21,7 @@
       "subsystem": "Materials & anti-tiling PBR",
       "state": "WIRED",
       "imports": ["kiwami-studio/materials"],
-      "primitives": ["createMaterial", "createUnlitMaterial", "bindTexture", "sampleTriplanarHex", "applyWeathering", "sampleHexAntiTiledPBR", "createCourtyardMaterials", "createReflectingPool"],
+      "primitives": ["createMaterial", "createUberMaterial", "createUnlitMaterial", "bindTexture", "sampleTriplanarHex", "applyWeathering", "sampleHexAntiTiledPBR", "createCourtyardMaterials", "createReflectingPool"],
       "missing": [],
       "pointer": "dist/materials/index.d.ts"
     },
@@ -29,7 +29,7 @@
       "subsystem": "Foliage & procedural trees",
       "state": "WIRED",
       "imports": ["kiwami-studio/foliage"],
-      "primitives": ["createForest", "createTree", "scatterTrees", "createPlantingBeds", "createRiverEnvironment"],
+      "primitives": ["createForest", "createFoliageField", "GpuFoliageCuller", "createTree", "scatterTrees", "createPlantingBeds", "createRiverEnvironment"],
       "missing": [],
       "pointer": "dist/foliage/index.d.ts"
     },

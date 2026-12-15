@@ -4,10 +4,10 @@
     {
       "subsystem": "Game runtime & loading",
       "state": "WIRED",
-      "imports": ["kiwami-studio/game"],
-      "primitives": ["createGame", "Game", "GameOptions", "GameView", "GameLevel", "TechnicalLoader", "loadCompressedGltf"],
+      "imports": ["kiwami-studio/game", "kiwami-studio/loader"],
+      "primitives": ["createGame", "Game", "GameOptions", "GameView", "GameLevel", "TechnicalLoader", "loadCompressedGltf", "createLoader", "withConcurrency"],
       "missing": [],
-      "pointer": "dist/game/index.d.ts"
+      "pointer": "dist/loader/index.d.ts"
     },
     {
       "subsystem": "Lighting, atmosphere & GI probes",
@@ -76,8 +76,8 @@
     {
       "subsystem": "Source-owned controlled head blocks (CLI)",
       "state": "WIRED",
-      "imports": ["npx kiwami-studio add environment character materials foliage hud hud-shooter hud-racer menu-title menu-pause debug-hud"],
-      "primitives": ["environment", "character", "materials", "foliage", "hud", "hud-shooter", "hud-racer", "menu-title", "menu-pause", "debug-hud"],
+      "imports": ["npx kiwami-studio add environment character materials foliage hud hud-shooter hud-racer menu-title menu-pause debug-hud loader"],
+      "primitives": ["environment", "character", "materials", "foliage", "hud", "hud-shooter", "hud-racer", "menu-title", "menu-pause", "debug-hud", "loader"],
       "missing": [],
       "pointer": "registry/registry.json"
     }

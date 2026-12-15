@@ -1,11 +1,11 @@
-# Kiwami SDK Capabilities (`kiwami-studio@0.8.0`)
+# Kiwami SDK Capabilities (`kiwami-studio@0.12.0`)
 
 Headless runtime primitives live in `kiwami-studio/*` (Base UI layer) using plain TypeScript numbers. Controlled, source-owned heads are installed as editable code via `npx kiwami-studio add <block>` (shadcn layer).
 
 | Subsystem | Import | Key primitives |
 |---|---|---|
 | Game runtime & loading | `kiwami-studio/game`, `kiwami-studio/loader` | `createGame` (`postProcess`), `createLoader`, `withConcurrency`, `TechnicalLoader`, `loadCompressedGltf` |
-| Lighting & atmosphere | `kiwami-studio/lighting` | `createLighting`, `createSunRig`, `createSkyRig`, `SunShadowNode`, `createProbeVolume`, `configureOptics`, `createDaylightCycle`, `sampleDaylight` |
+| Lighting & atmosphere | `kiwami-studio/lighting` | `createLighting` (default VSM), `createSunRig`, `createSkyRig`, `VsmShadowNode`, `SunShadowNode`, `createProbeVolume`, `configureOptics`, `createDaylightCycle`, `sampleDaylight` |
 | Materials & PBR | `kiwami-studio/materials` | `createMaterial` (`sampleWorld`, `modifiers`, `onCompose`), `sampleTriplanarHex`, `applyWeathering`, `createUnlitMaterial`, `sampleHexAntiTiledPBR`, `createReflectingPool` |
 | Foliage & trees | `kiwami-studio/foliage` | `createForest` (`onMaterial`, `sunAccess`), `createTree`, `scatterTrees`, `createPlantingBeds`, `createFoliage` |
 | Physics (Jolt) | `kiwami-studio/physics` | `createPhysicsWorld`, `createCharacterBody`, `physicsBindings` (`getJoltBindings`), `mantle`, `ground` |

@@ -13,7 +13,7 @@
       "subsystem": "Lighting, atmosphere & GI probes",
       "state": "WIRED",
       "imports": ["kiwami-studio/lighting"],
-      "primitives": ["createLighting", "createSunRig", "createSkyRig", "SunShadowNode", "createProbeVolume", "configureOptics", "readOptics", "createDaylightCycle", "sampleDaylight"],
+      "primitives": ["createLighting", "createSunRig", "createSkyRig", "VsmShadowNode", "SunShadowNode", "createProbeVolume", "configureOptics", "readOptics", "createDaylightCycle", "sampleDaylight"],
       "missing": [],
       "pointer": "dist/lighting/index.d.ts"
     },

@@ -12,8 +12,8 @@
     {
       "subsystem": "Lighting, atmosphere & GI probes",
       "state": "WIRED",
-      "imports": ["kiwami-studio/lighting"],
-      "primitives": ["createLighting", "createSunRig", "createSkyRig", "VsmShadowNode", "FroxelVolumetrics", "SunShadowNode", "createProbeVolume", "configureOptics", "readOptics", "createDaylightCycle", "sampleDaylight"],
+      "imports": ["kiwami-studio/lighting", "npx kiwami-studio bake"],
+      "primitives": ["createLighting", "createSunRig", "createSkyRig", "VsmShadowNode", "FroxelVolumetrics", "SunShadowNode", "createProbeVolume", "loadBakedLighting", "applyBakedLighting", "configureOptics", "readOptics", "createDaylightCycle", "sampleDaylight"],
       "missing": [],
       "pointer": "dist/lighting/index.d.ts"
     },
@@ -21,7 +21,7 @@
       "subsystem": "Materials & anti-tiling PBR",
       "state": "WIRED",
       "imports": ["kiwami-studio/materials"],
-      "primitives": ["createMaterial", "createUberMaterial", "createUnlitMaterial", "bindTexture", "sampleTriplanarHex", "applyWeathering", "sampleHexAntiTiledPBR", "createCourtyardMaterials", "createReflectingPool"],
+      "primitives": ["createMaterial", "createUberMaterial", "applyWorldMeshBlend", "createUnlitMaterial", "bindTexture", "sampleTriplanarHex", "applyWeathering", "sampleHexAntiTiledPBR", "createCourtyardMaterials", "createReflectingPool"],
       "missing": [],
       "pointer": "dist/materials/index.d.ts"
     },

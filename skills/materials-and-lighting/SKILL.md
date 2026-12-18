@@ -26,6 +26,7 @@ Check [Atlas](https://kiwami-studio.pages.dev/atlas) and prefer zero-GUI CLI/run
 ## 3. Style-agnostic core invariants
 
 - **Intentional shading normals:** Match normal authoring to the chosen style — real multi-scale tangent relief for physically grounded PBR, or clean geometric/custom face normals for cel, flat, and painterly looks. Never force stylized surfaces through a PBR micro-normal noise gate.
+- **Quality ≠ bloom, neon emissives, or wet floors:** Never crutch on heavy bloom, neon emissive accents, or mirror-wet floors to fake realism or mood. Earn visual craft through silhouette, value grouping, authentic roughness contrast (dry matte vs. subtle worn sheen), surface breakup, and grounded bounce/shadow lighting — use bloom, emissives, or puddles strictly when the art direction explicitly demands them.
 - **Color-space discipline:** Bind color/albedo maps as `THREE.SRGBColorSpace` and normal/ORM/data maps as `THREE.NoColorSpace` (`bindTexture(tex, 'color' | 'data')`). Require `isNodeMaterial === true` across all scene meshes (`assertAllNodeMaterials`).
 - **Anti-tiling by surface class:** Apply stochastic hex-tile + variance-preserving blending (`sampleHexAntiTiledPBR`) on organic surfaces so macro tiling never betrays scale; preserve aligned repetition on structured architectural materials.
 - **Diagnostic AOV inspection:** Verify surfaces and lighting through `createKiwamiRenderer` debug modes (`0` beauty, `2` world normals, `10` linear depth, `14` neutral metric clay, `27` AO visibility) rather than judging beauty frames alone.

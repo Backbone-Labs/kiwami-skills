@@ -101,7 +101,7 @@ Build one space between frozen portals at a time. Rehearse approach, choice, fai
 
 ## Gate 4 — Lighting, atmosphere, streaming & performance
 
-Recheck prompt visibility and contrast under final lighting with [ui-and-hud](../ui-and-hud/SKILL.md). **Only now** admit cinematic mood and lighting stills. Stage locked forms and materials to establish value grouping, focal contrast, depth, and motion readability. Verify hybrid GI through occlusion changes (lit, indirect-only, contact shadows).
+Recheck prompt visibility and contrast under final lighting with [ui-and-hud](../ui-and-hud/SKILL.md). **Only now** admit cinematic mood and lighting stills. Stage locked forms and materials to establish value grouping, focal contrast, depth, and motion readability — **quality ≠ bloom, neon emissive materials, or wet floors** (only use bloom, emissives, or wet reflections when the art direction explicitly demands them). Verify hybrid GI through occlusion changes (lit, indirect-only, contact shadows).
 
 1. Compile and partition assets offline. Cold-cache transfer through the first playable frame must be **≤ 2.5 MB**; stream distant cells ahead of traversal. Read [threejs-webgpu-and-streaming-traps.md](references/threejs-webgpu-and-streaming-traps.md) before optimizing draws, choosing r187 WebGPU packages, or wiring tuning/profiling (`blocks/debug-hud`).
 2. Build for production. Confirm WebGPU, native DPR, 4× MSAA, and zero console, CSP, or GPU errors.

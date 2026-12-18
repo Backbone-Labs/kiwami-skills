@@ -26,12 +26,8 @@ on desktop and mobile Safari.
 Use [SFX synthesis and layering](references/sfx-synthesis-and-layering.md)
 to build the dry sources.
 
-- For chaotic broadband detail, record dry mono takes, use verified CC0 recordings
-  or generate locally with Apache-2.0 open weights. Record provenance, license
-  and required notices. Exclude paid packs and paid APIs.
-- Use CPU DSP for coherent sub weight, wind, wakes, scrape texture and surgical
-  EQ. Generate diffuse impulse responses with pyroomacoustics. Remove direct
-  sound and early arrivals already rendered by the engine.
+- **Do not use AI SFX generation models** — they sound smeared, inconsistent, and hollow. Instead, check owned packs first (`assets` CLI) or fetch verified free/CC0 recorded sound packs, index them into a local project sound library, and drive them **procedurally** (layered transients/bodies/tails, shuffle-bag variants, pitch/gain/filter RTPCs, and real-time modulation). Record provenance, license, and required notices.
+- Use CPU DSP / `AudioWorkletProcessor` synthesis for coherent sub weight, wind, wakes, scrape texture, continuous procedural effects, and surgical EQ. Generate diffuse impulse responses with pyroomacoustics. Remove direct sound and early arrivals already rendered by the engine.
 - Listen to each stem. Reject ringing, repetitive or noisy takes. Align phase,
   trim loop joins and retain the dry sources and control data for revision.
 

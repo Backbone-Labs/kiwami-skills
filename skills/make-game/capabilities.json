@@ -21,7 +21,7 @@
       "subsystem": "Materials & anti-tiling PBR",
       "state": "WIRED",
       "imports": ["kiwami-studio/materials"],
-      "primitives": ["createMaterial", "createUberMaterial", "applyWorldMeshBlend", "createUnlitMaterial", "bindTexture", "sampleTriplanarHex", "applyWeathering", "sampleHexAntiTiledPBR", "createCourtyardMaterials", "createReflectingPool"],
+      "primitives": ["createMaterial", "createUberMaterial", "applyWorldMeshBlend", "createVirtualTextureCache", "loadKtx2Texture", "uploadTextureExplicitMips", "createUnlitMaterial", "bindTexture", "sampleTriplanarHex", "applyWeathering", "sampleHexAntiTiledPBR", "createCourtyardMaterials", "createReflectingPool"],
       "missing": [],
       "pointer": "dist/materials/index.d.ts"
     },
@@ -29,7 +29,7 @@
       "subsystem": "Foliage & procedural trees",
       "state": "WIRED",
       "imports": ["kiwami-studio/foliage"],
-      "primitives": ["createForest", "createFoliageField", "GpuFoliageCuller", "createTree", "scatterTrees", "createPlantingBeds", "createRiverEnvironment"],
+      "primitives": ["createForest", "createFoliageField", "createTerrainSplatField", "GpuFoliageCuller", "createTree", "scatterTrees", "createPlantingBeds", "createRiverEnvironment"],
       "missing": [],
       "pointer": "dist/foliage/index.d.ts"
     },
@@ -53,7 +53,7 @@
       "subsystem": "Spatial audio & raycast acoustics",
       "state": "WIRED",
       "imports": ["kiwami-studio/audio"],
-      "primitives": ["createAudioEngine", "createGameAudio", "extractAcousticTriangles", "RaycastAcoustics", "PhysicsFoleyRouter", "MovingEmitterTracker", "HdrWindowController", "BUILTIN_AUDIO_ZONES"],
+      "primitives": ["createAudioEngine", "createGameAudio", "extractAcousticTriangles", "RaycastAcoustics", "PhysicsFoleyRouter", "MovingEmitterTracker", "HdrWindowController", "AUDIO_WORKLET_URL", "getAudioWorkletUrl", "BUILTIN_AUDIO_ZONES"],
       "missing": [],
       "pointer": "dist/audio/index.d.ts"
     },

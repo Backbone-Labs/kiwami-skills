@@ -47,7 +47,7 @@ We are making **games**, not isolated single-room demos. Interview the director 
 1. Cite a primary developer rationale and a timestamped shipped sequence showing its gameplay consequence.
 2. Lock the **game ontology & mechanical thesis** in `GDD.md`: world, style, characters, mode (SP/MP), progression across levels/matches, who acts, under what pressure, what separates two plausible choices, and what failure teaches.
 3. Specify **three interacting core systems** (input, rule, readable response, cost), one moment where all three collide, and one tempting cut you refuse to build.
-4. State **one line of anti-cliché aesthetic direction** tied to that moment.
+4. State **one line of anti-cliché aesthetic direction** tied to that moment, and write a **Location Scout / Architect Brief** in pure physical, architectural, and cinematographic language (materials, light provenance, load paths, lens/eye height) — never prescribe a shader/post-FX checklist upfront.
 5. Translate intent into technique (**vibe → mechanism**) using [Game Dev Cheatsheet](https://gamedev-cheatsheet.com/), [TexelAtlas](https://texelatlas.wrong.systems/), and [`/atlas.json`](https://kiwami-studio.pages.dev/atlas.json): name the cue, the Three.js WebGPU mechanism, the owning gate, and the test that could falsify it.
 6. Define how the playable vertical slice represents the real game (target devices/controls, level/match flow, and explicit kill/pivot criteria), and record the shared vocabulary and invariants in `CONTEXT.md`.
 
@@ -63,6 +63,8 @@ We are making **games**, not isolated single-room demos. Interview the director 
 - Wire real input, physics, audio cues, failure, and restart across target devices (pointer lock, controller, touch, audio unlock).
 - Stage sightlines so players see the problem before committing and read recovery routes in motion.
 - **Design real genre-appropriate level/match flow, never drop the player cold into a box.** Research how shipped games in the genre open, stage, onboard, escalate, and pay off (using live title framing, in-engine arrival/briefing/cutscene beats, landmark sightlines, and interlocking routes wherever the genre calls for them).
+- **Single deterministic clock `t`:** Drive all animated systems (waves, foliage wind, traffic, particles, camera sweeps) from one deterministic time parameter `t` so headless Chromium / Playwright can step and inspect exact frames for QA and 4K capture.
+- **Pre-fanout contract:** Before fanning out independent surfaces to parallel subagents, freeze shared dimensions, coordinate datums (`+Y` up, meters, `y = 0`), material slot names, and pivot names, and give each subagent exclusive file ownership.
 - Build a deterministic playtest bot driving real inputs and collisions (no teleporting or skipped hazards). Save seed, input trace, event times, and replay a win, a deliberate failure, and a restart.
 
 ### Gate 1A — Macro world shell (required for every game)
@@ -96,7 +98,7 @@ Build one space between frozen portals at a time. Rehearse approach, choice, fai
 - **Stylized / toon / cel** — lock approved color shapes and value bands; sweep a key light across moving forms to verify band transitions, line stability, and silhouette clarity at native resolution (do not apply a PBR micro-normal noise floor).
 - **PBR** — use measured scans, zero-Blender CPU baking, or calibrated six-view projections with de-lit albedo, UV utilization **≥ 75%**, linear ORM packing, and exported multi-scale tangent normals (**p95_tilt_deg ≥ 8°** on intended relief; flat `#8080FF` fails).
 - **Other styles** — validate on a held-out camera angle under neutral light.
-- **Ruthless per-prop visual review.** Before advancing past Gate 2/3, inspect close-up 1:1 shots of every visible hero prop (architecture, rails, lanterns, rocks, weapons) and reject generic "Three.js shiny plastic" or blobby procedural silhouettes—spawn focused sub-passes on individual weak props until every visible detail matches the bar.
+- **Ruthless per-prop visual review, CG-Tell Hunt & VFX discipline.** Before advancing past Gate 2/3, inspect close-up 1:1 shots of every visible hero prop AND a narrow portrait phone viewport alongside desktop stills. Run an explicit **CG-Tell Hunt** (uniform roughness, razor-sharp 90° edges, floating contacts, sterile repeats, wrong eye-height/lens) and fix **camera framing & focal length before touching shaders**. Never ship placeholder VFX primitives (`Dodecahedron`/`Sphere` debris or blurry 2D Perlin blobs) — use authored/captured flipbooks or light-coupled particle sheets.
 - **STOP —** Present neutral-light macros and style-specific proofs (UV, normal, and channel plates for PBR). Wait for surface approval.
 
 ## Gate 4 — Lighting, atmosphere, streaming & performance

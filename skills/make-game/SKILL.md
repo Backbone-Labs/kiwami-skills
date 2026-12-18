@@ -5,17 +5,17 @@ description: Run a five-gate browser game production pipeline in Three.js WebGPU
 
 # Make a game in five gates
 
-Every 3D demo/game must compose `kiwami-studio/*` headless runtime primitives (`game`, `lighting`, `materials`, `foliage`, `character`, `physics`, `audio`, `input`, `ui`) and source-owned Layer 2 head blocks (`environment`, `character`, `materials`, `foliage`, `hud`, `hud-shooter`, `hud-racer`, `menu-title`, `menu-pause`, `debug-hud`) instead of hand-rolling; only hand-roll what is not supported.
+**Render real frames early, stare at your own pixels against real photography and shipped AAA, and keep pushing until it stops looking CG.**
 
-## Turn contract & progressive disclosure
+1. **See what you built:** Capture real WebGPU frames with `npx kiwami-studio snap <url> [--phone]` (desktop + portrait) and judge your own images ruthlessly—hunt CG tells (flat roughness, razor 90° edges, floating contacts, sterile repeats, wrong eye-height/lens) and never mask weak form or surfaces with bloom, neon emissives, or wet floors.
+2. **Lock one gate at a time:** Whitebox design & feel → pure clay form → neutral-light surfaces → final light, atmosphere & 120 FPS budget. Return upstream defects to their owning gate instead of patching downstream.
+3. **Compose, don't hand-roll:** Build on `kiwami-studio/*` runtime primitives (`game`, `lighting`, `materials`, `foliage`, `character`, `physics`, `audio`, `input`, `ui`) and source-owned Layer 2 blocks (`environment`, `character`, `materials`, `foliage`, `hud`, `hud-shooter`, `hud-racer`, `menu-title`, `menu-pause`, `debug-hud`). Check [Atlas](https://kiwami-studio.pages.dev/atlas) (`https://kiwami-studio.pages.dev/atlas.json`), [llms.txt](https://kiwami-studio.pages.dev/llms.txt), and [the block registry](https://kiwami-studio.pages.dev/r/registry.json) before writing custom systems.
 
-- Start a new game at Gate 0. For existing games, enter the earliest affected gate; preserve approved locks and rerun any downstream proof you invalidate.
-- **Every STOP ends your turn.** Favor small, testable milestones with real STOP/playtest gates over endless autonomous loops—present concrete evidence and wait. Approval advances one gate; silence never advances it. Only explicit **autonomous end-to-end** direction waives stops, never proofs.
-- **Research actively at every gate and every new requirement**—never treat research as one-shot Gate 0 work. Whenever a control scheme, mechanic, or visual question arises (even if you think you already know), look up primary sources and shipped SOTA before building; never guess in a vacuum.
-- Load only the active gate's department skill and its matching `references/*.md` file (one hop deep, zero tokens until needed). Hold art and lighting references until their owning gate.
-- Before writing a procedural generator or runtime system, check [Atlas](https://kiwami-studio.pages.dev/atlas) (`https://kiwami-studio.pages.dev/atlas.json`) and [llms.txt](https://kiwami-studio.pages.dev/llms.txt) for existing tools, and [the block registry](https://kiwami-studio.pages.dev/r/registry.json) for source-owned blocks. Preserve local edits.
-- **Maintain a living `PLAN.md`** in the repo root (`## Now`, `## Up Next`, `## Done (Recent)`). Re-read `PLAN.md` from disk before starting every new work item and honor director edits, additions, or reprioritizations without requiring a steer.
-- **Initialize project-local studio setup** via `npx kiwami-studio init` (writes `.kiwami/hook.mjs` and `.claude`/`.gemini`/`.codex` project wiring; never touches global user config).
+## Operating loop
+
+- **Enter at the earliest affected gate** (Gate 0 for new games). **Every STOP ends your turn**—present concrete visual/playable proof and wait for approval (only explicit **autonomous end-to-end** direction waives stops, never proofs).
+- **Research primary sources & shipped SOTA** whenever a mechanic, control scheme, or visual question arises—never guess in a vacuum. Load only the active gate's department skill and its matching `references/*.md` (one hop deep).
+- **Project setup & living plan:** Run `npx kiwami-studio init` for project-local `.kiwami/hook.mjs` wiring, and keep `PLAN.md` (`## Now`, `## Up Next`, `## Done (Recent)`) in sync with director edits.
 
 ## Three-tier studio ontology
 

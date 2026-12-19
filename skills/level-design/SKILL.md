@@ -25,14 +25,18 @@ A level is a **place the player reads through a camera**, not a floor plan. Grea
 - **Break the diagram:** no symmetric, evenly spaced or ring layouts, and no paired identical things. Real places (and good stylized ones) have hierarchy, clustering, drift and accidents.
 - **Richness from topology and change of scale, not footprint:** loops, levels, thresholds and big-to-small transitions make a place rich; inflating its area does not. Take dimensions from precedent plans and frame the play area with cheap approach and horizon massing.
 - **Built to the frame edge:** everything the camera can see is built, never black boxes or empty void behind the play area. For each key frame, write one line for what continues past each edge and behind the camera, and why it's there.
+- **Real terrain data first for outdoor worlds:** for any natural landscape (mountains, coastal cliffs, valleys, desert mesas, hills), start from real 1 m LiDAR / DEM elevation data plus a 3×–9× surrounding horizon vista skirt ([Outdoor & LiDAR terrain](references/terrain-and-lidar.md)) instead of hand-written math noise hills.
 
 ## 3. Real-scale sanity (a check, not the method)
 
 Check eye height, body size, doorway/corridor clearance, step/jump/mantle reach, and camera clearance against the actual controller. Real-world footprints of the place you are evoking are useful for proportion. Fix anything that breaks the player body; never let a metric grid dictate the layout.
 
-## 4. Collision in Kiwami today
+## 4. Terrain & collision in Kiwami
 
-`kiwami-studio/physics` collides boxes and convex hulls (`world.addBox`, `world.addConvexHull`). For sculpted ground or rubble, approximate the walkable surface with overlapping convex hulls that follow the visual form. If the design needs true heightfield or mesh collision, say so plainly and file it upstream rather than flattening the design to boxes.
+`kiwami-studio` supports full organic-world terrain and collision out of the box:
+- **`createTerrain({ width, depth, segments, height })`** builds a heightfield mesh from a real `Float32Array` DEM (1 m LiDAR or sculpted heightmap) or sampler.
+- **`game.level.addCollidable(objects, surface?)`** automatically registers an exact Jolt `HeightFieldShape` for `createTerrain` meshes and a world-space `MeshShape` trimesh for authored rock, ruins, and architecture.
+- For custom setups, `kiwami-studio/physics` also exposes `world.addHeightField`, `world.addMesh`, `world.addBox`, `world.addConvexHull`, and direct `world.jolt` pass-through. Never flatten an organic world to boxes.
 
 ## 5. Proof: look and play
 
@@ -44,5 +48,5 @@ Run the [playtest](../playtest/SKILL.md) loop. Snap every key view in clay, put 
 |---|---|
 | Spaces connect on paper but fail at eye height; landmarks, leading lines, affordance readability | [Spatial communication](references/spatial-communication.md) |
 | Scale rings, real morphology, overhead sanity check | [Macro scale](references/macro-scale-and-blueprints.md) |
-| Outdoor, sculpted terrain, paths, plinths stepping into slope | [Outdoor & sculpted terrain](references/terrain-and-lidar.md) |
+| Any outdoor world, 1 m LiDAR / DEMs, vista skirts, cliffs, paths, plinths stepping into slope | [Outdoor & LiDAR terrain](references/terrain-and-lidar.md) |
 | Interiors, multi-floor buildings, stairwells, cover | [Interiors](references/interior-and-modular-blockout.md) |

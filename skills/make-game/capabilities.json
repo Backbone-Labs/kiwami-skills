@@ -53,7 +53,7 @@
       "subsystem": "Character actors (player & NPC), locomotion & 68-bone FPS viewmodel",
       "state": "WIRED",
       "imports": ["kiwami-studio/character"],
-      "primitives": ["spawnCharacter", "bindPlayerControls", "bindAiControls", "createCharacter", "createCharacterAnimation", "createThirdPersonCamera", "createEquipment", "createRifleEquipment", "createViewmodelMount", "createWeaponChoreographyPlayer", "extendCharacterGltfLoader", "rigBonesFromModel", "probeFoot", "solveTwoBoneArmIK"],
+      "primitives": ["spawnCharacter", "bindPlayerControls", "possessPlayerView", "bindAiControls", "createCharacter", "createCharacterAnimation", "createThirdPersonCamera", "createEquipment", "createRifleEquipment", "createViewmodelMount", "createWeaponChoreographyPlayer", "extendCharacterGltfLoader", "rigBonesFromModel", "probeFoot", "solveTwoBoneArmIK"],
       "missing": [],
       "pointer": "dist/character/index.d.ts"
     },

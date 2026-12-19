@@ -65,7 +65,7 @@ Boot the real engine from commit 1 by cobbling together Kiwami's upgradable star
 
 Replace blockout masses with authored forms, still in clay ([modeling](../modeling/SKILL.md), [rigging-and-animation](../rigging-and-animation/SKILL.md)). Use style-matched sources: owned or licensed kits, Blender, scans, AI generation for organic forms, and `kiwami-studio/foliage`. Admit any reference medium that matches the direction (photos, concept art, model sheets). Characters use the stock rig unless the brief demands otherwise.
 
-**STOP.** Present the same hero shots, now with authored forms and still in clay. In an autonomous run this STOP can merge with Stage 1.
+**STOP.** Present the same hero shots, now with authored forms and still in clay. Never skip or merge stages — Stage 1, Stage 2, and Stage 3 each stop for sign-off before the next begins.
 
 ## Stage 3: Surface, light & perf
 

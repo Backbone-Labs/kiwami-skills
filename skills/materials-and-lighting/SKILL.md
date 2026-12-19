@@ -1,50 +1,46 @@
 ---
 name: materials-and-lighting
-description: Author and verify game-ready surfaces under calibrated neutral light at Gate 3, then stage lighting, atmosphere, hybrid GI, and native-DPR WebGPU performance budgets at Gate 4. Use for PBR and stylized/NPR look-dev, zero-Blender baking, six-view projection, anti-tiling, sun/sky/CCT lighting, and GPU timestamp profiling.
+description: Author surfaces under neutral light, then stage lighting, atmosphere, GI, and the WebGPU performance budget at Stage 3, in whatever art direction the game chose (photoreal, painterly, toon, retro, graphic). Use for PBR or stylized look-dev, baking, anti-tiling, sun/sky, exposure, and GPU timing.
 ---
 
-# Materials and lighting (Gates 3 & 4)
+# Materials and lighting (Stage 3: Surface, light & perf)
 
-Separate **surface truth (Gate 3)** from **mood and staging (Gate 4)**. Verify every material under neutral white light with locked geometry, camera, and exposure before introducing colored lights, fog, bloom, or indirect bounce. Works identically for physically based and stylized/cel/painterly art directions: never let mood lighting mask broken surface values, seams, or shader noise.
+Two passes, in order: **surface truth under neutral light**, then **mood and staging**. Never let mood light, fog or bloom hide broken values, seams or shader noise. Works for every style; the style bible (`refs/` + always/never rules, see [art-direction](../art-direction/SKILL.md)) decides what "right" looks like.
 
-## 1. Strict Gate 3 vs Gate 4 separation
+## 1. Surfaces under neutral light
 
-- **Gate 3 — Neutral-light surface truth:** Freeze the Gate 2 mesh hash, transforms, UVs, and camera. Illuminate with calibrated neutral white light only (no colored key/fill, fog, bloom, or exposure overrides). Verify value/albedo ranges, roughness or specular/band response, seam continuity, anti-tiling, and fidelity to the approved art direction. Return any silhouette or topology defect to Gate 2.
-- **Gate 4 — Mood lighting, atmosphere & perf:** Only after Gate 3 sign-off, stage sun/sky/CCT, practical fills, hybrid AO/GI, atmospheric depth, and tone mapping (`THREE.AgXToneMapping`). Hold native DPR with `≤ 8.33 ms` GPU p95 at `2560×1440` and mobile DPR 3 (`1170×2532` / `2532×1170`), `≤ 16.6 ms` at `3840×2160`, and `0` post-boot shader-compile hitches.
+- **Review the neutral sheet before any lit frame.** If the lit frame looks good but the neutral sheet doesn't, the lighting is hiding a defect.
+- Lock form, UVs and camera from Stage 2. Light with neutral white only (no coloured key/fill, fog, bloom or exposure tricks).
+- Match each surface against its `refs/` frames: value range, roughness or band response, wear, seams, tiling scale. Send any silhouette problem back to clay.
+- **Style decides the method:**
+  - *PBR:* scanned or synthesized tileables (Poly Haven, Fab/Quixel, owned packs via `assets` where installed), linear ORM packing, real tangent relief.
+  - *Toon / cel / flat / painterly / retro:* value bands, hue-shifted shadows, clean or custom normals, stable outlines, palette and texel-density rules from the style bible. Never force PBR micro-normal noise onto a graphic style.
+- **Every material class answers light differently** (roughness/spec for PBR, band count and terminator for cel, edge treatment for painterly, palette ramp for retro), and the difference survives the neutral sheet.
+- **Every mark has a cause:** gravity, water, hands, traffic, impact, growth. Drive wear from one shared field so systems agree; one consequential event beats a thousand scratches.
 
-## 2. Agent-native tool & runtime ladder (use before headless Blender)
+## 2. Lighting, atmosphere, GI
 
-Check [Atlas](https://kiwami-studio.pages.dev/atlas) and prefer zero-GUI CLI/runtime tools before dropping into headless `bpy`:
+- `kiwami-studio/lighting`: `createLighting(renderer, scene)` returns sun/sky/moon plus `setTimeOfDay(hour)`, `exposure('noon' | 'golden' | 'dusk')`, `addFill`, `addShadowSpot`, `fitShadowToObject`. Align sky and shadow with `sunDirection(azimuth, elevation)` + `assertSkyAlignment`.
+- **Baked bounce:** `npx kiwami-studio bake --input <scene.json|model.glb> [--samples --bounces --sun az,el]` bakes directional bounce lightmaps plus mesh blending offline. Use it for static worlds before reaching for heavier runtime GI.
+- Light like a cinematographer: light provenance, key/fill/rim ratio, value grouping, focal contrast, depth. **Quality ≠ bloom, neon emissives or wet floors**; use them only when the style bible asks for them.
+- No placeholder VFX primitives (sphere/dodecahedron debris, blurry noise blobs); use authored or captured flipbooks that match the style.
 
-1. **Intent → technique lookup:** Query [TexelAtlas](https://texelatlas.wrong.systems/) to map visual targets (PBR relief, cel banding, shadow hue-shifting, fog, GI) to verified algorithms and primary papers before writing shaders.
-2. **Zero-Blender CPU PBR baking:** Use [BlueDraft Baker](https://github.com/ffmad/bluedraft-baker) (`bluedraft-baker bake --in raw.glb --config recipe.json --out out.glb --qa-dir maps`) to pack UVs, bake AO, apply finishes, and project decals directly into self-contained GLBs + linear ORM PNGs on CPU.
-3. **Seamless PBR synthesis & atlas:** Use [hypbr](https://hypbr.vercel.app/) (`hypbr atlas search` / `hypbr synth <id> --size 2048`) for reference-calibrated, zero-seam (`0.00 px`) 15-map PBR sets with real-world tile sizes and glTF ORM packing.
-4. **Geometry-locked multi-view projection:** Use [Potemkin 3D](https://github.com/wrong-nebula/potemkin3D#readme) (`node automation/cli.mjs doctor --json`, `job-start`) to project painted views back onto UV-mapped meshes with relief and validation.
-5. **Real-time AO & multi-bounce GI:** Use [Fast-SDF-AO](https://wrong-nebula.github.io/Fast-SDF-AO/webgpu.html) for distance-field ambient occlusion + bent-normal colored bounce, and [RADIANT](https://wrong-nebula.github.io/radiant/) (`RadiantComputeEngine`, `applyRadiantGI`) for zero-bake 1/2/3-bounce WebGPU Compute GI (`0 ms` when static).
-6. **Kiwami runtime blocks:** Use `kiwami-studio/materials` (`createMaterial`, `bindTexture`, `sampleHexAntiTiledPBR`), `kiwami-studio/lighting` (`createLighting`, `sunDirection`, `assertSkyAlignment`), `kiwami-studio/renderer` (`createKiwamiRenderer`, `assertAllNodeMaterials`, `setDebugMode`, `prewarm`), and `blocks/debug-hud` (`Tweakpane v4` tuning + single-timing-owner `game.gpuMs` / `renderer.info` telemetry; see [WebGPU stack & profiling traps](../make-game/references/threejs-webgpu-and-streaming-traps.md)).
+## 3. Diagnostics (inform, never approve)
 
-## 3. Style-agnostic core invariants
+- Named render views: `?view=beauty|clay|wireframe|normals|ao`, or `game.render.setView(...)` from code.
+- `createGame` prewarms shaders at boot; watch for hitches while playing.
+- `game.gpuMs` and the `debug-hud` block for frame cost. Budget: `≤ 8.33 ms` GPU at 1440p and mobile DPR 3, `≤ 16.6 ms` at 4K; time a production build on real hardware. See [WebGPU traps](../make-game/references/threejs-webgpu-and-streaming-traps.md).
+- Colour space: `bindTexture(tex, 'color')` for albedo (sRGB), `bindTexture(tex, 'data')` for normal/ORM. `assertAllNodeMaterials(scene)` from `kiwami-studio/game` catches classic materials on the WebGPU path.
 
-- **Intentional shading normals:** Match normal authoring to the chosen style — real multi-scale tangent relief for physically grounded PBR, or clean geometric/custom face normals for cel, flat, and painterly looks. Never force stylized surfaces through a PBR micro-normal noise gate.
-- **Quality ≠ bloom, neon emissives, or wet floors:** Never crutch on heavy bloom, neon emissive accents, or mirror-wet floors to fake realism or mood. Earn visual craft through silhouette, value grouping, authentic roughness contrast (dry matte vs. subtle worn sheen), surface breakup, and grounded bounce/shadow lighting — use bloom, emissives, or puddles strictly when the art direction explicitly demands them.
-- **Physical brief before shader math & no placeholder VFX:** Describe lighting and surfaces like a cinematographer/architect first (light provenance, bounce, dry vs. worn patina) before choosing shader mechanisms; fix camera height/FOV before tweaking shaders. For impacts, smoke, fire, and explosions, use authored/video-extracted flipbooks with light-coupled brightness — never `Dodecahedron`/`Sphere` debris or blurry 2D Perlin-noise blobs.
-- **Portrait phone check:** Inspect a narrow portrait phone frame alongside desktop beauty stills at both Gate 3 and Gate 4 to catch cropped framing, silhouette collapse, and mobile contrast issues early.
-- **Color-space discipline:** Bind color/albedo maps as `THREE.SRGBColorSpace` and normal/ORM/data maps as `THREE.NoColorSpace` (`bindTexture(tex, 'color' | 'data')`). Require `isNodeMaterial === true` across all scene meshes (`assertAllNodeMaterials`).
-- **Anti-tiling by surface class:** Apply stochastic hex-tile + variance-preserving blending (`sampleHexAntiTiledPBR`) on organic surfaces so macro tiling never betrays scale; preserve aligned repetition on structured architectural materials.
-- **Diagnostic AOV inspection:** Verify surfaces and lighting through `createKiwamiRenderer` debug modes (`0` beauty, `2` world normals, `10` linear depth, `14` neutral metric clay, `27` AO visibility) rather than judging beauty frames alone.
+## 4. Proof: look and play
 
-## 4. On-demand references (1 hop deep)
+Run the [playtest](../playtest/SKILL.md) loop: snap beauty, clay and a phone-portrait frame from the key views, put them beside the `refs/` frames, name the weakest thing per frame (shot · region · problem · reference · fix), fix it, repeat. Sweep a light across hero surfaces to check that relief and bands move correctly. Play the build to catch shimmer, popping and hitches that stills hide.
 
-Load only the reference matching the active art style and gate:
+## 5. On-demand references (one hop)
 
 | Trigger | Read |
 |---|---|
-| Physically based surfaces, zero-Blender baking (`bluedraft-baker`), ORM packing, anti-tiling, or PBR normal-tilt gates | [PBR authoring and baking](references/pbr-authoring-and-baking.md) |
-| Multi-view paint projection (`potemkin3D`), albedo de-lighting, or multi-wavelength tangent-normal extraction | [Six-view projection](references/six-view-projection.md) |
-| Cel, toon, flat, painterly, or graphic art direction; terminator bands, shadow hue-shifting, or outline stability | [Stylized and NPR look-dev](references/stylized-and-npr-lookdev.md) |
-| Gate 4 sun/sky/CCT, exposure, practical fills, real-time AO/GI (`Fast-SDF-AO`, `radiant`), fog, or WebGPU GPU timing | [Lighting, atmosphere, and GI](references/lighting-atmosphere-and-gi.md) |
-
-## 5. Gate 3 & Gate 4 exit proof
-
-1. **Gate 3 surface proof (neutral white light):** Present matched close-ups, light-sweep frames across grazing angles and seams, AOV normal/AO plates, and style-specific receipts (UV utilization + ORM/normal-tilt stats for PBR, or terminator/line-stability sweeps for stylized). **Stop for surface approval before lighting.**
-2. **Gate 4 staging & perf proof:** Present lit beauty frames, indirect-only/AO AOVs (`debugMode = 27`), dynamic occlusion checks, `postBootCompiles === 0`, and uncontended native-DPR WebGPU `resolveTimestampsAsync('render')` p95 timing receipts meeting the target frame budget.
+| Physically based surfaces, baking, ORM packing, anti-tiling | [PBR authoring and baking](references/pbr-authoring-and-baking.md) |
+| Painted or photographed multi-view projection, de-lighting | [Six-view projection](references/six-view-projection.md) |
+| Cel, toon, flat, painterly, graphic, retro | [Stylized and NPR look-dev](references/stylized-and-npr-lookdev.md) |
+| Sun/sky, exposure, practical fills, AO/GI, fog, GPU timing | [Lighting, atmosphere, and GI](references/lighting-atmosphere-and-gi.md) |

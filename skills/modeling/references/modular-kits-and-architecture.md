@@ -1,32 +1,22 @@
-# Modular kits and architecture
+# Kits and architecture
 
 ## Trigger
-An environment kit cracks at seams, flickers with Z-fighting, bloats draw calls and GLB transfer size, or snags players on decorative trim and uneven doorways.
+An environment kit cracks at seams, flickers with Z-fighting, bloats draws and bytes, snags the player, or reads as a sterile factory-fresh grid (especially for ruins, villages, caves, or anything old).
 
 ## Trap
-Modeling unique one-off rooms instead of a reusable kit multiplies authoring cost and cold-load bytes. Placing coplanar wall/slab faces flush causes depth-buffer Z-fighting, while centering pivots at arbitrary bounding-box midpoints breaks grid snapping and rotation alignment.
+Unique one-off rooms multiply cost; flush coplanar faces Z-fight; arbitrary pivots break snapping. The opposite trap is worse for craft: a perfectly snapped 90° kit with no breakup reads as a box world, whatever the reference says.
 
 ## Proven Mechanism
-1. **Metric grid & pivot contract:** Lock every modular piece (wall, corner, opening, column, floor, roof, trim, cap) to a consistent world-space datum (`1 m`, `0.5 m`, or `0.25 m` increments, `1 unit = 1 m`). Place each piece's origin on a bottom-corner or centerline grid vertex with applied scale (`1, 1, 1`) and uniform facing axis so `90°` rotations snap cleanly without manual nudges.
-2. **Real joints & zero Z-fighting:**
-   - Separate masonry, panels, or architectural courses with real physical recesses or chamfered mortar/panel joints rather than overlapping coplanar faces (`> 5 mm` clearance or explicit recessed backing).
-   - Cap interior walls cleanly below overhead floor slabs (`floor_h - slab_t - 0.01 m`) and close every exposed end-cap so sightlines and shadows never leak through hollow backsides.
-   - Use trim strips and kit reuse across shared proportions; add per-instance variation through transforms, mirrored variants, or UV offsets instead of duplicating unique geometry.
-3. **Simplified collision proxies:** Pair visually detailed kit meshes (beveled frames, fluted columns, chipped stone) with clean convex/box collision hulls matching the frozen Gate 1 metric envelope so movement and camera booms glide without snagging.
-4. **Offline GLB optimization (`@gltf-transform/cli`):** Inspect and compress every kit before integration:
+1. **Kit contract:** consistent module sizes and pivots (bottom-corner or centreline, applied scale, uniform facing) so pieces snap and rotate cleanly.
+2. **Real joints:** recessed or chamfered joints instead of overlapping coplanar faces; cap walls below slabs; close exposed backsides so light and sightlines don't leak.
+3. **Breakup and age (the craft half):** mix kit pieces with unique hero pieces; rotate and offset off-axis; let walls lean, settle and crack; collapse sections into rubble; let roots, vines, moss, sand or snow overgrow per the style bible. Vary with transforms and mirrored variants rather than duplicated unique geometry.
+4. **Collision:** simple boxes and convex hulls (`world.addBox`, `world.addConvexHull`) that follow the visible walkable form, so movement and camera booms glide without snagging. Detailed visual meshes never need matching collision.
+5. **Optimize with `@gltf-transform/cli`:**
    ```sh
    gltf-transform validate kit.glb
-   gltf-transform dedup kit.glb step1.glb
-   gltf-transform prune step1.glb step2.glb
-   gltf-transform weld step2.glb step3.glb
-   gltf-transform meshopt step3.glb kit.opt.glb --level medium
+   gltf-transform optimize kit.glb kit.opt.glb --texture-compress webp
    ```
-   Use `gltf-transform optimize in.glb out.glb --texture-compress webp` for full passes, `simplify --ratio <r> --error <e> --lock-border true` to generate lower LODs without tearing kit seams, and `draco --method edgebreaker` only on static non-animated meshes. Preserve named instanced/articulated nodes (`--join-named false`) when runtime code addresses them.
+   Use `simplify --ratio <r> --error <e> --lock-border true` for LODs without tearing seams; keep named nodes runtime code addresses (`--join-named false`).
 
-## Hard Proof Gate
-- `gltf-transform validate` passes with `0` errors; `gltf-transform inspect` confirms expected node names, draw/primitive counts, real-world meter bounds, and compressed bytes within the `≤ 2.5 MB` cold-load slice budget.
-- Tiled assembly test in neutral clay shows `0` light leaks, `0` seam cracks, and `0` coplanar overlaps (`≤ 5 mm`) across straight runs, inside/outside corners, and stacked floors.
-- Gate 1 bot traversal against the kit's collision proxies completes with `0` snags and identical clearance margins.
-
-## Evidence
-Enforcing corner-grid pivots, recessed physical joints, slab-clearance wall caps, and `gltf-transform` `dedup`/`prune`/`weld`/`meshopt` pipelines eliminates Z-fighting and seam cracks while keeping large modular environments within single-digit draw counts and tight cold-cache byte budgets.
+## Proof
+Clay snaps of straight runs, corners, stacked floors and the broken/overgrown hero areas beside their refs; walk along every wall and through every opening to feel snags.

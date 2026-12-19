@@ -28,12 +28,12 @@ scene. Menu focus and gameplay target selection have separate lifetimes.
   owns navigation and the bottom legend. Back restores the initiating row.
   Freeze world updates in `onSuspendGameplay` and resume in `onResumeGameplay`.
   Keep sampling input during pause. Call `stack.dispose()` on scene exit.
-  For a GPU UI tree use `ModalScreen` with `FocusList` or `FocusGrid`.
+  Kiwami ships no GPU (in-canvas) menu widgets; build menus in the DOM on the screen stack.
 
-## Hard proof gate
+## Proof
 
-Record 100 → 099 → 009 → 000. Check cell origins, the immediate fill, delayed
-trail, rapid second hit and healing. Replay against sky and dark surfaces with
+Play and record 100 → 099 → 009 → 000. Check cell origins, the immediate fill, delayed
+trail, rapid second hit and healing. Repeat against sky and dark surfaces with
 motion reduced. Open a menu during a hold, navigate by pad, dismiss and release.
 Verify zero gameplay activations through the modal.
 

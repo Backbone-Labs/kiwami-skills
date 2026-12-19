@@ -1,23 +1,17 @@
 ---
 name: ui-and-hud
-description: Design and verify game HUDs, world prompts, input glyphs, telemetry, stacked menus and focus. Use at Gate 1 for action readability and Gate 4 for contrast, motion and device proof.
+description: Design and verify game HUDs, world prompts, input glyphs, telemetry, stacked menus and focus, in the game's chosen style. Use at Stage 1 for action readability and Stage 3 for contrast, motion and device checks.
 ---
 
-# UI and HUD (Gates 1 & 4)
+# UI and HUD (Stage 1 readability, Stage 3 polish)
 
-Every 3D demo/game must compose existing Kiwami blocks (`lighting`, `materials`, `foliage`, `character`, `audio`, `hud`, `debug-hud`) instead of hand-rolling; only hand-roll what is not supported by an existing block.
+The HUD serves the next decision and speaks the game's visual language: a diegetic minimal HUD, a loud arcade one, or a retro bitmap one are all valid if the style bible says so.
 
-## Gate 1 · Make the decision readable
+## Stage 1 · Make the decision readable
 
-Start with [reference forensics](../reference-forensics/SKILL.md). Find a frame
-where an alert competes with the player's next action. Mark the optical center,
-nearest interactable, warning, health and equipment. Record the game tick that
-changes each value. Keep the original frame dimensions and input family.
+Open 2–3 HUD frames from shipped games in `refs/` (see [art-direction](../art-direction/SKILL.md)). Find a frame where an alert competes with the player's next action and note where the eye goes first: optical centre, nearest interactable, warning, health, equipment. Use [reference-forensics](../reference-forensics/SKILL.md) only if a timing or placement cue is disputed.
 
-Install the [HUD block](https://kiwami-studio.pages.dev/blocks/hud) with
-`npx kiwami-studio add hud`. Mount once in the positioned canvas container.
-Register actions on `game.input` and pass world points in metres. In a packed
-project the SDK modules live under `kiwami-studio/ui` and `kiwami-studio/input`.
+Install a HUD block (`npx kiwami-studio add hud`, or `hud-shooter` / `hud-racer` for those genres). Mount once in the positioned canvas container. Register actions on `game.input` and pass world points in metres. SDK modules live under `kiwami-studio/ui` and `kiwami-studio/input`.
 
 ```ts
 import { createHud } from "./kiwami/hud/index.js"
@@ -32,21 +26,14 @@ stop()
 hud.dispose()
 ```
 
-Choose one note for the current problem.
+Argument order differs between blocks: `hud.update(dt, state)`, but `hud-shooter`'s `update(state, dt)`. Pass `dt` to `hud-shooter` too, or it falls back to its untimed legacy path. Read the installed block's `index.ts` before wiring.
 
 | Symptom | Read |
 |---|---|
-| Markers drift on ultrawide, text collides or corners vanish in portrait | [Screen zones](references/hud-ergonomics-and-screen-zones.md) |
-| Wrong cap after rebinding, stale holds or prompts through walls | [World prompts and input glyphs](references/world-prompts-and-input-glyphs.md) |
-| Counts jump, damage blends into sky or menus leak gameplay input | [Widgets, motion and menus](references/widgets-motion-and-menus.md) |
+| Markers drift on ultrawide, text collides, corners vanish in portrait | [Screen zones](references/hud-ergonomics-and-screen-zones.md) |
+| Wrong cap after rebinding, stale holds, prompts through walls | [World prompts and input glyphs](references/world-prompts-and-input-glyphs.md) |
+| Counts jump, damage blends into sky, menus leak gameplay input | [Widgets, motion and menus](references/widgets-motion-and-menus.md) |
 
-## Gate 4 · Verify in motion
+## Stage 3 · Verify in motion
 
-Replay the decision on the production WebGPU canvas. Include a bright transition,
-a dark interior, a device change and a canceled hold. Inspect a clean recording
-and matching lane guides at native DPR. Check the smallest supported viewport,
-large text, reduced motion and asymmetric insets. Confirm menu dismissal restores
-control without committing the interrupted action.
-
-Hand off the input trace, clean and diagnostic frames, binding map, lane policy,
-contrast tokens and ownership of every state change.
+Run the [playtest](../playtest/SKILL.md) loop with the HUD on: snap a bright scene, a dark interior and phone portrait beside the HUD refs, then play through a device change, a cancelled hold, and opening and dismissing a menu. Check the smallest viewport, large text and reduced motion. Dismissing a menu must restore control without firing the interrupted action.

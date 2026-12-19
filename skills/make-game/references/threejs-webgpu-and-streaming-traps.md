@@ -22,8 +22,8 @@ Low draw-call counts hide CPU sorting, disabled frustum culling, and excessive M
 - **Authoring & gameplay stack (install per game, not in core SDK):** **`Theatre.js`** (author curves in Studio, ship `@theatre/core` + exported JSON synced to game clock), **`camera-controls`** (inspection/framing), **`recast-navigation`** (Wasm navmesh + Detour crowds), **`three-mesh-bvh`** (exact geometry raycast/proximity; `/webgpu` for compute), **`zustand/vanilla`** (shared low-frequency tuning state), **`Koota`** (ECS for large dynamic entity sets), **`three.quarks/webgpu`** (TSL batched particles), and **`@pmndrs/glyph/three`** (MSDF/Slug TSL world text).
 - **WebGPU / r187 traps to skip:** Never import WebGL-only `ShaderMaterial` or `onBeforeCompile` packages onto `WebGPURenderer` (`pmndrs/postprocessing`, `troika-three-text` default path, `three-custom-shader-material`, root `three.quarks` GLSL batches, `r3f-perf` / `three-perf` / `three-inspect`)—use `RenderPipeline` + TSL or a verified `/webgpu` / `/nodes` export. Do not install Fiber 9 alongside `@pmndrs/sky` in vanilla core (`@pmndrs/sky` declares an optional Fiber `>=10` peer that triggers npm `ERESOLVE`).
 
-## Hard Proof Gate
-Cold-cache transfer through first playable frame must be **≤ 2.5 MB**. Replay a fast 180° turn and full backtrack under throttled bandwidth with zero missing cells, shader-compile hitches, WebGPU validation errors, or conflicting GPU timestamp resolvers.
+## Check
+Cold-cache transfer through the first playable frame meets the target set in `BRIEF.md`. Play a fast 180° turn and full backtrack under throttled bandwidth with zero missing cells, shader-compile hitches, WebGPU validation errors, or conflicting GPU timestamp resolvers.
 
 ## Evidence
 Audit pinned runtime sources (`three/examples/jsm/pipelines/MeshletDrawingPipeline.js`, `three/src/renderers/common/Info.js`, `three/src/objects/BatchedMesh.js`, `engine/web/blocks/debug-hud/index.ts`) alongside a cold-cache waterfall trace and uncontended WebGPU timestamp capture.

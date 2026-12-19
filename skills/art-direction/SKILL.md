@@ -1,0 +1,49 @@
+---
+name: art-direction
+description: Commit to an art direction with conviction and build the refs/ board and style bible every later judgment is made against: photoreal, painterly, cel/toon, retro/PS1, HD-2D, graphic or arcade. Use at Stage 0 of every game and whenever a frame's look is in dispute.
+---
+
+# Pick a direction. Pull references. Judge everything against them.
+
+High craft means **radical conviction and visual mastery in whatever direction the game chooses**. Photorealism is one direction among many, not the bar. A Wind Waker frame is judged against the best cel work, and a PS1 corridor against the best PS1 work.
+
+## 1. Commit to a direction (minute one)
+
+- Name the direction and its **best-in-class exemplars**, for example:
+  - photoreal ruins: Uncharted 4
+  - cel: Wind Waker or Hi-Fi Rush
+  - HD-2D: Octopath Traveler
+  - PS1 horror: Signalis or Silent Hill
+  - graphic/arcade: Journey or Sayonara Wild Hearts
+- Write the **style bible** at the top of `BRIEF.md`:
+  - **3–5 target frames**: the shots the slice must be able to stand next to.
+  - **5 always/never rules** covering palette and value range, edge treatment, shading model, texel or pixel density, shape language, and how light and atmosphere behave *in this style*.
+
+## 2. Build `refs/` before building anything
+
+Collect 15–40 frames in `refs/`, each with a one-line lesson saying what to steal: composition, scale, shape language, value, light, or how the player is guided. Include 3–6 **masters**, the shipped works that define peak craft in this direction. **Primary construction references** (real buildings and surveys, anatomy, motion, plants, period hardware limits) are admitted at every stage, because they teach how things are built. Mood boards are not: a vibe without a lesson teaches nothing. Use real sources that match the direction:
+
+- **Shipped games:** timestamped frame grabs from longplays, for example `yt-dlp -f "bv*[height<=1080]" -o ref.mp4 <url>` then `ffmpeg -ss 00:12:34 -i ref.mp4 -frames:v 1 refs/u4-ch11-1234.png`.
+- **Art books and concept breakdowns** (ArtStation, *The Art of …*).
+- **Animation model sheets and color keys** for stylized work.
+- **Real-location photography** (Wikimedia Commons, Flickr CC) when the direction is grounded. **GDC level-design talks** for spatial intent.
+- Keep frames 1:1 and never crop them to taste.
+- Make a one-screen contact sheet: `ffmpeg -pattern_type glob -i 'refs/*.png' -vf "scale=480:-2,tile=6x5" -frames:v 1 refs/_sheet.png`.
+
+## 3. Read a reference like an artist (any style)
+
+- **Composition:** focal point, framing, leading lines, where the eye lands first.
+- **Shape language:** primary/secondary/tertiary forms, silhouette, what's round, sharp, leaning or broken.
+- **Value structure:** squint for 3–5 value groups, and find where the contrast is spent.
+- **Depth:** foreground, midground and background layering, and atmosphere.
+- **Rhythm and scale:** repetition versus variation, and scale cues (real or deliberately caricatured).
+- **Guidance:** how the player is led (light, landmarks, color, affordances).
+- **Refusals:** what this style never does. That restraint is part of the craft.
+- **Causes:** what process put each mark, plant, stain or prop there, and whose ordinary day the space serves. Good stylized work has causes too; they may be narrative or compositional.
+
+## 4. Use it every stage
+
+- **Stage 1–2 (blocking):** grey clay (`?view=clay`) for 3D form. For graphic, flat, cel and HD-2D directions, where color shapes *are* the form, flat unlit value/color-key blocks from the bible's palette are allowed. Neither allows textures or final light. Hold this stage until the clay shots stand up next to the target frames.
+- **Stage 3 (surface and light):** surfaces and light must obey the bible's rules. Bloom, neon emissives and wet floors come in only if the bible asks for them.
+- **Every critique** asks one question: *does this frame obey our style bible as well as the best example of this style does?* Run the critique with [playtest](../playtest/SKILL.md).
+- **Thumbnails and paint-overs** of your own clay frames are fine for exploring composition. Never paste them, or any reference, into the game as a backdrop, skybox or billboard.

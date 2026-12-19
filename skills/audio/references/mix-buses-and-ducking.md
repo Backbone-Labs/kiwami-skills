@@ -21,8 +21,8 @@ Running all sounds flat into a single destination gain causes muddy masking, mas
    - Preserve `DEFAULT_HEADROOM_DB` (`-6 dB`) and `DEFAULT_LIMITER_THRESHOLD_DB` (`-1 dB`) on the master chain. Measure final bounces with FFmpeg `ebur128=peak=true` targeting `-16` to `-12 LUFS` integrated, `≤ -1.0 dBTP` true peak, and `≥ 10 dB` crest factor.
    - Keep `autoUnlock` enabled (`bindGestureUnlock` on `pointerup`, `touchend`, `click`, `keydown`) and `attachLifecycleListeners` active so `visibilitychange` suspends on tab hide, resumes on return, and recovers cleanly from iOS Safari `interrupted` state. Surface `getPlaybackStatus()` (`'on' | 'off' | 'blocked'`) only when unlock is blocked.
 
-## Hard Proof Gate
-- **Loudness & headroom receipt:** Post-encode FFmpeg `ebur128=peak=true` reports `-16` to `-12 LUFS`, true peak `≤ -1.0 dBTP`, crest `≥ 10 dB`, and zero digital clipping across peak action.
+## Listening checks (numbers are guidance; ears decide)
+- **Loudness & headroom:** Post-encode FFmpeg `ebur128=peak=true` reports `-16` to `-12 LUFS`, true peak `≤ -1.0 dBTP`, crest `≥ 10 dB`, and zero digital clipping across peak action.
 - **Ducking & snapshot proof:** Triggering `dialogue` or `hero` cues measurably ducks `music`/`ambience` and recovers cleanly; `pushSnapshot('pause')` / `popSnapshot()` low-passes world buses while `ui` stays full-bandwidth with zero clicks.
 - **Stress & mobile lifecycle proof:** Spawning `> maxVoices` triggers `stealQuietest` / virtualization with zero pops (`getStats()` confirms bounded active voices); first user gesture unlocks on desktop Chrome and mobile Safari, and tab-hide/resume restores loops in phase without stuck silence.
 

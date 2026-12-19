@@ -24,12 +24,12 @@ Padding the root and every anchor spends the same margin twice.
 - In portrait, shrink the corners, collapse secondary text and let long verbs
   wrap with the cap visible. Keep the camera projection and aim fixed.
 
-## Hard proof gate
+## Proof
 
 Compare both policies at 3440 × 1440. The action edge moves from 57.6 to
-497.6 CSS px with zero system insets. Aim stays at (1720, 720). Replay at
+497.6 CSS px with zero system insets. Aim stays at (1720, 720). Snap again at
 390 × 844 and 844 × 390 with DPR 3 and asymmetric insets. Inspect final
-label rectangles and identify every collapsed lane.
+label rectangles and identify every collapsed lane in the snaps.
 
 ## Evidence
 

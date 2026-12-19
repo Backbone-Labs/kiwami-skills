@@ -1,42 +1,36 @@
 ---
 name: gameplay-feel
-description: Tune 3Cs (Character, Controls, Camera), responsiveness, and impact feedback in a Gate 1 graybox. Use when movement feels floaty or sluggish, camera framing or collision fights the player, or hits lack weight.
+description: Tune 3Cs (Character, Controls, Camera), responsiveness, and impact feedback in the Stage 1 clay blockout. Use when movement feels floaty or sluggish, the camera fights the player, or hits lack weight.
 ---
 
-# Gameplay feel & 3Cs (Gate 1)
+# Gameplay feel & 3Cs (Stage 1: Clay blockout & feel)
 
-Lock real-time control, physical weight, camera readability, and impact feedback in pure metric graybox before art enters the pipeline. Grounded in the three pillars of game feel (real-time control, simulated space, and polish): if movement or camera framing fights the player in clay, visual detail will only mask a structural defect.
+Lock control, weight, camera readability and impact feedback in clay before art enters. Game feel is real-time control, simulated space, and polish: if movement or camera fights the player in clay, detail only hides it.
 
-## 1. Decouple simulation from presentation
+## 1. Start from the stock character, then tune
 
-- **Fixed-step physics + interpolated render:** Run movement, support forces, and collision integration on a fixed clock (`60–120 Hz`) and interpolate render poses and camera targets (`lerp(prev, cur, alpha)`, shortest-arc for angles). Reading uninterpolated physics poses across `60/120/144 Hz` displays introduces frame-beating sawtooth jitter.
-- **Lock the camera first to tune body weight:** Establish acceleration, braking, traction, jump/hover arcs, and contact impulses with the camera locked before layering camera lag, FOV response, or recoil.
-- **One physical stroke per event:** The physics solver owns travel, suspension compression, and physical shunts. Advance presentation springs once per fixed tick from physical state — never stack a duplicate scripted visual drop or impulse on top of a real collision.
-- **Use verified Kiwami runtime primitives:** Build on `kiwami-studio/physics` (`createPhysicsWorld`, `createCharacterBody`, `mantle`, `ground`), `kiwami-studio/input` (`createEnhancedInput`, `mappingContext`, adapters, touch), and `kiwami-studio/character` (`createCharacter`, `createThirdPersonCamera`, `CharacterAnimState`, `ViewmodelEquipment`, `createViewmodelPresentation`, `probeFoot`) instead of ad-hoc DOM listeners or fragile custom ray hacks.
+- **Use what the templates ship:** the installed `character` block's `createPlayerCharacter` wraps `createAlsPlayer` + `bindAlsControls` (`kiwami-studio/character`), giving TPP / FPP / true-FP modes, mouse/keyboard with Pointer Lock, gamepad and touch out of the box. Tune it before building anything custom.
+- **Lower-level pieces when you need them:** `kiwami-studio/physics` (`createPhysicsWorld`, `createCharacterBody`, `mantle`, `ground`), `kiwami-studio/input` (`createEnhancedInput`, `mappingContext`, `PRIORITY_ON_FOOT`/`PRIORITY_VEHICLE`/`PRIORITY_PAUSE`, `attachKeyboardMouseAdapter`, `createGamepadAdapter`, `createTouchInputSurface`), and `createThirdPersonCamera`, `probeFoot` from `kiwami-studio/character`. Read their source before guessing options.
+- **Reference clips first:** watch 2–3 clips of the target game's jump, turn, stop, camera-against-wall and hit. Feel is matched against those, not invented.
 
-## 2. Core responsiveness & feel invariants
+## 2. Craft invariants
 
-- **Grounded control & camera design:** Before designing or modifying controls, aiming, or camera targeting for a genre, research how shipped PC (Mouse+Keyboard) and Gamepad games solve it—innovating is welcome, guessing in a vacuum (like letting WASD override mouse look/aim or breaking seamless Pointer Lock on click) is not.
-- **Frame-1 response:** Every player input must produce a readable reaction (velocity change, pose shift, reticle tick, or audio onset) within `≤ 1` fixed tick (`< 100 ms` end-to-end). Never gate movement or defensive cancels behind an uninterruptible animation wind-up.
-- **Forgiving intent windows:** Combine coyote time (`80–150 ms`), pre-landing/pre-recovery input buffering (`80–150 ms`), and corner-correction nudges so clear player intent beats pixel-edge pedantry.
-- **Sightline-preserving polish:** Gate camera shake, buffeting, and FOV kicks strictly to high-energy events (peak load, impact, boost); fade buffeting to `0` at steady cruise. Respect `prefers-reduced-motion` by clamping or disabling camera shake and FOV pulses without sacrificing gameplay feedback.
-- **Multi-device parity:** Route keyboard + seamless Pointer Lock (`attachKeyboardMouseAdapter`), gamepad (`createGamepadAdapter`), and touch (`createTouchInputSurface`) through priority-stacked `mappingContext`s (`PRIORITY_ON_FOOT`, `PRIORITY_VEHICLE`, `PRIORITY_PAUSE`).
+- **Fixed-step sim, interpolated render:** integrate movement on a fixed tick and interpolate render poses and camera targets; uninterpolated poses jitter on 60/120/144 Hz displays.
+- **Lock the camera first** to tune body weight (accel, braking, traction, jump arcs), then layer camera lag, FOV response and recoil.
+- **One physical stroke per event:** physics owns travel and impulses; presentation springs read physical state. Never stack a scripted visual drop on a real collision.
+- **Frame-1 response:** every input produces a readable reaction within one tick. Never gate movement or defensive cancels behind uninterruptible wind-ups.
+- **Forgiving intent:** coyote time and input buffering (~80–150 ms) plus corner correction, so clear intent beats pixel pedantry.
+- **Sightline-preserving polish:** shake, buffeting and FOV kicks only on high-energy events; nothing at steady cruise. Respect `prefers-reduced-motion`.
+- **Research controls per genre:** check how shipped PC and gamepad games solve aiming, camera and movement before changing them (e.g. WASD must not override mouse look; clicking must not break Pointer Lock).
 
-## 3. On-demand references (1 hop deep)
+## 3. Proof: play it
 
-Load only the reference matching the active 3Cs problem:
+Run the [playtest](../playtest/SKILL.md) loop. Play it yourself on mouse/keyboard and gamepad (and touch if targeted), at 60 Hz and a high-refresh display if available. Record a short screen capture of jump, stop, turn, camera against a wall, and a hit, and compare it beside the reference clip. Feel defects you notice in your own run are the bar; numbers in the `debug-hud` are diagnostics.
+
+## 4. On-demand references (one hop)
 
 | Trigger | Read |
 |---|---|
-| 3rd-person boom collision, 1st-person eye/viewmodel framing, chase/vehicle lag, FOV, or horizon roll | [Camera systems](references/camera-systems.md) |
-| Floaty or sluggish movement, accel/decel curves, jump arcs, buffering, coyote time, or device parity | [Locomotion and controls](references/locomotion-and-controls.md) |
-| Weightless hits, hitstop, recoil curves, trauma shake, audio/visual desync, or motion sickness | [Impact and feedback](references/impact-and-feedback.md) |
-
-## 4. Gate 1 feel exit proof
-
-Deliver all four checks before advancing to Gate 2:
-
-1. **Multi-rate deterministic trace:** Replay a seeded fixed-step input trace (acceleration, full reversal, crest/jump, landing, tight turn, wall/obstacle contact) at `60 Hz` and `120 Hz`. Log body, supports, inputs, and camera on one clock; assert frame-rate-invariant trajectories, time-to-peak, and settle time (`< 5%` variance).
-2. **Isolated channel verification:** Toggle body motion, camera lag, FOV expansion, and shake independently in the harness. Assert `0` near-plane wall clipping, `0` residual steady-cruise shake (`< 0.05°`), and unobstructed sightlines on every decision beat.
-3. **Input, accessibility & device proof:** Verify buffered/coyote windows, clean Pointer Lock acquire/release, `prefers-reduced-motion` clamp, and zero console/WebGPU errors via headless Playwright captures plus a live human feel pass.
-4. **Frozen handoff:** Locked locomotion/physics tuning, camera framing and collision envelope, and deterministic bot trace.
+| 3rd-person boom collision, 1st-person framing, chase/vehicle lag, FOV, horizon roll | [Camera systems](references/camera-systems.md) |
+| Floaty or sluggish movement, accel curves, jump arcs, buffering, coyote time, device parity | [Locomotion and controls](references/locomotion-and-controls.md) |
+| Weightless hits, hitstop, recoil, trauma shake, A/V desync, motion sickness | [Impact and feedback](references/impact-and-feedback.md) |

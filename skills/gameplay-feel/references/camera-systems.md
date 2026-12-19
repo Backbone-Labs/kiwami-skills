@@ -12,9 +12,8 @@ Parenting the camera rigidly to the body or using raw per-frame `lerp(a, b, k)` 
 3. **1st-person eye height & dual projection:** Lock the world camera to measured standing/crouched eye heights and keep headbob subtle and toggleable (disabled under `prefers-reduced-motion`). Use `player.setMode("fps-viewmodel")` (`kiwami-studio/character`) to render arms and held gear in an independent `viewmodelFov` layer so wide `worldFov` settings never stretch hands or clip weapons into walls.
 4. **Chase & high-speed vehicle framing:** Follow a smoothed horizon, layer bounded longitudinal lag on surge/braking and lateral lead into turns, expand horizontal FOV smoothly with speed or boost (recovering via a damped spring), and bound horizon roll (`≤ 5–10°` on vehicles, `0°` on foot) so distant apexes remain legible.
 
-## Hard Proof Gate
-- Replay a deterministic input trace through a tight wall scrape, a crest/jump landing, and a high-speed turn at `60 Hz` and `120 Hz`.
-- Assert `0` near-plane geometry intersections, monotonic slow-out boom recovery (`≤ 2%` overshoot), steady-cruise angular jitter `< 0.05°`, and clear first-cue sightline plates in headless Playwright captures.
+## Proof
+Play through a tight wall scrape, a jump landing and a fast turn; record it and compare against a reference clip. Look for near-plane clipping, snap-back whips, jitter at steady cruise, and lost sightlines on decision beats.
 
 ## Evidence
 Reading uninterpolated fixed-step physics from a 60 Hz chase camera produced a 10 Hz sawtooth jitter until render interpolation and damped springs were introduced; sphere-swept boom traces with fast-in/slow-out recovery eliminated corner clipping and snap-back whips.

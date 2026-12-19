@@ -30,12 +30,12 @@ the binding identity and the phase of an action.
    press ID and trigger state. Changing the preview changes only the artwork.
    Cancel on release, occlusion, removal, loss of focus or rebinding that control.
 
-## Hard proof gate
+## Proof
 
 Hold halfway, introduce a competing target and then occlude the first. Continuing
 to press must never activate the second. Rebind to Shift, switch controller
 families, compare Touch tap and hold, then complete once. Rotate a waypoint
-behind the camera and inspect both edge crossings.
+behind the camera and inspect both edge crossings. Do it yourself in the running build.
 
 ## Evidence
 

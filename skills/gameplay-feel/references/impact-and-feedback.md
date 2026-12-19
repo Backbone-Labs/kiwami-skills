@@ -12,9 +12,8 @@ Applying white-noise random offsets to the camera every frame, firing VFX and au
 3. **Anticipation, impact & follow-through:** Give heavy actions a crisp wind-up silhouette or audio charge and a damped follow-through settle without delaying frame-1 responsiveness on movement or defensive cancels.
 4. **Single-tick multi-sensory lock & reduced-motion safety:** Trigger visual flash/deform, camera kick, spatial audio onset (`kiwami-studio/audio`), and HUD/reticle response from one monotonic simulation event serial (`±1` frame sync). Under `prefers-reduced-motion: reduce`, clamp or disable camera shake and FOV pulses while keeping audio, reticle ticks, and hitstop/color-flash feedback intact.
 
-## Hard Proof Gate
-- Replay a deterministic impact trace (landing, hit/fire, wall scrape, steady cruise) logging physics event serials, camera offset, FOV, audio trigger timestamp, and buffered inputs.
-- Assert `≤ 1` frame skew between physics impulse, camera kick, and audio trigger; `0` dropped inputs during hitstop; `< 0.05°` residual shake at steady cruise; and `0` camera shake amplitude under `prefers-reduced-motion: reduce`.
+## Proof
+Play a landing, a hit/shot, a wall scrape and steady cruise; record it with audio and compare against a reference clip. Flash, kick and sound should land together; inputs during hitstop must not drop; check again with `prefers-reduced-motion: reduce`.
 
 ## Evidence
 Driving presentation springs, particle bursts, and spatial audio onsets from a single monotonic physics event serial eliminated double-dipped landing drops and audio-visual desync, while gating buffeting to peak contact kept high-speed sightlines legible.

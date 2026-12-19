@@ -1,65 +1,47 @@
 ---
 name: level-design
-description: Design, scale, blueprint, and verify playable 3D game spaces at Gate 1 across any genre. Use for genre spatial research, real-world scale budgeting, 1:500/1:200 site blueprints, macro world shells (Gate 1A), bubble zoom-in (Gate 1B), sightlines, terrain, or interior blockouts.
+description: Compose and block out playable 3D game spaces camera-first in clay at Stage 1, for any genre or art direction. Use for key-view composition, spatial flow, landmarks and sightlines, organic or terrain-driven layouts, interiors, and real-scale sanity checks.
 ---
 
-# Level design (Gate 1)
+# Level design (Stage 1: Clay blockout & feel)
 
-Treat every level as a **systems arena**—the physical instrument where the game's core mechanics, camera, traversal, AI/opponents, and pacing collide—rather than a walkable diorama or isolated prop box. Every genre (FPS, stealth, RTS, racer, fighting game, open-world sim) follows this same **macro-to-micro** discipline: discover what makes great space for *this* genre from primary sources, establish real-world 2026 scale before placing geometry, and prove playable structure in **1 m Metric Clay** before art, textures, or mood light enter the pipeline. If a player hesitates, snags, bypasses the core loop, or gets lost in clay, the defect is structural.
+A level is a **place the player reads through a camera**, not a floor plan. Great spaces are authored from the player's privileged views and silhouettes, then sanity-checked from above, never the other way round. Block in pure neutral clay (`?view=clay`) or flat value until the composition reads; no materials or mood light yet.
 
-## 1. Research the genre and real-world footprint first
+## 1. Start from references and the camera
 
-Before drawing a plan or placing a brush, ground the space in three primary sources for *this specific genre and setting*:
+0. **Design the world's ordinary working day first:** who used this space, for what, and why it is shaped this way. Then let the player repurpose it. Write it in two or three sentences.
+1. Open `refs/` (built at Stage 0, see [art-direction](../art-direction/SKILL.md)). Pick 3–5 frames that show the *spaces* you want: how the shipped game, film, or photo frames arrival, reveal, climb, choke, and overlook.
+2. Lock the player camera first (eye or boom height, FOV, follow distance). Without a camera you cannot judge a space.
+3. For each key moment, **compose the in-game frame to match the reference composition**: horizon line, where the landmark sits, foreground/midground/background layers, leading lines into the goal, negative space. Block masses until your clay snap reads like the reference's value structure.
+4. Only then connect those frames into a route.
 
-1. **Real-world footprints & plans:** Measure actual architectural, urban, road, or geographic dimensions (square footage, street/corridor widths, compound perimeters, approach distances, elevation change) so the world reads at authentic 2026 scale.
-2. **Primary genre craft:** Study GDC talks, designer postmortems, and blockout breakdowns explaining how *this genre* structures sightlines, circulation, risk/reward, and player agency.
-3. **Shipped SOTA pacing:** Measure how top shipped games in *this genre* stage arrival/context, alternate tension and release, and connect playable zones.
+## 2. Spatial craft (the heart of the skill)
 
-**Done when:** You have written a concise **Spatial Research Brief** containing real-world target dimensions, 2–3 genre spatial invariants from primary sources, and how the game's core systems must collide in space.
+- **Privileged perspective:** show the problem before the player commits; reveal the goal from a vantage, then make them earn it.
+- **Compression → release:** tight, low, dark passages pay off into wide, bright overlooks. Alternate tension and rest.
+- **Landmarks & leading lines:** one dominant silhouette per area for orientation; ledges, light, paths, and contrast pull the eye to the way forward.
+- **Figure-ground & affordance language:** walkable vs. climbable vs. blocked must read by shape and value alone in clay.
+- **Organic is allowed and often right.** Ruins lean, settle, break and overgrow; paths follow landform; terraces step into slope; verticality and off-axis placement are normal. Do not force orthogonal rooms on a jungle, a cliff, or a cave. A box courtyard is a failure of composition, not a safe default.
+- **Break the diagram:** no symmetric, evenly spaced or ring layouts, and no paired identical things. Real places (and good stylized ones) have hierarchy, clustering, drift and accidents.
+- **Richness from topology and change of scale, not footprint:** loops, levels, thresholds and big-to-small transitions make a place rich; inflating its area does not. Take dimensions from precedent plans and frame the play area with cheap approach and horizon massing.
 
-## 2. Lock player, camera & simulation metrics
+## 3. Real-scale sanity (a check, not the method)
 
-Derive every architectural and arena dimension from the active controller, camera, and simulation envelopes—never guess room or lane sizes:
+Check eye height, body size, doorway/corridor clearance, step/jump/mantle reach, and camera clearance against the actual controller. Real-world footprints of the place you are evoking are useful for proportion. Fix anything that breaks the player body; never let a metric grid dictate the layout.
 
-- **Envelopes:** body/vehicle/unit bounds, eye/camera heights and FOV or altitude, step-up/slope/jump/mantle limits, turn radius, acceleration, and braking distance at cruise and top speeds.
-- **Genre-derived ratios:** clear headroom and doorway/corridor widths with camera clearance; low vs. high cover heights (shooter/stealth), chokepoint army-widths and high-ground vision spans (RTS), track width and braking-to-apex sightlines (racer), or stage width and corner-pressure bounds (fighter); plus `d = v × t_decision` reaction margins.
-- **Shared semantic affordances:** tag cover class, climbable lips, hazards, lanes/apexes, objectives, and landmarks directly in world geometry and spatial queries so the bot, AI, and debug views read one source of truth.
+## 4. Collision in Kiwami today
 
-## 3. Gate 1A — Macro Blueprint & World Shell (mandatory)
+`kiwami-studio/physics` collides boxes and convex hulls (`world.addBox`, `world.addConvexHull`). For sculpted ground or rubble, approximate the walkable surface with overlapping convex hulls that follow the visual form. If the design needs true heightfield or mesh collision, say so plainly and file it upstream rather than flattening the design to boxes.
 
-Resolve world scale, surrounding context, and system topology before detailing any single room or arena:
+## 5. Proof: look and play
 
-1. **Separate encounter density from macro world scale:** Keep the active play zone tight and dense while framing it inside real-world approach routes, exterior perimeter/grounds, monumental proportions, and low-detail surrounding context/horizon massing (never shrink a real location into a single-building yard out of geometry-budget fear).
-2. **Draw two visual blueprints before blocking 3D geometry:**
-   - **`1:500` Macro Site Plan:** full world footprint with metric scale bar, arrival/approach, exterior perimeter, surrounding urban/geographic context, and macro landmark sightlines.
-   - **`1:200` Circulation & Systems Diagram:** golden path, risk/reward alternate/flank lanes, **pacing bubbles** (*compression*, *encounter/decision*, *overlook/decompression*), and explicit callouts showing where the game's core systems collide.
-3. **Block the full macro world shell in 1 m Metric Clay:** Author watertight 1:1 render/collision solids on a world-space **1 m** metric grid in neutral matte clay (zero textures, albedo, emissives, or mood light). Check [Atlas](https://kiwami-studio.pages.dev/atlas) first—use [caulker-3d](https://github.com/wrong-nebula/caulker#readme) (`npx -y -p caulker-3d caulker-3d`) for watertight brush shells, built-in leak/reachability/cover assertions, voxel navmesh checks, and zero-GPU 4-view PNG/SVG blueprints. Reject non-manifold gaps, floating corners, and near-coplanar overlaps (`≤ 5 mm`) immediately.
-4. **Adversarial macro stress-test:** Attack the blueprint and shell as a ruthless optimizing player. Answer in writing: *What is the dominant degenerate strategy? What lets a player skip or trivialize the interesting game? Where do core systems fail to collide?* Fix structural exploits in the macro topology now.
-5. **Traverse & freeze portals:** Traverse the full critical path at actual game speed, then freeze every shared **portal** (world transform, clear aperture, grade, crossing speed, and sightline).
-6. **STOP for human Gate 1A review & shell walk:** Present the Spatial Research Brief, `1:500` & `1:200` blueprints, adversarial stress-test findings, and playable macro clay shell. Obtain macro scale and portal sign-off before entering Gate 1B.
+Run the [playtest](../playtest/SKILL.md) loop. Snap every key view in clay, put each beside its `refs/` frame, name the weakest thing per frame (shot · region · form problem · reference · fix), and fix it. Walk the whole route yourself at game speed, from eye height, at every camera mode; snagging, getting lost, or skipping the interesting part is a structural defect. Caption each eye-height still with one sentence on what the architecture offers the player there. As a check, look at plan and section with every label removed: is it still worth exploring? Never use bots or NavMesh runs as proof.
 
-## 4. Gate 1B — Bubble-by-Bubble Zoom-In
-
-1. Solve one space between frozen portals at a time: approach, **privileged perspective** on the problem, tactical choice, failure/recovery route, and exit.
-2. Verify at **eye height in motion** across every active posture, camera mode, and approach-speed extreme—never sign off from overhead views alone, and never hijack camera control to explain space.
-3. Replay the full route after each bubble. If a frozen portal must move, explicitly reopen Gate 1A.
-
-## 5. On-demand references (1 hop deep)
-
-Load only the reference matching the active spatial problem:
+## 6. On-demand references (one hop)
 
 | Trigger | Read |
 |---|---|
-| Real-world scale budgeting (3-ring model), `1:500` / `1:200` blueprints, pacing bubbles, or adversarial degenerate-strategy stress-testing | [Macro scale and blueprints](references/macro-scale-and-blueprints.md) |
-| Outdoor level, 1 m LiDAR DEM, roads, settlements, plinths, or feathered aprons | [Terrain and LiDAR siting](references/terrain-and-lidar.md) |
-| Hollow multi-floor buildings, stairwells, breach/stealth/dungeon loops, or CQB cover | [Interior and modular blockout](references/interior-and-modular-blockout.md) |
-| Map connects overhead but fails at eye height; leading lines, landmarks, or affordance readability | [Spatial communication](references/spatial-communication.md) |
-
-## 6. Gate 1 exit proof & frozen handoff contract
-
-Deliver all four checks before advancing to Gate 2:
-
-1. **Deterministic bot traversal:** Replay real inputs and collisions (zero teleports) across approach-speed extremes, win, deliberate failure, and restart. Assert `0%` stuck rate on critical paths, positive decision-to-input margins, and zero portal drift.
-2. **Visibility & NavMesh verification:** Verify 3D visibility-graph / NavMesh reachability across all playable zones, active posture/camera sightlines, grounded corners, clear headroom, and zero brush leaks or Z-fighting (`≤ 5 mm`).
-3. **1 m Metric Clay plates:** Capture eye-height plates at **first cue** and **last viable input**, plus `1:500` / `1:200` blueprint overlays or cutaway overviews.
-4. **Frozen handoff to Gate 2:** Macro portals, metric collision shell, verified sightlines, and semantic affordance tags.
+| Spaces connect on paper but fail at eye height; landmarks, leading lines, affordance readability | [Spatial communication](references/spatial-communication.md) |
+| Scale rings, real morphology, overhead sanity check | [Macro scale](references/macro-scale-and-blueprints.md) |
+| Outdoor, sculpted terrain, paths, plinths stepping into slope | [Outdoor & sculpted terrain](references/terrain-and-lidar.md) |
+| Interiors, multi-floor buildings, stairwells, cover | [Interiors](references/interior-and-modular-blockout.md) |

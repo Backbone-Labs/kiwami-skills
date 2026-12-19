@@ -16,11 +16,8 @@ Solving an arm to a wrist point alone leaves axial roll unconstrained, so the wr
    - **Low-ready sprint:** Drive arms and prop from one animated parent below the traversal cue region before solving contacts.
    - **Prop handoffs:** Track each hand independently in [reference-forensics](../../reference-forensics/SKILL.md), mark `approach → first contact → load transfer → release → settle`, hold contacts in prop space, and carry measured hand velocity across release.
 
-## Hard Proof Gate
-Capture fixed-tick neutral-clay strips through `Hip → ADS → Sprint → Hip` and handoff beats across desktop (`16:9`) and wide mobile (`~19.5:9`) aspect ratios. Verify:
-- `0` daylight pixels in paired black/white backlit side crops at held palm/finger contacts and `0` deformed-triangle prop intersections.
-- Calibrated wrist bend `≤ 18°`, triangle area stretch `≤ 2.2×`, crisp per-phalanx weight ownership, no collapsed thumb web, and unobstructed traversal view in sprint.
-- Replay the same rig against a second prop size to confirm generalizable articulation rather than single-frame baking.
+## Proof
+Clay strips through Hip → ADS → Sprint → Hip and handoff beats at desktop and wide-phone aspect ratios, beside reference footage of the target game: look for daylight gaps at grips, collapsed thumb webs, bent wrists and blocked views in sprint. Try a second prop size to confirm the rig generalizes. Then play it.
 
 ## Evidence
 A wrist endpoint target scores `0 mm` error even when the hand rolls away from the surface; reprojecting the palm patch alongside a second knuckle landmark immediately exposes the missing rotation constraint. Backlit black/white GPU pairs and deformed-triangle intersection sweeps catch floating pads and inter-digit crossings that single-view screenshots and near-surface vertex checks miss.

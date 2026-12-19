@@ -10,6 +10,14 @@
       "pointer": "dist/loader/index.d.ts"
     },
     {
+      "subsystem": "Visual verification",
+      "state": "WIRED",
+      "imports": ["npx kiwami-studio snap", "?view=beauty|clay|wireframe|normals|ao"],
+      "primitives": ["GameView", "game.render.setView", "game.gpuMs"],
+      "missing": [],
+      "pointer": "bin/snap.mjs"
+    },
+    {
       "subsystem": "Lighting, atmosphere & GI probes",
       "state": "WIRED",
       "imports": ["kiwami-studio/lighting", "npx kiwami-studio bake"],

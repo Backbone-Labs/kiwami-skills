@@ -29,7 +29,8 @@ High craft means **radical conviction and visual mastery in whatever direction t
     - form: silhouette and scale cues; what the medium may carry and how it moves
 
     A PS1 spec might read "affine warp, 320×240 dither, vertex snap"; a photoreal one "35 mm, 1:4 key:fill, AgX".
-  - **Defaults** this project keeps slipping into, a list that grows after every critique ([playtest](../playtest/SKILL.md)). Seed it with engine defaults: the stock HDRI studio look, one roughness or band ramp everywhere, grey-blue distance fog, unmotivated bloom or emissive, everything centred and axis-aligned, flat ambient fill, a dark void past the play area, corner-bracket HUD chrome. The brief can earn any item back.
+  - **Named deviations:** one line per deliberate departure from real light, form or motion, with its boundary, for example "vertex snap, world geometry only, not the HUD" or "3 cel bands, violet shadows, no specular". Anything off-real that isn't on this list is a bug.
+  - **Defaults** this project keeps slipping into, a list that grows after every critique ([playtest](../playtest/SKILL.md)). Seed it with engine defaults: the stock HDRI studio look, one roughness or band ramp everywhere, grey-blue distance fog, unmotivated bloom or emissive, everything centred and axis-aligned, flat ambient fill, a dark void past the play area, corner-bracket or web-app HUD chrome (pill buttons, system fonts, settings rows). The brief can earn any item back.
 
 ## 2. Build `refs/` before building anything
 
@@ -49,6 +50,8 @@ Collect 15–40 frames in `refs/`, each with a one-line lesson saying what to st
 - **Value structure:** squint for 3–5 value groups, and find where the contrast is spent.
 - **Depth:** foreground, midground and background layering, and atmosphere.
 - **Rhythm and scale:** repetition versus variation, and scale cues (real or deliberately caricatured).
+- **Light:** read sun direction and elevation from two or three cast shadows; if they disagree, the ref is a composite. Note which faces are lit and where speculars sit.
+- **Lens:** read eye height from the horizon (people at different depths share it). Match camera and scale before judging any surface: a mismatch that grows with depth is lens/FOV, a constant offset is framing. Move the camera; never bend the world to fit one frame.
 - **Guidance:** how the player is led (light, landmarks, color, affordances).
 - **Refusals:** what this style never does. That restraint is part of the craft.
 - **Causes:** what process put each mark, plant, stain or prop there, and whose ordinary day the space serves. Good stylized work has causes too; they may be narrative or compositional.
@@ -57,5 +60,7 @@ Collect 15–40 frames in `refs/`, each with a one-line lesson saying what to st
 
 - **Stage 1–2 (blocking):** grey clay (`?view=clay`) for 3D form. For graphic, flat, cel and HD-2D directions, where color shapes *are* the form, flat unlit value/color-key blocks from the bible's palette are allowed. Neither allows textures or final light. Hold this stage until the clay shots stand up next to the target frames.
 - **Stage 3 (surface and light):** surfaces and light must obey the bible's rules. Bloom, neon emissives and wet floors come in only if the bible asks for them.
+- **Built to the frame edge, native HUD:** everything the camera sees is built, and the HUD uses the game's own type, edges and texture ([level-design](../level-design/SKILL.md), [ui-and-hud](../ui-and-hud/SKILL.md)).
+- **Provenance:** tag each key decision (target frame, medium-spec line, hero prop or kit) `ref` (from a named `refs/` frame), `inferred` (one view or typical real size) or `invented` (in no ref). Untagged counts as invented; list the invented ones at every STOP.
 - **Every critique** asks one question: *does this frame obey our style bible as well as the best example of this style does?* Run the critique with [playtest](../playtest/SKILL.md).
 - **Thumbnails and paint-overs** of your own clay frames are fine for exploring composition. Never paste them, or any reference, into the game as a backdrop, skybox or billboard.

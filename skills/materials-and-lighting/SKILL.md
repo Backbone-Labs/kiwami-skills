@@ -23,6 +23,7 @@ Two passes, in order: **surface truth under neutral light**, then **mood and sta
 - `kiwami-studio/lighting`: `createLighting(renderer, scene)` returns sun/sky/moon plus `setTimeOfDay(hour)`, `exposure('noon' | 'golden' | 'dusk')`, `addFill`, `addShadowSpot`, `fitShadowToObject`. Align sky and shadow with `sunDirection(azimuth, elevation)` + `assertSkyAlignment`.
 - **Baked bounce:** `npx kiwami-studio bake --input <scene.json|model.glb> [--samples --bounces --sun az,el]` bakes directional bounce lightmaps plus mesh blending offline. Use it for static worlds before reaching for heavier runtime GI.
 - Light like a cinematographer: light provenance, key/fill/rim ratio, value grouping, focal contrast, depth. **Quality ≠ bloom, neon emissives or wet floors**; use them only when the style bible asks for them.
+- **Glow test:** every bright or glowing element (lamp, screen, fire, emissive trim, VFX) must visibly light what's around it: spill on the wall, the ground, the character. Hide it; if nothing else in the frame changes, it's a sticker. Give it a real light, bounce or bake, or dim it.
 - No placeholder VFX primitives (sphere/dodecahedron debris, blurry noise blobs); use authored or captured flipbooks that match the style.
 
 ## 3. Diagnostics (inform, never approve)

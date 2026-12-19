@@ -15,6 +15,7 @@ description: Use when starting a browser game, taking a concept to a vertical sl
 ## Operating loop
 
 - **Enter at the earliest affected stage** (Stage 0 for new games). **Every STOP ends your turn.** Present pictures and a playable build, not documents, and wait for approval. Only explicit autonomous end-to-end direction waives STOPs. It never waives looking.
+- **Tag provenance.** Mark key decisions `ref`, `inferred` or `invented` ([art-direction](../art-direction/SKILL.md)), and list every invented one at each STOP.
 - **Few artifacts.** Keep one `BRIEF.md` (one page: style bible with its medium spec and growing **Defaults** list at the top), `refs/`, and a free-form `PLAN.md` you keep current. Write nothing else unless the director asks.
 - **Project setup.** `npx kiwami-studio init [--template <genre>]` wires `.kiwami/hook.mjs` and installs these skills. Strip the template's starter look before Stage 1; it is not your art direction.
 - **Capture director corrections.** When the director corrects, reverts, nudges the same thing twice, or confirms a non-obvious choice, generalize it to a class-level rule with their reason (or mark it *inferred*) and propose it. Write it to `.kiwami/rules.md` only once they approve; the hook re-injects that file on every prompt.
@@ -41,7 +42,7 @@ Grill the director briefly, in rounds. Number each question and give a **`➡️
 1. **Fantasy and hook:** genre and touchstones, mode, target devices and controls.
 2. **Camera and core loop:** the moment-to-moment decision, what failure teaches, and one tempting feature you refuse to build.
 3. **Slice:** which level, match or moment becomes the first playable slice, and how it represents the whole game.
-4. **Art direction:** if it isn't locked, propose **three genuinely distinct directions** in words (different worlds, not palettes; one is the bold pick) and let the director choose. Then commit with conviction: name its best-in-class exemplars and write the **style bible** (3–5 target frames from at least two sources, 5 always/never rules, a 6–10 line medium spec, and a seeded **Defaults** list) at the top of `BRIEF.md`.
+4. **Art direction:** if it isn't locked, propose **three genuinely distinct directions** in words (different worlds, not palettes; one is the bold pick) and let the director choose. Then commit with conviction: name its best-in-class exemplars and write the **style bible** (3–5 target frames from at least two sources, 5 always/never rules, a 6–10 line medium spec, named style deviations with their boundaries, and a seeded **Defaults** list) at the top of `BRIEF.md`. Anything off-real not on the deviations list is a bug.
 
 At the same time, build `refs/`: 15–40 real frames from shipped games, art books and concept breakdowns, model sheets, or location photography that match the direction, each with a one-line "what to steal" note ([art-direction](../art-direction/SKILL.md)). Translate the vibe into mechanism using [TexelAtlas](https://texelatlas.wrong.systems/), [Game Dev Cheatsheet](https://gamedev-cheatsheet.com/) and `/atlas.json`.
 
@@ -53,7 +54,7 @@ Boot the real engine from commit 1 (`createGame()`, `kiwami-studio/character`, `
 
 - **Camera first.** Block the hero shots from the style bible as clay compositions through the player camera *first*, then connect them into a route ([level-design](../level-design/SKILL.md)). Plans and overheads are a sanity check, never the design surface.
 - **Design the world's ordinary day first.** Who used this place and why, and what processes marked it. Then repurpose it for play.
-- **Shape the world, don't tile it.** Use sculpted ground, off-axis masses, real silhouettes, landmarks, compression and release, and verticality. Scale should feel right for *this* style, whether real or deliberately caricatured. There is no world grid.
+- **Shape the world, don't tile it.** Use sculpted ground, off-axis masses, real silhouettes, landmarks, compression and release, and verticality. Scale should feel right for *this* style, whether real or deliberately caricatured. There is no world grid. Use `kiwami-studio/foliage` (`createTree`, `createForest`) from Stage 1 whenever a world has trees or canopy — `?view=clay` renders real Kiwami foliage in neutral clay automatically, so never hand-code cylinder-and-sphere placeholder trees.
 - **Tune the 3Cs by playing** ([gameplay-feel](../gameplay-feel/SKILL.md)). Wire real input, failure, restart and placeholder audio cues across the target devices.
 - **Stage the genre's real flow.** Research how shipped games in the genre open, onboard, escalate and pay off. Never drop the player cold into a box.
 - Iterate freely: nothing is frozen until the director approves the composition. Before fanning out to parallel subagents, agree on shared names, units (`+Y` up, meters) and file ownership.

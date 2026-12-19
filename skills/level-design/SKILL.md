@@ -24,6 +24,7 @@ A level is a **place the player reads through a camera**, not a floor plan. Grea
 - **Organic is allowed and often right.** Ruins lean, settle, break and overgrow; paths follow landform; terraces step into slope; verticality and off-axis placement are normal. Do not force orthogonal rooms on a jungle, a cliff, or a cave. A box courtyard is a failure of composition, not a safe default.
 - **Break the diagram:** no symmetric, evenly spaced or ring layouts, and no paired identical things. Real places (and good stylized ones) have hierarchy, clustering, drift and accidents.
 - **Richness from topology and change of scale, not footprint:** loops, levels, thresholds and big-to-small transitions make a place rich; inflating its area does not. Take dimensions from precedent plans and frame the play area with cheap approach and horizon massing.
+- **Built to the frame edge:** everything the camera can see is built, never black boxes or empty void behind the play area. For each key frame, write one line for what continues past each edge and behind the camera, and why it's there.
 
 ## 3. Real-scale sanity (a check, not the method)
 

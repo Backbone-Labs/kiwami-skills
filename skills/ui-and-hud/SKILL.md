@@ -7,6 +7,8 @@ description: Use when the HUD is unreadable, cluttered, off-style or fighting th
 
 The HUD serves the next decision and speaks the game's visual language: a diegetic minimal HUD, a loud arcade one, or a retro bitmap one are all valid if the style bible says so.
 
+**Native HUD:** it is made of the game's own type, edges, palette and texture, never web-app chrome (pill buttons, system fonts, settings rows). Web-app UI alone makes a frame read as a demo.
+
 ## Stage 1 · Make the decision readable
 
 Open 2–3 HUD frames from shipped games in `refs/` (see [art-direction](../art-direction/SKILL.md)). Find a frame where an alert competes with the player's next action and note where the eye goes first: optical centre, nearest interactable, warning, health, equipment. Use [reference-forensics](../reference-forensics/SKILL.md) only if a timing or placement cue is disputed.

@@ -31,12 +31,9 @@ A level is a **place the player reads through a camera**, not a floor plan. Grea
 
 Check eye height, body size, doorway/corridor clearance, step/jump/mantle reach, and camera clearance against the actual controller. Real-world footprints of the place you are evoking are useful for proportion. Fix anything that breaks the player body; never let a metric grid dictate the layout.
 
-## 4. Terrain & collision in Kiwami
+## 4. Collision follows form
 
-`kiwami-studio` supports full organic-world terrain and collision out of the box:
-- **`createTerrain({ width, depth, segments, height })`** builds a heightfield mesh from a real `Float32Array` DEM (1 m LiDAR or sculpted heightmap) or sampler.
-- **`game.level.addCollidable(objects, surface?)`** automatically registers an exact Jolt `HeightFieldShape` for `createTerrain` meshes and a world-space `MeshShape` trimesh for authored rock, ruins, and architecture.
-- For custom setups, `kiwami-studio/physics` also exposes `world.addHeightField`, `world.addMesh`, `world.addBox`, `world.addConvexHull`, and direct `world.jolt` pass-through. Never flatten an organic world to boxes.
+Match collision to the visible walkable and structural form (heightfields for terrain, trimeshes or simplified hulls for rock, ruins, and architecture) — never flatten an organic space to boxes. Check [capabilities.md](../make-game/capabilities.md) or the installed `kiwami-studio` types for the current terrain and physics APIs.
 
 ## 5. Proof: look and play
 

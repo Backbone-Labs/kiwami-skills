@@ -10,7 +10,7 @@ Unique one-off rooms multiply cost; flush coplanar faces Z-fight; arbitrary pivo
 1. **Kit contract:** consistent module sizes and pivots (bottom-corner or centreline, applied scale, uniform facing) so pieces snap and rotate cleanly.
 2. **Real joints:** recessed or chamfered joints instead of overlapping coplanar faces; cap walls below slabs; close exposed backsides so light and sightlines don't leak.
 3. **Breakup and age (the craft half):** mix kit pieces with unique hero pieces; rotate and offset off-axis; let walls lean, settle and crack; collapse sections into rubble; let roots, vines, moss, sand or snow overgrow per the style bible. Vary with transforms and mirrored variants rather than duplicated unique geometry.
-4. **Collision:** simple boxes and convex hulls (`world.addBox`, `world.addConvexHull`) that follow the visible walkable form, so movement and camera booms glide without snagging. Detailed visual meshes never need matching collision.
+4. **Collision:** keep walkable and camera-boom collision clean so movement glides without snagging; use simplified hulls or collision meshes appropriate to the form (see `make-game/capabilities.md` or installed `kiwami-studio` types). Detailed visual micro-relief never needs matching collision.
 5. **Optimize with `@gltf-transform/cli`:**
    ```sh
    gltf-transform validate kit.glb

@@ -12,9 +12,8 @@ Real elevation data is the **fastest, easiest default** for convincing outdoor t
 1. **Pull a real DEM matching your biome:**
    - **Playable area (`1 m` native):** source a `1.0 m` USGS 3DEP airborne LiDAR tile (e.g. Kauai Na Pali / Big Sur for coastal cliffs, Sedona / Vermilion Cliffs for red-rock mesas, Cascades / Rockies for alpine ridges, Appalachian / Pacific NW for wooded valleys) or a `10–30 m` Copernicus GLO-30 / SRTM / OpenTopography DEM for non-US sites (Andes, Sri Lanka, Mediterranean, Japan), and bake it to a compact `Float32Array` (or 16-bit PNG) heightmap in `public/`.
    - **Horizon vista skirt (`3×` to `9×` wider):** pull a coarser surrounding DEM (e.g. USGS 1/3 arc-sec or Copernicus 30 m) around the playable tile so distant mountains, coastlines, and valleys continue cleanly to the frame edge from every overlook — zero cut-off world edges or low-poly math cones.
-2. **Load directly with Kiwami's terrain & physics APIs:**
-   - Pass the decoded `Float32Array` into `createTerrain({ width, depth, segments, height })` (use enough resolution for the playable tile — e.g. `128–256` segments — and a separate coarser vista mesh outside).
-   - Call `game.level.addCollidable(terrain.mesh)` for an automatic Jolt `HeightFieldShape`, and `game.level.addCollidable(rocksAndRuins)` for exact world-space `MeshShape` trimesh collision on overhangs, boulders, and architecture.
+2. **Wire heightfield + rock/architecture collision:**
+   - Load the heightmap at playable resolution (e.g. `128–256` segments for the playable tile, plus a coarser outer vista mesh) using Kiwami's current terrain and physics APIs (see `make-game/capabilities.md` or the installed `kiwami-studio` types). Use heightfield collision on the terrain and trimesh collision on authored overhangs, boulders, and ruins.
 3. **Landform-first siting:**
    - Use slope and natural drainage/ridges from the DEM to site the route: narrows and gullies for compression, natural benches and spurs for ruins or settlements, promontories for overlooks. Paths follow contours and switch back; they never cut straight through steep slopes.
    - Where a cliff face is vertical or overhangs (which a 2.5D heightfield stretches), dress the vertical seam with real scanned/authored rock meshes (`MeshShape` colliders) seated deeply into the DEM.

@@ -48,13 +48,13 @@ At the same time, build `refs/`: 15–40 real frames from shipped games, art boo
 
 **STOP.** Present `BRIEF.md`, the style bible's target frames and the `refs/` contact sheet.
 
-## Stage 1: Clay blockout & feel
+## Stage 1: Clay blockout & gameplay
 
-Boot the real engine from commit 1 (`createGame()`, `kiwami-studio/character`, `physics`, `audio`, `input`, and `debug-hud` behind its toggle). Never use a throwaway raw-Three.js prototype.
+Boot the real engine from commit 1 by cobbling together Kiwami's upgradable starting-point blocks (`createGame()`, `character`, `foliage`, `environment`, `physics`, `audio`, `input`, `hud`, and `debug-hud` behind its toggle). Blocks are meant to be used from minute 1 and customized later — never waste Stage 1 hand-rolling placeholder trees, skies, or characters, and never use a throwaway raw-Three.js prototype. Focus 100% on layout, traversal, encounters, and game feel here; visual polish comes later.
 
 - **Camera first.** Block the hero shots from the style bible as clay compositions through the player camera *first*, then connect them into a route ([level-design](../level-design/SKILL.md)). Plans and overheads are a sanity check, never the design surface.
 - **Design the world's ordinary day first.** Who used this place and why, and what processes marked it. Then repurpose it for play.
-- **Shape the world, don't tile it.** Use sculpted ground, off-axis masses, real silhouettes, landmarks, compression and release, and verticality. Scale should feel right for *this* style, whether real or deliberately caricatured. There is no world grid. Use `kiwami-studio/foliage` (`createTree`, `createForest`) from Stage 1 whenever a world has trees or canopy — `?view=clay` renders real Kiwami foliage in neutral clay automatically, so never hand-code cylinder-and-sphere placeholder trees.
+- **Shape the world, don't tile it.** Use sculpted ground, off-axis masses, real silhouettes, landmarks, compression and release, and verticality. Scale should feel right for *this* style, whether real or deliberately caricatured. There is no world grid; `?view=clay` renders `kiwami-studio/foliage` in neutral clay automatically.
 - **Tune the 3Cs by playing** ([gameplay-feel](../gameplay-feel/SKILL.md)). Wire real input, failure, restart and placeholder audio cues across the target devices.
 - **Stage the genre's real flow.** Research how shipped games in the genre open, onboard, escalate and pay off. Never drop the player cold into a box.
 - Iterate freely: nothing is frozen until the director approves the composition. Before fanning out to parallel subagents, agree on shared names, units (`+Y` up, meters) and file ownership.
@@ -69,10 +69,11 @@ Replace blockout masses with authored forms, still in clay ([modeling](../modeli
 
 ## Stage 3: Surface, light & perf
 
-1. **Surfaces under neutral light first** ([materials-and-lighting](../materials-and-lighting/SKILL.md)). Return any form defect to Stage 2. Then add lighting and atmosphere that obey the style bible; consider `npx kiwami-studio bake` for static bounce. Bloom, neon emissives and wet floors appear only if the bible asks for them.
-2. **Never cheat look-dev.** Don't paste reference or concept art as a backdrop, skybox or billboard. Never ship placeholder VFX primitives. Use style-matched authored or captured effects.
-3. **Perf budget on real hardware, production build:** GPU **≤ 8.33 ms** at 2560×1440 and mobile DPR 3, **≤ 16.6 ms** at 4K, zero playable shader-compile hitches, and a clean console. Set the cold-load target in `BRIEF.md` and stream distant content. Read [threejs-webgpu-and-streaming-traps.md](references/threejs-webgpu-and-streaming-traps.md) before optimizing draws or profiling.
-4. Run [playtest](../playtest/SKILL.md) with a blind second opinion, and fix what it finds.
+1. **Surfaces under neutral light first** ([materials-and-lighting](../materials-and-lighting/SKILL.md)). Return any form defect to Stage 2. When closing the gap to a specific style, repaint your own clay or neutral frame into a look target so camera and layout already match. Add lighting and atmosphere that obey the style bible; consider `npx kiwami-studio bake` for static bounce. Bloom, neon emissives and wet floors appear only if the bible asks for them.
+2. **Change the approach, not the value:** if two tweaks to the same parameter don't fix a flaw, switch approach or rebuild rather than hill-climbing a plateau.
+3. **Never cheat look-dev.** Don't paste reference or concept art as a backdrop, skybox or billboard. Never ship placeholder VFX primitives. Use style-matched authored or captured effects.
+4. **Perf budget on real hardware, production build:** GPU **≤ 8.33 ms** at 2560×1440 and mobile DPR 3, **≤ 16.6 ms** at 4K, zero playable shader-compile hitches, and a clean console. Set the cold-load target in `BRIEF.md` and stream distant content. Read [threejs-webgpu-and-streaming-traps.md](references/threejs-webgpu-and-streaming-traps.md) before optimizing draws or profiling.
+5. Run [playtest](../playtest/SKILL.md) with a blind second opinion, and fix what it finds.
 
 **STOP / ship.** Present the final shots beside the references, a playable production build, and the perf numbers.
 

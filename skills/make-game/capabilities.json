@@ -5,15 +5,15 @@
       "subsystem": "Game runtime & loading",
       "state": "WIRED",
       "imports": ["kiwami-studio/game", "kiwami-studio/loader"],
-      "primitives": ["createGame", "Game", "GameOptions", "GameView", "GameLevel", "TechnicalLoader", "loadCompressedGltf", "createLoader", "withConcurrency"],
+      "primitives": ["createGame", "createTerrain", "defaultTerrainHeight", "photorealLook", "toonLook", "retroLook", "flatLook", "RenderLook", "Game", "GameOptions", "GameView", "GameLevel", "GameShots", "GameQueryParams", "TechnicalLoader", "loadCompressedGltf", "upgradeClassicMaterials", "createLoader", "withConcurrency"],
       "missing": [],
       "pointer": "dist/loader/index.d.ts"
     },
     {
-      "subsystem": "Visual verification",
+      "subsystem": "Visual verification & doctor",
       "state": "WIRED",
-      "imports": ["npx kiwami-studio snap", "?view=beauty|clay|wireframe|normals|ao"],
-      "primitives": ["GameView", "game.render.setView", "game.gpuMs"],
+      "imports": ["npx kiwami-studio snap", "npx kiwami-studio doctor", "?shot=&view=&t=&hud=0&play=1&env"],
+      "primitives": ["GameView", "game.shots", "game.query", "game.render.setView", "game.prewarm", "game.gpuMs", "game.postBootCompiles"],
       "missing": [],
       "pointer": "bin/snap.mjs"
     },
@@ -45,7 +45,7 @@
       "subsystem": "Physics (Jolt) & escape hatch",
       "state": "WIRED",
       "imports": ["kiwami-studio/physics"],
-      "primitives": ["createPhysicsWorld", "createCharacterBody", "physicsBindings", "getJoltBindings", "mantle", "ground", "RigidBody", "PhysicsImpact"],
+      "primitives": ["createPhysicsWorld", "createCharacterBody", "physicsBindings", "getJoltBindings", "mantle", "ground", "RigidBody", "PhysicsImpact", "PhysicsMesh", "PhysicsHeightField"],
       "missing": [],
       "pointer": "dist/physics/index.d.ts"
     },

@@ -1,6 +1,6 @@
 ---
 name: audio
-description: Wire gameplay feedback at Stage 1 and finish spatial acoustics and the live mix at Stage 3, in a sound identity that fits the game's style. Use for SFX, moving emitters, occlusion, adaptive music, mobile unlock or masked cues.
+description: Use when hits sound weightless, cues are masked or missing, emitters don't sit in space, music doesn't react, or mobile audio stays silent. Wires gameplay feedback at Stage 1 and finishes spatial acoustics and the live mix at Stage 3, in a sound identity that fits the game's style.
 ---
 
 # Audio (Stage 1 feedback, Stage 3 acoustics & mix)

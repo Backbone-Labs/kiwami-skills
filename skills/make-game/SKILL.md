@@ -1,6 +1,6 @@
 ---
 name: make-game
-description: Run a reference-first browser game production loop in Three.js WebGPU with a human director, in four stages (direction & reference, clay blockout & feel, clay form, surface & light) verified by looking at real frames. Use for new game concepts, vertical slices, and taking a slice to release.
+description: Use when starting a browser game, taking a concept to a vertical slice or release, or when a build looks like generic engine output, box courtyards or placeholder art. Entry point for Three.js WebGPU games made with a human director, routing to one department skill at a time.
 ---
 
 # Make a game like an art director, not a checklist
@@ -15,8 +15,9 @@ description: Run a reference-first browser game production loop in Three.js WebG
 ## Operating loop
 
 - **Enter at the earliest affected stage** (Stage 0 for new games). **Every STOP ends your turn.** Present pictures and a playable build, not documents, and wait for approval. Only explicit autonomous end-to-end direction waives STOPs. It never waives looking.
-- **Few artifacts.** Keep one `BRIEF.md` (one page, style bible at the top), `refs/`, and a free-form `PLAN.md` you keep current. Write nothing else unless the director asks.
+- **Few artifacts.** Keep one `BRIEF.md` (one page: style bible with its medium spec and growing **Defaults** list at the top), `refs/`, and a free-form `PLAN.md` you keep current. Write nothing else unless the director asks.
 - **Project setup.** `npx kiwami-studio init [--template <genre>]` wires `.kiwami/hook.mjs` and installs these skills. Strip the template's starter look before Stage 1; it is not your art direction.
+- **Capture director corrections.** When the director corrects, reverts, nudges the same thing twice, or confirms a non-obvious choice, generalize it to a class-level rule with their reason (or mark it *inferred*) and propose it. Write it to `.kiwami/rules.md` only once they approve; the hook re-injects that file on every prompt.
 - **Load one skill at a time** for the work in front of you:
 
 | Work in front of you | Skill |
@@ -40,7 +41,7 @@ Grill the director briefly, in rounds. Number each question and give a **`➡️
 1. **Fantasy and hook:** genre and touchstones, mode, target devices and controls.
 2. **Camera and core loop:** the moment-to-moment decision, what failure teaches, and one tempting feature you refuse to build.
 3. **Slice:** which level, match or moment becomes the first playable slice, and how it represents the whole game.
-4. **Art direction:** commit to one with conviction. Name its best-in-class exemplars and write the **style bible** (3–5 target frames plus 5 always/never rules) at the top of `BRIEF.md`.
+4. **Art direction:** if it isn't locked, propose **three genuinely distinct directions** in words (different worlds, not palettes; one is the bold pick) and let the director choose. Then commit with conviction: name its best-in-class exemplars and write the **style bible** (3–5 target frames from at least two sources, 5 always/never rules, a 6–10 line medium spec, and a seeded **Defaults** list) at the top of `BRIEF.md`.
 
 At the same time, build `refs/`: 15–40 real frames from shipped games, art books and concept breakdowns, model sheets, or location photography that match the direction, each with a one-line "what to steal" note ([art-direction](../art-direction/SKILL.md)). Translate the vibe into mechanism using [TexelAtlas](https://texelatlas.wrong.systems/), [Game Dev Cheatsheet](https://gamedev-cheatsheet.com/) and `/atlas.json`.
 

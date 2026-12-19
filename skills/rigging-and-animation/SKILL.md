@@ -1,6 +1,6 @@
 ---
 name: rigging-and-animation
-description: Use, extend, or replace the stock Kiwami character rig, and animate characters, first-person viewmodels, vehicles, and articulated props in clay at Stage 2. Use for mesh swaps on the stock skeleton, retargeting, foot-locking, prop handoffs, and deformation checks.
+description: Use when feet skate, poses deform badly, motion has no weight, arcs or overlap, or viewmodels and props pop between hands. Uses, extends or replaces the stock Kiwami rig and animates characters, viewmodels, vehicles and articulated props in clay at Stage 2, including mesh swaps, retargeting, foot-locking and deformation checks.
 ---
 
 # Rigging and animation (Stage 2: Clay form)

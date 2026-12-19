@@ -1,6 +1,6 @@
 ---
 name: ui-and-hud
-description: Design and verify game HUDs, world prompts, input glyphs, telemetry, stacked menus and focus, in the game's chosen style. Use at Stage 1 for action readability and Stage 3 for contrast, motion and device checks.
+description: Use when the HUD is unreadable, cluttered, off-style or fighting the frame, prompts or glyphs get missed, or menus lose focus. Designs and verifies HUDs, world prompts, input glyphs, telemetry and stacked menus in the game's chosen style, at Stage 1 for readability and Stage 3 for contrast, motion and devices.
 ---
 
 # UI and HUD (Stage 1 readability, Stage 3 polish)

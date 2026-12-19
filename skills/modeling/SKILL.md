@@ -1,6 +1,6 @@
 ---
 name: modeling
-description: Source, build, and verify game-ready 3D forms in neutral clay at Stage 2, in whatever art direction the game chose. Use for hero props, architecture and ruins, kits, rocks and foliage, silhouettes, pivots, LODs, and GLB optimization.
+description: Use when forms read as stacked boxes, blobby or generic, silhouettes lack hierarchy, props float or intersect, or GLBs are too heavy. Sources, builds and verifies game-ready 3D forms in neutral clay at Stage 2, in any art direction, from hero props, architecture and ruins, kits, rocks and foliage to LODs.
 ---
 
 # Modeling (Stage 2: Clay form)

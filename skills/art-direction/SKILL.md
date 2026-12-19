@@ -1,6 +1,6 @@
 ---
 name: art-direction
-description: Commit to an art direction with conviction and build the refs/ board and style bible every later judgment is made against: photoreal, painterly, cel/toon, retro/PS1, HD-2D, graphic or arcade. Use at Stage 0 of every game and whenever a frame's look is in dispute.
+description: Use when a frame looks generic, default-engine, muddy or styleless, when mood words ("cinematic", "cozy", "gritty") haven't become decisions, when the look is in dispute, and at Stage 0 of every game. Builds the refs/ board, the style bible and its medium spec for any direction (photoreal, painterly, cel/toon, retro/PS1, HD-2D, graphic or arcade).
 ---
 
 # Pick a direction. Pull references. Judge everything against them.
@@ -9,6 +9,7 @@ High craft means **radical conviction and visual mastery in whatever direction t
 
 ## 1. Commit to a direction (minute one)
 
+- **If the director hasn't locked a direction, propose three first.** One paragraph each, genuinely different worlds rather than three palettes, each naming its masters; one is the bold pick you wouldn't choose first. The director picks; then commit fully.
 - Name the direction and its **best-in-class exemplars**, for example:
   - photoreal ruins: Uncharted 4
   - cel: Wind Waker or Hi-Fi Rush
@@ -16,8 +17,19 @@ High craft means **radical conviction and visual mastery in whatever direction t
   - PS1 horror: Signalis or Silent Hill
   - graphic/arcade: Journey or Sayonara Wild Hearts
 - Write the **style bible** at the top of `BRIEF.md`:
-  - **3–5 target frames**: the shots the slice must be able to stand next to.
+  - **3–5 target frames**: the shots the slice must be able to stand next to, drawn from **at least two sources**. One reference produces a clone.
   - **5 always/never rules** covering palette and value range, edge treatment, shading model, texel or pixel density, shape language, and how light and atmosphere behave *in this style*.
+  - **Medium spec**, 6–10 lines that turn every mood word into a decision read off the target frames. If a line reads like a mood, the direction isn't decided yet.
+    - camera: lens/FOV and eye height
+    - light: key direction and key:fill ratio
+    - value: the 3–5 value groups and where contrast is spent
+    - palette: roles (ground, mass, accent, light, shadow), not a swatch list
+    - edges and surface: edge weight, band count or roughness spread
+    - atmosphere: fog density, colour and falloff
+    - form: silhouette and scale cues; what the medium may carry and how it moves
+
+    A PS1 spec might read "affine warp, 320×240 dither, vertex snap"; a photoreal one "35 mm, 1:4 key:fill, AgX".
+  - **Defaults** this project keeps slipping into, a list that grows after every critique ([playtest](../playtest/SKILL.md)). Seed it with engine defaults: the stock HDRI studio look, one roughness or band ramp everywhere, grey-blue distance fog, unmotivated bloom or emissive, everything centred and axis-aligned, flat ambient fill, a dark void past the play area, corner-bracket HUD chrome. The brief can earn any item back.
 
 ## 2. Build `refs/` before building anything
 
@@ -27,7 +39,7 @@ Collect 15–40 frames in `refs/`, each with a one-line lesson saying what to st
 - **Art books and concept breakdowns** (ArtStation, *The Art of …*).
 - **Animation model sheets and color keys** for stylized work.
 - **Real-location photography** (Wikimedia Commons, Flickr CC) when the direction is grounded. **GDC level-design talks** for spatial intent.
-- Keep frames 1:1 and never crop them to taste.
+- Keep frames 1:1 and never crop them to taste. Open a reference before judging against it; recall is not grounding.
 - Make a one-screen contact sheet: `ffmpeg -pattern_type glob -i 'refs/*.png' -vf "scale=480:-2,tile=6x5" -frames:v 1 refs/_sheet.png`.
 
 ## 3. Read a reference like an artist (any style)

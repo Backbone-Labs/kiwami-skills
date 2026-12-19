@@ -1,6 +1,6 @@
 ---
 name: kiwami-retro
-description: Independently audit a completed Kiwami game-making session from its raw transcript, project diff, and proof artifacts; produce a four-surface RETRO.md report and scrubbed GitHub issue drafts.
+description: Use after a Kiwami game-making session ends to audit it independently, starting with whether the agent actually looked at its pixels. Reads the raw transcript, project diff and proof artifacts, and produces a four-surface RETRO.md report plus scrubbed GitHub issue drafts.
 ---
 
 # Kiwami retro

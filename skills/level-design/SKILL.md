@@ -1,6 +1,6 @@
 ---
 name: level-design
-description: Compose and block out playable 3D game spaces camera-first in clay at Stage 1, for any genre or art direction. Use for key-view composition, spatial flow, landmarks and sightlines, organic or terrain-driven layouts, interiors, and real-scale sanity checks.
+description: Use when a space reads as a box courtyard, corridor grid or flat plane, has no landmark or sightline, gets the player lost, or feels the wrong scale. Composes and blocks out playable 3D spaces camera-first in clay at Stage 1, for any genre or art direction, covering key views, flow, terrain and interiors.
 ---
 
 # Level design (Stage 1: Clay blockout & feel)

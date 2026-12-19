@@ -1,6 +1,6 @@
 ---
 name: materials-and-lighting
-description: Author surfaces under neutral light, then stage lighting, atmosphere, GI, and the WebGPU performance budget at Stage 3, in whatever art direction the game chose (photoreal, painterly, toon, retro, graphic). Use for PBR or stylized look-dev, baking, anti-tiling, sun/sky, exposure, and GPU timing.
+description: Use when surfaces all answer light the same way, values go muddy, tiling shows, the frame has the stock HDRI look, light hides form defects, or GPU time is over budget. Authors surfaces under neutral light, then lighting, atmosphere, GI and perf at Stage 3, in any direction (photoreal, painterly, toon, retro, graphic).
 ---
 
 # Materials and lighting (Stage 3: Surface, light & perf)

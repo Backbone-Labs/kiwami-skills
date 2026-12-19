@@ -1,6 +1,6 @@
 ---
 name: gameplay-feel
-description: Tune 3Cs (Character, Controls, Camera), responsiveness, and impact feedback in the Stage 1 clay blockout. Use when movement feels floaty or sluggish, the camera fights the player, or hits lack weight.
+description: Use when movement feels floaty, sluggish or slippery, the camera fights the player, or hits lack weight. Tunes the 3Cs (Character, Controls, Camera), responsiveness and impact feedback in the Stage 1 clay blockout.
 ---
 
 # Gameplay feel & 3Cs (Stage 1: Clay blockout & feel)

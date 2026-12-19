@@ -1,6 +1,6 @@
 ---
 name: reference-forensics
-description: Measure a disputed camera, motion, contact, silhouette, surface, sound, or lighting cue from primary reference media. Use at any stage when one specific cue is disputed and must be measured before choosing, tuning, or judging a mechanism. For building a visual target board, use art-direction instead.
+description: Use when one specific cue is disputed (camera, motion, contact, silhouette, surface, sound or light) and must be measured from primary reference media before choosing, tuning or judging a mechanism. Works at any stage. For building a visual target board, use art-direction instead.
 ---
 
 # Reference forensics

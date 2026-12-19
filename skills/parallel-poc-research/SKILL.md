@@ -1,6 +1,6 @@
 ---
 name: parallel-poc-research
-description: Spike 2–3 genuinely different techniques in parallel when the winning mechanism is uncertain, compare them visually against references (or by timing when the question is perf), and port one winner. Use at any stage.
+description: Use when two or three plausible techniques could produce the look or feel and the winner is unclear. Spikes genuinely different approaches in parallel, compares them visually against references (or by timing when the question is perf), and ports one winner. Works at any stage.
 ---
 
 # Parallel proof of concept

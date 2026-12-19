@@ -53,7 +53,7 @@
       "subsystem": "Character, ALS locomotion & 68-bone FPS viewmodel",
       "state": "WIRED",
       "imports": ["kiwami-studio/character"],
-      "primitives": ["createCharacter", "createAlsPlayer", "createPlayer", "bindAlsControls", "createEquipment", "createRifleEquipment", "createViewmodelMount", "createWeaponChoreographyPlayer", "extendCharacterGltfLoader", "rigBonesFromModel", "probeFoot", "solveTwoBoneArmIK"],
+      "primitives": ["createCharacter", "createAlsPlayer", "createAlsNpc", "createAiCharacterAdapter", "createPlayer", "bindAlsControls", "createEquipment", "createRifleEquipment", "createViewmodelMount", "createWeaponChoreographyPlayer", "extendCharacterGltfLoader", "rigBonesFromModel", "probeFoot", "solveTwoBoneArmIK"],
       "missing": [],
       "pointer": "dist/character/index.d.ts"
     },

@@ -5,7 +5,7 @@ description: Use when forms read as stacked boxes, blobby or generic, silhouette
 
 # Modeling (Stage 2: Clay form)
 
-Lock silhouette, proportion and contact in pure neutral clay (`?view=clay`) before any surface work. Works for every style: photoreal, painterly, toon, low-poly, PS1. If a form doesn't read in clay at gameplay distance, no shader will save it.
+Lock silhouette, proportion, relief and contact in neutral matte clay (`?view=clay`) before any surface work. Clay renders under the real sun, VSM shadows, traced AO and bounce with zero textures, like a studio lit-clay pass, so every form is judged by how light breaks across it. Works for every style: photoreal, painterly, toon, low-poly, PS1. If a form doesn't read in clay at gameplay distance, no shader will save it.
 
 ## 1. Start from references, not collision boxes
 
@@ -27,6 +27,7 @@ Pick sources that match the style bible: realistic scans don't belong in a cel-s
 ## 3. Form craft
 
 - **Silhouette first:** big masses and negative space, then secondary forms, then bevels. Chamfer grazing edges so they catch light in any style.
+- **Relief, not wallpaper:** model the 3D relief that light must catch: masonry courses, window and door recesses, cornices and string courses, structural members (beams, trusses, brackets, bolts), fractured rock ledges. A flat slab waiting for a Stage 3 brick texture fails Stage 2; if the clay shot reads as cardboard, the surface pass will too.
 - **Ground everything:** everything sits on, leans on, or sinks into something. No hovering, no daylight gaps, no razor-clean ground seams unless the style is graphic.
 - **Fix the base, not the symptom:** adopt artist-grade base topology and published methods before adding correctives; stacked correctives are a smell. If a prop blocks good form, change the prop.
 - **Architecture & ruins:** kits for repetition, plus unique hero pieces; break up with lean, settling, erosion, collapse, overgrowth and off-axis placement (see the kits reference).

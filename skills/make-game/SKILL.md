@@ -17,7 +17,7 @@ description: Use when starting a browser game, taking a concept to a vertical sl
 - **Enter at the earliest affected stage** (Stage 0 for new games). **Every STOP ends your turn.** Present pictures and a playable build, not documents, and wait for approval. Only explicit autonomous end-to-end direction waives STOPs. It never waives looking.
 - **Tag provenance.** Mark key decisions `ref`, `inferred` or `invented` ([art-direction](../art-direction/SKILL.md)), and list every invented one at each STOP.
 - **Few artifacts.** Keep one `BRIEF.md` (one page: style bible with its medium spec and growing **Defaults** list at the top), `refs/`, and a free-form `PLAN.md` you keep current. Write nothing else unless the director asks.
-- **Project setup.** `npx kiwami-studio init [--template <genre>]` wires `.kiwami/hook.mjs` and installs these skills. Strip the template's starter look before Stage 1; it is not your art direction.
+- **Project setup.** `npx kiwami-studio init [--template <genre>]` wires `.kiwami/hook.mjs` and installs these skills. Strip the template's starter look before Stage 1.
 - **Capture director corrections.** When the director corrects, reverts, nudges the same thing twice, or confirms a non-obvious choice, generalize it to a class-level rule with their reason (or mark it *inferred*) and propose it. Write it to `.kiwami/rules.md` only once they approve; the hook re-injects that file on every prompt.
 - **Load one skill at a time** for the work in front of you:
 
@@ -54,16 +54,16 @@ Boot the real engine from commit 1 by cobbling together Kiwami's upgradable star
 
 - **Camera first.** Block the hero shots from the style bible as clay compositions through the player camera *first*, then connect them into a route ([level-design](../level-design/SKILL.md)). Plans and overheads are a sanity check, never the design surface.
 - **Design the world's ordinary day first.** Who used this place and why, and what processes marked it. Then repurpose it for play.
-- **Shape the world, don't tile it.** Use sculpted ground, off-axis masses, real silhouettes, landmarks, compression and release, and verticality. Scale should feel right for *this* style, whether real or deliberately caricatured. There is no world grid; `?view=clay` renders `kiwami-studio/foliage` in neutral clay automatically.
+- **Shape the world, don't tile it.** Use sculpted ground, off-axis masses, real silhouettes, landmarks, compression and release, and verticality. Scale should feel right for *this* style, whether real or deliberately caricatured. `?view=clay` renders `kiwami-studio/foliage` in neutral clay automatically.
 - **Tune the 3Cs by playing** ([gameplay-feel](../gameplay-feel/SKILL.md)). Wire real input, failure, restart and placeholder audio cues across the target devices.
 - **Stage the genre's real flow.** Research how shipped games in the genre open, onboard, escalate and pay off. Never drop the player cold into a box.
-- Iterate freely: nothing is frozen until the director approves the composition. Before fanning out to parallel subagents, agree on shared names, units (`+Y` up, meters) and file ownership.
+- Nothing is frozen until the director approves the composition. Before fanning out to parallel subagents, agree on shared names, units (`+Y` up, meters) and file ownership.
 
 **STOP.** Present the clay shots beside their reference frames, plus a playable build the director can walk.
 
 ## Stage 2: Clay form
 
-Replace blockout masses with authored forms, still in clay ([modeling](../modeling/SKILL.md), [rigging-and-animation](../rigging-and-animation/SKILL.md)). Use style-matched sources: owned or licensed kits, Blender, scans, AI generation for organic forms, and `kiwami-studio/foliage`. Admit any reference medium that matches the direction (photos, concept art, model sheets). Characters use the stock rig unless the brief demands otherwise.
+Replace blockout masses with authored forms, still in clay ([modeling](../modeling/SKILL.md), [rigging-and-animation](../rigging-and-animation/SKILL.md)). Clay is lit by real sun, shadows and AO with zero textures, so form carries the read: model real relief (courses, recesses, cornices, structural members, fractured rock ledges), never flat slabs awaiting Stage 3 brick wallpaper. Use style-matched sources: owned or licensed kits, Blender, scans, AI generation for organic forms, and `kiwami-studio/foliage`. Characters use the stock rig unless the brief demands otherwise.
 
 **STOP.** Present the same hero shots, now with authored forms and still in clay. Never skip or merge stages — Stage 1, Stage 2, and Stage 3 each stop for sign-off before the next begins.
 
@@ -71,7 +71,7 @@ Replace blockout masses with authored forms, still in clay ([modeling](../modeli
 
 1. **Surfaces under neutral light first** ([materials-and-lighting](../materials-and-lighting/SKILL.md)). Return any form defect to Stage 2. When closing the gap to a specific style, repaint your own clay or neutral frame into a look target so camera and layout already match. Add lighting and atmosphere that obey the style bible; consider `npx kiwami-studio bake` for static bounce. Bloom, neon emissives and wet floors appear only if the bible asks for them.
 2. **Change the approach, not the value:** if two tweaks to the same parameter don't fix a flaw, switch approach or rebuild rather than hill-climbing a plateau.
-3. **Never cheat look-dev.** Don't paste reference or concept art as a backdrop, skybox or billboard. Never ship placeholder VFX primitives. Use style-matched authored or captured effects.
+3. **Never cheat look-dev.** Don't paste reference or concept art as a backdrop, skybox or billboard. Never ship placeholder VFX primitives.
 4. **Perf budget on real hardware, production build:** GPU **≤ 8.33 ms** at 2560×1440 and mobile DPR 3, **≤ 16.6 ms** at 4K, zero playable shader-compile hitches, and a clean console. Set the cold-load target in `BRIEF.md` and stream distant content. Read [threejs-webgpu-and-streaming-traps.md](references/threejs-webgpu-and-streaming-traps.md) before optimizing draws or profiling.
 5. Run [playtest](../playtest/SKILL.md) with a blind second opinion, and fix what it finds.
 

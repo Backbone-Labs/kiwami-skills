@@ -9,7 +9,7 @@ Lock control, weight, camera readability and impact feedback in clay before art 
 
 ## 1. Start from the stock character, then tune
 
-- **Use what the templates ship:** the installed `character` block's `createPlayerCharacter` wraps `createAlsPlayer` + `bindAlsControls` (`kiwami-studio/character`), giving TPP / FPP / true-FP modes, mouse/keyboard with Pointer Lock, gamepad and touch out of the box. Tune it before building anything custom.
+- **Use what the templates ship:** the installed `character` block's `createPlayerCharacter` wraps `spawnCharacter` + `bindPlayerControls` (`kiwami-studio/character`), giving TPP / FPP / true-FP modes, mouse/keyboard with Pointer Lock, gamepad and touch out of the box. Tune it before building anything custom.
 - **Lower-level pieces when you need them:** `kiwami-studio/physics` (`createPhysicsWorld`, `createCharacterBody`, `mantle`, `ground`), `kiwami-studio/input` (`createEnhancedInput`, `mappingContext`, `PRIORITY_ON_FOOT`/`PRIORITY_VEHICLE`/`PRIORITY_PAUSE`, `attachKeyboardMouseAdapter`, `createGamepadAdapter`, `createTouchInputSurface`), and `createThirdPersonCamera`, `probeFoot` from `kiwami-studio/character`. Read their source before guessing options.
 - **Reference clips first:** watch 2–3 clips of the target game's jump, turn, stop, camera-against-wall and hit. Feel is matched against those, not invented.
 

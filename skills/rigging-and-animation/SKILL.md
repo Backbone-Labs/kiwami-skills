@@ -9,7 +9,7 @@ Most slices never need custom rigging. **Use the stock rig and replace meshes, n
 
 ## 1. Start from the stock character
 
-- The installed `character` block's `createPlayerCharacter` wraps `createAlsPlayer` + `bindAlsControls` (`kiwami-studio/character`): a full ALS body skeleton with locomotion, overlays, `third-person` / `fps-viewmodel` / `true-first-person` modes, and FPS arms. Start there in Stage 1 and keep it until a replacement is clearly better.
+- The installed `character` block's `createPlayerCharacter` wraps `spawnCharacter` + `bindPlayerControls` (`kiwami-studio/character`): a full ALS body skeleton with locomotion, overlays, `third-person` / `fps-viewmodel` / `true-first-person` modes, and FPS arms. Start there in Stage 1 and keep it until a replacement is clearly better.
 - Swap meshes through the block's slot hooks (`onModelReady`, `equipment`) or `createEquipment`; tune viewmodel feel with `presentation` overrides instead of forking the SDK.
 - Lower-level APIs when needed: `createCharacter`, `createCharacterAnimation`, `probeFoot`, `ContactIK`, `rigBonesFromModel`, `extendCharacterGltfLoader`, `createViewmodelPresentation`.
 

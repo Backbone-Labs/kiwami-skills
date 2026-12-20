@@ -33,7 +33,7 @@ Check eye height, body size, doorway/corridor clearance, step/jump/mantle reach,
 
 ## 4. Collision follows form
 
-Match collision to the visible walkable and structural form (heightfields for terrain, trimeshes or simplified hulls for rock, ruins, and architecture) — never flatten an organic space to boxes. Check [capabilities.md](../make-game/capabilities.md) or the installed `kiwami-studio` types for the current terrain and physics APIs.
+Match collision to the visible walkable and structural form (heightfields for terrain, trimeshes or simplified hulls for rock, ruins, and architecture) — never flatten an organic space to boxes. Check `make-game/capabilities.md` or the installed `kiwami-studio` types for the current terrain and physics APIs.
 
 ## 5. Proof: look and play
 

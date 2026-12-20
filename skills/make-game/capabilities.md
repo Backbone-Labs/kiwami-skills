@@ -1,4 +1,4 @@
-# Kiwami SDK Capabilities (`kiwami-studio@1.1.0`)
+# Kiwami SDK Capabilities (`kiwami-studio@1.1.1`)
 
 Headless runtime primitives live in `kiwami-studio/*` (Base UI layer) using plain TypeScript numbers. Controlled, source-owned heads are installed as editable code via `npx kiwami-studio add <block>` (shadcn layer).
 
